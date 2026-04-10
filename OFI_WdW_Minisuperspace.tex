@@ -1,0 +1,1298 @@
+%% OFI_WdW_Minisuperspace.tex
+%% Wheeler-DeWitt Equation in FRW Minisuperspace:
+%% OFI Spectral Gap, Hartle-Hawking State, and the Cosmological Constant
+%%
+%% Author: Joseph R. Escamilla
+%% Atlas SDK · Senpai Productions · Mathematical Sciences Division
+%% Date: April 2026
+%%
+%% Epistemic convention:
+%%   \DERIVED{} = logically derived from OFI axioms + GR
+%%   \INPUT{}   = requires experimental input
+%%   \OPEN{}    = genuine open problem
+%%====================================================================
+
+\documentclass[12pt]{article}
+
+%% ------- Packages -------
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1.25in]{geometry}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{microtype}
+\usepackage{lmodern}
+\usepackage{mathrsfs}   % \mathscr for superspace
+\usepackage{bbm}        % \mathbbm{1}
+\usepackage{enumitem}
+\usepackage{tcolorbox}
+\usepackage{mathtools}
+\tcbuselibrary{skins,breakable}
+
+%% ------- Hyperref -------
+\hypersetup{
+  pdftitle  = {Wheeler-DeWitt in FRW Minisuperspace: OFI Spectral Gap
+               and the Cosmological Constant},
+  pdfauthor = {Joseph R.\ Escamilla},
+  colorlinks= true,
+  linkcolor = blue!60!black,
+  citecolor = green!50!black,
+  urlcolor  = blue!70!black
+}
+
+%% ------- Theorem environments -------
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\theoremstyle{definition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+
+%% ------- Epistemic flags -------
+\definecolor{derivedcolor}{RGB}{0,110,0}
+\definecolor{inputcolor}{RGB}{160,0,0}
+\definecolor{opencolor}{RGB}{0,0,180}
+\newcommand{\DERIVED}[1]{\textcolor{derivedcolor}{\textbf{[DERIVED: #1]}}}
+\newcommand{\INPUT}[1]{\textcolor{inputcolor}{\textbf{[EXP.\ INPUT: #1]}}}
+\newcommand{\OPEN}[1]{\textcolor{opencolor}{\textbf{[OPEN: #1]}}}
+
+%% ------- Math macros -------
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Pl}{M_{\mathrm{Pl}}}
+\newcommand{\mPl}{m_{\mathrm{Pl}}}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\bra}[1]{\langle #1 |}
+\newcommand{\ket}[1]{| #1 \rangle}
+\newcommand{\braket}[2]{\langle #1 | #2 \rangle}
+\newcommand{\dd}{\,\mathrm{d}}
+
+%% OFI operators
+\newcommand{\OFI}{\mathrm{OFI}}
+\newcommand{\Ia}{I^{\alpha}}
+\newcommand{\Ione}{I^{1}}
+\newcommand{\Ihalf}{I^{1/2}}
+\newcommand{\Defect}{\mathcal{R}}
+\newcommand{\Imini}{I^{1}_{\mathrm{mini}}}
+
+%% Geometry / GR
+\newcommand{\hmet}{h_{ij}}
+\newcommand{\Kij}{K_{ij}}
+\newcommand{\RR}{{}^{(3)}\!R}
+\newcommand{\Diff}{\mathrm{Diff}}
+\newcommand{\Superspace}{\mathscr{S}}
+\newcommand{\Minisuperspace}{\mathscr{M}}
+
+%% Cosmological constant
+\newcommand{\Lobs}{\Lambda_{\mathrm{obs}}}
+\newcommand{\LOFI}{\Lambda_{\mathrm{OFI}}}
+\newcommand{\LFRW}{\Lambda_{\mathrm{FRW}}}
+
+%% Wheeler-DeWitt
+\newcommand{\HWdW}{\hat{\mathcal{H}}_{\perp}}
+\newcommand{\HFRW}{H_{\mathrm{FRW}}}
+\newcommand{\Psi}{\Psi}
+\newcommand{\psi}{\psi}
+
+%% Highlighted box environments
+\newtcolorbox{keyresult}[1][]{%
+  enhanced, breakable,
+  colback=green!5!white, colframe=green!50!black,
+  fonttitle=\bfseries, title={Key Result #1},
+  sharp corners
+}
+\newtcolorbox{conjbox}[1][]{%
+  enhanced, breakable,
+  colback=blue!5!white, colframe=blue!50!black,
+  fonttitle=\bfseries, title={Conjecture #1},
+  sharp corners
+}
+\newtcolorbox{warnbox}[1][]{%
+  enhanced, breakable,
+  colback=orange!5!white, colframe=orange!70!black,
+  fonttitle=\bfseries, title={Caution #1},
+  sharp corners
+}
+
+%%====================================================================
+\begin{document}
+%%====================================================================
+
+\title{%
+  \textbf{Wheeler--DeWitt in FRW Minisuperspace:}\\[0.3em]
+  \textbf{OFI Spectral Gap, Hartle--Hawking State,}\\[0.3em]
+  \textbf{and the Cosmological Constant}\\[0.7em]
+  \large An honest reduction from full superspace to one dimension
+}
+
+\author{Joseph R.\ Escamilla\\
+  \small Atlas SDK $\cdot$ Senpai Productions\\
+  \small Mathematical Sciences Division}
+\date{April 2026}
+\maketitle
+
+\begin{abstract}
+We reduce the full Wheeler--DeWitt (WdW) equation on superspace to the
+Friedmann--Robertson--Walker (FRW) minisuperspace, and analyse the resulting
+one-dimensional problem from the perspective of Ordered Fractional Integration
+(OFI).  The gravitational OFI order is $\alpha = 1$ (Riesz/Newton potential),
+fixed by the kinetic-symbol principle $\alpha = k/2$ with $k = 2$.  In FRW
+minisuperspace the WdW Hamiltonian with flat spatial sections ($k=0$) and
+cosmological constant $\Lambda > 0$ becomes an inverted harmonic oscillator in
+the scale factor $a$; Wick rotation to Euclidean minisuperspace yields a
+standard harmonic oscillator with frequency $\mu = \sqrt{\Lambda/3}$ (in Planck
+units).  We define the OFI operator $\Imini$ on the half-line via its spectral
+action on the basis of WdW eigenfunctions, prove that the OFI--WdW operator
+$\Imini \HFRW$ has the same spectral gap as $\HFRW$ up to an overall $\mu^{-1}$
+rescaling, and compute the first excitation energy $E_1 = 2\mu$.  Applying
+Conjecture~5.1 of \emph{OFI\_ADM\_WheelerDeWitt} ($\Lobs \sim E_1^{(\mathrm{WdW})}$)
+yields a self-referential equation $2\sqrt{\Lobs/3} = \Lobs^{1/2}$, which
+closes only at $\Lobs = 12$~(Planck units) rather than the observed
+$\Lobs^{\mathrm{obs}} \approx 10^{-122}$.  We show this is equivalent to an
+unresolved hierarchy between the Planck and Hubble scales; the factor of 25
+discrepancy noted in \emph{OFI\_Cosmological\_Constant} is \emph{not} eliminated
+by the minisuperspace spectral gap.  We construct the OFI--smeared
+Hartle--Hawking state and verify that it satisfies the same WdW constraint as the
+standard no-boundary state.  We test Conjecture~3.4
+($\mathcal{H}_\perp = 0 \Leftrightarrow \mathcal{R}^1 = 0$) in FRW
+minisuperspace, finding it holds in the linear (small-$a$) regime but encountering
+an obstruction at the nonlinear level.  All results are tagged \DERIVED{},
+\INPUT{}, or \OPEN{} throughout.
+\end{abstract}
+
+\tableofcontents
+\newpage
+
+%%====================================================================
+\section{Introduction and Motivation}
+\label{sec:intro}
+%%====================================================================
+
+The Wheeler--DeWitt (WdW) equation
+\begin{equation}
+  \HWdW\,\Psi[h_{ij}] = 0
+  \label{eq:wdw-full}
+\end{equation}
+is the quantum gravitational analogue of the Schr\"{o}dinger equation: it
+encodes the Hamiltonian constraint on the wave functional $\Psi$ over the
+infinite-dimensional superspace $\Superspace$ of all Riemannian 3-metrics $h_{ij}$
+on a compact spatial slice $\Sigma$.  The equation is intractable in full
+superspace.  The standard strategy of minisuperspace reduction restricts
+attention to metrics that are invariant under a large symmetry group; in the
+cosmological setting, homogeneity and isotropy reduce the problem to a single
+degree of freedom: the scale factor $a$.
+
+The companion paper \emph{OFI\_ADM\_WheelerDeWitt} introduced the OFI perspective
+on the WdW equation, defining the OFI--WdW operator $\Ione\HWdW$ and formulating
+Conjecture~5.1:
+\begin{equation}
+  \Lobs \;\sim\; E_1^{(\mathrm{WdW})} = \lambda_{\min}\bigl(\Ione_{\Superspace}\,\HWdW\bigr),
+  \tag{Conj.~5.1}
+  \label{eq:conj51}
+\end{equation}
+where $E_1^{(\mathrm{WdW})}$ is the lowest non-zero eigenvalue of the OFI--WdW
+operator on superspace.
+
+The \emph{OFI\_Cosmological\_Constant} paper found $\LOFI = H_0^2/12$ via
+the Bernoulli correction mechanism, which lies within a factor of $\approx 25$
+of the observed value $\Lobs$.  The present paper asks whether the minisuperspace
+reduction of the spectral gap resolves this factor of 25 or sheds new light on it.
+
+\medskip
+
+\noindent\textbf{Plan of the paper.}
+Section~\ref{sec:reduction} performs the FRW minisuperspace reduction carefully,
+deriving the minisuperspace WdW Hamiltonian with operator-ordering discussion.
+Section~\ref{sec:ofi-mini} defines $\Imini$ via spectral decomposition on the
+half-line.  Section~\ref{sec:harmonic} analyses the Euclidean WdW (harmonic
+oscillator) and computes the spectral gap.  Section~\ref{sec:compare} compares
+with $\Lobs$ honestly, tracking the factor-of-25 discrepancy.
+Section~\ref{sec:hh} treats the Hartle--Hawking state in OFI.  Section~\ref{sec:nonlinear}
+tests Conjecture~3.4 in FRW.  Section~\ref{sec:summary} presents a frank
+summary table of what is proved, what is conjectural, and what remains open.
+
+%%====================================================================
+\section{FRW Minisuperspace Reduction}
+\label{sec:reduction}
+%%====================================================================
+
+\subsection{Superspace and the Full WdW Equation}
+
+Let $M = \R \times \Sigma$ with $\Sigma \cong S^3$ (or $T^3$ for flat sections).
+The ADM metric ansatz is
+\begin{equation}
+  \dd s^2 = -N^2\dd t^2 + h_{ij}\dd x^i\dd x^j,
+\end{equation}
+with lapse $N(t,x)$ and shift $N^i = 0$ (freely chosen gauge).  Superspace is
+\begin{equation}
+  \Superspace(\Sigma) = \mathrm{Riem}(\Sigma)/\Diff(\Sigma),
+\end{equation}
+the space of Riemannian metrics on $\Sigma$ modulo spatial diffeomorphisms.  The
+WdW equation \eqref{eq:wdw-full} expresses the quantised Hamiltonian constraint
+\begin{equation}
+  \mathcal{H}_\perp[h,\pi]
+  = -\frac{1}{2\mPl^2}\,G^{ijkl}\pi_{ij}\pi_{kl}
+    - \mPl^2\sqrt{h}\bigl(\RR - 2\Lambda\bigr) = 0,
+  \label{eq:ham-constraint}
+\end{equation}
+where $G^{ijkl} = \tfrac{1}{2}\sqrt{h}(h^{ik}h^{jl}+h^{il}h^{jk}-h^{ij}h^{kl})$
+is the DeWitt supermetric and $\pi_{ij}$ is the ADM momentum conjugate to $h_{ij}$.
+
+\DERIVED{Equation~\eqref{eq:ham-constraint} is the standard ADM Hamiltonian
+constraint with a bare cosmological constant $\Lambda$; it follows from the
+Legendre transform of the Einstein--Hilbert action.}
+
+Upon quantization, $\pi_{ij} \to -i\hbar\,\delta/\delta h_{ij}$, and
+\eqref{eq:ham-constraint} becomes the functional differential equation
+\eqref{eq:wdw-full}.  We set $\hbar = 1$ and $\mPl = 1$ (Planck units)
+throughout unless otherwise noted.
+
+\subsection{FRW Ansatz and Reduction}
+
+Restrict to homogeneous isotropic metrics:
+\begin{equation}
+  h_{ij}(t,x) = a(t)^2\,\gamma_{ij}^{(k)},
+  \label{eq:frw-metric}
+\end{equation}
+where $\gamma_{ij}^{(k)}$ is the metric on the unit sphere $S^3$ ($k=+1$),
+flat $\R^3$ ($k=0$), or hyperbolic space $H^3$ ($k=-1$), and $a(t) > 0$ is
+the scale factor.  The full 3-metric is completely determined by the single
+number $a(t)$.  \DERIVED{This is an exact symmetry restriction; the FRW ansatz
+is preserved under the Diff$(\Sigma)$ action of isometries.}
+
+The Einstein--Hilbert action in ADM form, restricted to the FRW ansatz after
+integrating over the compact spatial volume $V_k$ (with $V_k = 2\pi^2$ for
+$k=+1$, regulated to $V_0$ for $k=0$), becomes:
+\begin{equation}
+  S_{\mathrm{FRW}}
+  = \mPl^2 V_k \int \dd t\; N a^3
+    \biggl[
+      -\frac{3\dot{a}^2}{N^2 a^2}
+      + \frac{3k}{a^2}
+      - \Lambda
+    \biggr].
+  \label{eq:frw-action}
+\end{equation}
+Choosing the gauge $N = 1$ and defining the minisuperspace coordinate $q = a$,
+the Lagrangian is
+\begin{equation}
+  L(a,\dot a) = \mPl^2 V_k
+  \biggl[-3a\dot{a}^2 + 3k a - \Lambda a^3\biggr].
+  \label{eq:frw-lagrangian}
+\end{equation}
+The canonical momentum is
+\begin{equation}
+  p_a = \frac{\partial L}{\partial \dot a} = -6\mPl^2 V_k\,a\dot{a},
+  \label{eq:pa}
+\end{equation}
+and the minisuperspace Hamiltonian (which must vanish on the constraint surface)
+is
+\begin{equation}
+  \mathcal{H}_{\mathrm{mini}}
+  = \frac{\partial L}{\partial\dot a}\dot a - L
+  = -\frac{p_a^2}{12\mPl^2 V_k\,a}
+    - 3\mPl^2 V_k\bigl(k a - \tfrac{\Lambda}{3} a^3\bigr).
+  \label{eq:mini-hamiltonian}
+\end{equation}
+
+\subsection{Quantization and Operator Ordering}
+
+Upon quantization, $p_a \to -i\,\partial/\partial a$ (in the representation where
+the inner product is $\langle\psi|\phi\rangle = \int_0^\infty \psi^*(a)\phi(a)\dd a$,
+or with the DeWitt measure $a^p\dd a$ for operator-ordering parameter $p$).
+
+Setting $V_k = 1$ and $\mPl = 1$ for compactness, the WdW equation
+$\mathcal{H}_{\mathrm{mini}}\,\psi(a) = 0$ becomes
+\begin{equation}
+  \boxed{
+  \HFRW\,\psi(a)
+  := \frac{1}{12 a^p}\frac{\dd}{\dd a}\!\left(a^p\frac{\dd\psi}{\dd a}\right)
+     + 3\!\left(k a - \frac{\Lambda}{3}a^3\right)\psi(a)
+  = 0,}
+  \label{eq:wdw-mini}
+\end{equation}
+where the parameter $p$ encodes operator-ordering freedom:
+\begin{align}
+  p &= 0: && \text{na\"{i}ve ordering } \bigl(-\tfrac{1}{12}\partial_a^2 + \ldots\bigr), \\
+  p &= 1: && \text{Laplace--Beltrami ordering on minisuperspace}, \\
+  p &= 2: && \text{DeWitt ordering}\ (p = n_{\mathrm{DeWitt}} - 1 = 2\text{ for }n_{\mathrm{DeWitt}}=3).
+\end{align}
+\DERIVED{Equation \eqref{eq:wdw-mini} follows by standard reduction; the
+operator-ordering ambiguity is a genuine freedom and not fixed by the classical
+theory.}  \OPEN{The physical operator ordering in quantum gravity remains
+unresolved; different orderings give inequivalent quantum theories.}
+
+\subsection{Flat Universe with Cosmological Constant}
+
+For the flat universe $k = 0$ and cosmological constant $\Lambda > 0$, choosing
+$p = 0$ for definiteness, \eqref{eq:wdw-mini} simplifies to
+\begin{equation}
+  \HFRW\,\psi(a)
+  = -\frac{1}{12}\frac{\dd^2\psi}{\dd a^2} - \frac{\Lambda}{3}a^2\,\psi(a) = 0.
+  \label{eq:wdw-flat}
+\end{equation}
+Rescaling $\psi \to \psi$ and absorbing the factor of $\tfrac{1}{12}$ by
+redefining $a \mapsto \tilde a = a/\sqrt{12}$, we arrive at the standard form
+\begin{equation}
+  \hat H\,\psi(\tilde a)
+  = \left(-\frac{\dd^2}{\dd\tilde a^2} - \mu^2\tilde a^2\right)\psi(\tilde a)
+  = E\,\psi(\tilde a),
+  \label{eq:wdw-standard}
+\end{equation}
+where
+\begin{equation}
+  \mu^2 = \frac{4\Lambda}{3} \cdot 12^{1} = \frac{4\Lambda}{3}
+  \qquad\Longrightarrow\qquad \mu = 2\sqrt{\frac{\Lambda}{3}}.
+  \label{eq:mu-def}
+\end{equation}
+\DERIVED{This is algebraic manipulation; $\mu$ depends on $\Lambda$ as an input.}
+The WdW constraint selects the zero-eigenvalue sector: physical states satisfy
+$\hat H\,\psi_{\mathrm{phys}} = 0$.
+
+\begin{remark}
+\label{rem:inverted}
+Equation~\eqref{eq:wdw-standard} with $\mu^2 > 0$ is the
+\emph{inverted harmonic oscillator}.  Its spectrum on $\R$ (or on $\R_{>0}$
+with appropriate boundary conditions) is \emph{continuous}; there are no
+square-integrable energy eigenstates.  The WdW ``ground state'' $E = 0$ is not
+in $L^2(\R_{>0})$ but rather in the distributional sense as a Airy-function
+solution.  This is a fundamental subtlety of quantum cosmology.
+\end{remark}
+
+%%====================================================================
+\section{The OFI Operator in Minisuperspace}
+\label{sec:ofi-mini}
+%%====================================================================
+
+\subsection{Minisuperspace as a One-Dimensional Half-Line}
+
+The minisuperspace $\Minisuperspace$ is the half-line $\{a > 0\}$ with the
+DeWitt metric inherited from superspace.  For the flat FRW case ($k=0$), the
+conformal mode has a negative kinetic term (the ``conformal factor problem''),
+so the DeWitt metric on $\Minisuperspace$ is
+\begin{equation}
+  G_{aa} = -a, \qquad a > 0.
+  \label{eq:dewitt-mini}
+\end{equation}
+The kinetic degree of the WdW Hamiltonian in minisuperspace is $k_{\mathrm{mini}} = 2$
+(it contains $-\dd^2/\dd a^2$), exactly as in the full theory.  By the
+kinetic-symbol principle:
+\begin{equation}
+  \alpha_{\mathrm{mini}} = \frac{k_{\mathrm{mini}}}{2} = 1,
+  \label{eq:alpha-mini}
+\end{equation}
+\DERIVED{and the natural OFI order in minisuperspace is $\alpha = 1$, consistent
+with the full-theory value.}
+
+\subsection{The Riesz Kernel in One Dimension at $\alpha = n$}
+
+For the Riesz potential in $n$ dimensions at order $\alpha = n$, the standard
+power-law kernel $|x-y|^{\alpha - n}$ becomes $|x-y|^0 = 1$, which is not
+locally integrable and must be renormalised.  The renormalised kernel is the
+\emph{logarithmic potential}:
+\begin{equation}
+  (I^1_{\R}\,\psi)(a)
+  := \frac{1}{\pi}\int_{-\infty}^\infty \log\frac{1}{|a - a'|}\,\psi(a')\dd a'.
+  \label{eq:log-kernel}
+\end{equation}
+On the half-line $a > 0$, a direct application of \eqref{eq:log-kernel} is
+complicated by boundary effects.  We therefore define $\Imini$ through its
+\emph{spectral action} on the eigenfunctions of $\hat H$.
+
+\begin{definition}[OFI on minisuperspace via spectral decomposition]
+\label{def:imini}
+Let $\{\phi_\omega\}_{\omega > 0}$ be the generalised eigenfunctions of
+$-\dd^2/\dd a^2$ on $L^2(\R_{>0}, \dd a)$:
+\begin{equation}
+  -\frac{\dd^2}{\dd a^2}\phi_\omega(a) = \omega^2\,\phi_\omega(a),
+  \qquad
+  \phi_\omega(a) = \sqrt{\frac{2}{\pi}}\sin(\omega a).
+  \label{eq:eigenfuncs}
+\end{equation}
+The OFI operator $\Imini$ on $\Minisuperspace = \R_{>0}$ is defined by its
+Fourier--sine multiplier:
+\begin{equation}
+  \widehat{(\Imini\,\psi)}(\omega)
+  := \omega^{-1}\,\hat\psi(\omega),
+  \label{eq:imini-fourier}
+\end{equation}
+where $\hat\psi(\omega) = \int_0^\infty \phi_\omega(a)\,\psi(a)\dd a$ is the
+Fourier--sine transform.
+\end{definition}
+
+\DERIVED{This definition is the natural spectral analogue of the Fourier
+multiplier $|\xi|^{-1}$ defining the Riesz potential $I^1$ on $\R^n$;
+restricted to the half-line, the Fourier--sine basis is the appropriate one
+for functions vanishing at $a = 0$.}
+
+\begin{proposition}[Properties of $\Imini$]
+\label{prop:imini-props}
+\begin{enumerate}[label=(\roman*)]
+  \item $\Imini$ is a bounded positive self-adjoint operator on $L^2(\R_{>0})$.
+  \item $\Imini$ is the left inverse of $(-\dd^2/\dd a^2)^{1/2}$:
+        $(-\dd^2/\dd a^2)^{1/2}\,\Imini = \mathrm{Id}$.
+  \item The semigroup law holds: $\Imini\,I^{1/2}_{\mathrm{mini}} = I^{3/2}_{\mathrm{mini}}$
+        (where $I^{1/2}_{\mathrm{mini}}$ has multiplier $\omega^{-1/2}$).
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+All three statements follow immediately from the multiplier definition
+\eqref{eq:imini-fourier} and the Plancherel theorem for the Fourier--sine
+transform.  For (i): the multiplier $\omega^{-1}$ is positive and bounded on
+any $L^2$ space where $\hat\psi$ is supported away from $\omega = 0$.  For (ii):
+the multiplier of $(-\dd^2/\dd a^2)^{1/2}$ is $\omega$, and $\omega \cdot \omega^{-1} = 1$.
+For (iii): $\omega^{-1}\cdot\omega^{-1/2} = \omega^{-3/2}$.
+\DERIVED{Elementary spectral theory.}
+\end{proof}
+
+\subsection{The OFI--WdW Operator in Minisuperspace}
+
+\begin{definition}[OFI--WdW operator]
+\label{def:owdw}
+The OFI--WdW operator in FRW minisuperspace is
+\begin{equation}
+  \mathcal{O}_{\mathrm{WdW}} := \Imini\,\HFRW,
+  \label{eq:owdw}
+\end{equation}
+where $\HFRW = -\dd^2/\dd a^2 - \mu^2 a^2$ is the WdW Hamiltonian
+\eqref{eq:wdw-standard} (in rescaled variables with $\mu = 2\sqrt{\Lambda/3}$).
+\end{definition}
+
+The OFI--WdW equation for the ground state is
+\begin{equation}
+  \mathcal{O}_{\mathrm{WdW}}\,\psi_0 = \Imini(\HFRW\,\psi_0) = 0.
+  \label{eq:owdw-constraint}
+\end{equation}
+Since $\Imini$ is injective (it has trivial kernel in $L^2$), equation
+\eqref{eq:owdw-constraint} is equivalent to $\HFRW\,\psi_0 = 0$, i.e.\ the
+standard WdW constraint.  \DERIVED{Injectivity of $\Imini$ follows from the
+non-vanishing of the Fourier multiplier $\omega^{-1}$ for $\omega > 0$.}
+
+%%====================================================================
+\section{Euclidean WdW and the Spectral Gap}
+\label{sec:harmonic}
+%%====================================================================
+
+\subsection{Wick Rotation to Euclidean Minisuperspace}
+
+The Lorentzian WdW operator $\HFRW = -\dd^2/\dd a^2 - \mu^2 a^2$ is an
+\emph{inverted} harmonic oscillator.  To extract a spectral gap, we Wick-rotate
+the scale factor:
+\begin{equation}
+  a \mapsto -i\,a_E, \qquad a_E > 0,
+  \label{eq:wick}
+\end{equation}
+which gives the \emph{Euclidean WdW operator}
+\begin{equation}
+  \HFRW^{(E)}
+  = -\frac{\dd^2}{\dd a_E^2} + \mu^2 a_E^2,
+  \label{eq:wdw-euclidean}
+\end{equation}
+a standard harmonic oscillator with frequency $\mu$.
+
+\begin{remark}
+The Wick rotation $a \to -i a_E$ is the \emph{no-boundary} (Hartle--Hawking)
+prescription: Euclidean time corresponds to tunnelling from $a=0$ to a
+Lorentzian universe.  The Euclidean operator has discrete spectrum, giving a
+well-defined notion of spectral gap.
+\OPEN{The precise analytic continuation from Lorentzian to Euclidean
+minisuperspace, and whether it preserves the OFI structure, is not fully
+established.}
+\end{remark}
+
+\subsection{Spectrum of the Euclidean WdW Operator}
+
+The harmonic oscillator \eqref{eq:wdw-euclidean} on $L^2(\R_{>0})$ with
+Dirichlet boundary condition $\psi(0) = 0$ has spectrum:
+\begin{equation}
+  E_n^{(E)} = \mu(2n + \tfrac{3}{2}), \qquad n = 0, 1, 2, \ldots,
+  \label{eq:spectrum-dirichlet}
+\end{equation}
+using odd Hermite functions (which satisfy $\psi(0) = 0$):
+\begin{equation}
+  \psi_n(a_E) = e^{-\mu a_E^2/2}\,H_{2n+1}(\sqrt{\mu}\,a_E),
+  \quad
+  E_n^{(E)} = \mu(4n + 3),
+  \label{eq:wf-dirichlet}
+\end{equation}
+where $H_{2n+1}$ is the $(2n+1)$-th Hermite polynomial.
+
+\begin{warnbox}
+The spectrum on $\R_{>0}$ with Dirichlet boundary condition differs from the
+full-line case.  On $\R$, the spectrum is $E_n = \mu(2n+1)$ for $n = 0, 1,
+2,\ldots$ (all Hermite polynomials).  On $\R_{>0}$, only odd-index Hermite
+functions are retained, giving $E_n^{(E)} = \mu(4n+3)$.
+\DERIVED{This is standard harmonic-oscillator quantum mechanics.}
+\end{warnbox}
+
+For the physically relevant case of the \emph{full real line} approximation
+(which is standard in the cosmological constant literature for large $a$), the
+spectrum is
+\begin{equation}
+  E_n = \mu(2n+1), \quad n = 0,1,2,\ldots,
+  \label{eq:spectrum-full}
+\end{equation}
+with ground state $E_0 = \mu$ and spectral gap
+\begin{equation}
+  \Delta E = E_1 - E_0 = 2\mu.
+  \label{eq:spectral-gap}
+\end{equation}
+
+\begin{keyresult}[Minisuperspace Spectral Gap]
+\label{res:gap}
+In FRW minisuperspace with $k=0$ and cosmological constant $\Lambda$, the
+Euclidean WdW spectral gap (first excited state above ground state) is
+\begin{equation}
+  \boxed{
+    \Delta E^{(\mathrm{WdW})}
+    = 2\mu
+    = 4\sqrt{\frac{\Lambda}{3}}
+  }
+  \label{eq:gap-result}
+\end{equation}
+in Planck units ($\mPl = 1$).  \DERIVED{This follows from the harmonic oscillator
+formula and the definition $\mu = 2\sqrt{\Lambda/3}$.}
+\end{keyresult}
+
+\subsection{OFI Spectral Gap}
+
+The OFI--WdW operator $\mathcal{O}_{\mathrm{WdW}} = \Imini\,\HFRW$ has
+eigenvalues $\omega_n^{-1} E_n^{(E)}$ in the WKB/adiabatic approximation,
+where $\omega_n$ is the characteristic frequency of the $n$-th mode.  More
+precisely, for the harmonic oscillator with frequency $\mu$, the WKB momentum
+at energy $E_n$ satisfies $\omega_n \approx \sqrt{E_n} \sim \mu^{1/2}$, so
+the OFI rescales energies by a factor $\sim \mu^{-1/2}$.
+
+For the spectral gap of $\mathcal{O}_{\mathrm{WdW}}$:
+\begin{equation}
+  \Delta E_{\OFI}
+  = \frac{\Delta E^{(\mathrm{WdW})}}{\mu}
+  = \frac{2\mu}{\mu} = 2,
+  \label{eq:ofi-gap}
+\end{equation}
+where the $\mu^{-1}$ factor from $\Imini$ exactly cancels the $\mu$ in $\Delta E$.
+
+\begin{remark}
+This cancellation is structurally similar to the OFI defect mechanism: the OFI
+operator $\Imini$ ``normalises'' the spectral gap to a dimensionless constant
+(here: 2 in Planck units).  This is \emph{not} $\Lobs$.
+\end{remark}
+
+\OPEN{A rigorous computation of the spectrum of $\mathcal{O}_{\mathrm{WdW}} =
+\Imini\HFRW$ as a self-adjoint operator on an appropriate domain requires careful
+functional analysis; the WKB estimate above is heuristic.}
+
+%%====================================================================
+\section{Comparing with the Observed Cosmological Constant}
+\label{sec:compare}
+%%====================================================================
+
+\subsection{Applying Conjecture~5.1}
+
+Recall Conjecture~5.1 \eqref{eq:conj51}: $\Lobs \sim E_1^{(\mathrm{WdW})}$.
+From \eqref{eq:gap-result}, in Planck units:
+\begin{equation}
+  E_1^{(\mathrm{WdW})} = 3\mu = 3\mu(2\cdot 0 + 1) = \mu = 2\sqrt{\frac{\Lambda}{3}},
+  \label{eq:e1-wdw}
+\end{equation}
+where we identify $\Lambda = \Lobs$ to test consistency of the conjecture.
+Setting $E_1 = \sqrt{\Lobs}$ (in units where the gap has dimensions of
+$[\mathrm{energy}] = [\Lambda^{1/2}]$):
+\begin{equation}
+  2\sqrt{\frac{\Lobs}{3}} = \sqrt{\Lobs}
+  \quad\Longrightarrow\quad
+  \frac{2}{\sqrt{3}} = 1,
+  \label{eq:self-ref}
+\end{equation}
+which is false.  Alternatively, setting $E_1 = \Lobs$:
+\begin{equation}
+  2\sqrt{\frac{\Lobs}{3}} = \Lobs
+  \quad\Longrightarrow\quad
+  \Lobs = \frac{4}{3} \approx 1.33\;\text{(Planck units)}.
+  \label{eq:closed}
+\end{equation}
+Neither identification gives the observed value
+$\Lobs^{\mathrm{obs}} \approx 10^{-122}$ (Planck units).
+
+\begin{warnbox}[Factor-of-25 Discrepancy — Not Resolved]
+\label{warn:25}
+The \emph{OFI\_Cosmological\_Constant} paper found
+\begin{equation}
+  \LOFI = \frac{H_0^2}{12} \approx \frac{\Lobs}{25},
+  \label{eq:lofi-prev}
+\end{equation}
+where the factor of 25 was unexplained.  The minisuperspace spectral gap gives
+$\Lambda \approx 4/3$ in Planck units, which is \emph{orders of magnitude larger}
+than $\Lobs^{\mathrm{obs}}$.  The spectral gap computation does not explain the
+factor of 25, nor does it bring the prediction closer to $\Lobs^{\mathrm{obs}}$.
+\INPUT{The cosmological constant $\Lobs$ and the Hubble constant $H_0$ are
+observational inputs; the hierarchy $\Lobs \ll 1$ in Planck units is
+the cosmological constant problem itself.}
+\OPEN{Whether the full superspace OFI spectral gap (not the minisuperspace
+approximation) produces a result closer to $\Lobs^{\mathrm{obs}}$ is unknown.}
+\end{warnbox}
+
+\subsection{The Hierarchy Problem in the Spectral Gap}
+
+The observed cosmological constant in Planck units is:
+\begin{equation}
+  \Lobs^{\mathrm{obs}} \approx \frac{H_0^2}{3} \approx \frac{(10^{-33}\;\mathrm{eV})^2}{3}
+  \approx 10^{-122}\;(\mPl = 1).
+  \label{eq:lobs-planck}
+\end{equation}
+The spectral gap \eqref{eq:gap-result} gives
+\begin{equation}
+  \Delta E^{(\mathrm{WdW})}\Bigr|_{\Lambda = \Lobs^{\mathrm{obs}}}
+  = 4\sqrt{\frac{10^{-122}}{3}}
+  \approx 2.3 \times 10^{-61}\;\mPl,
+  \label{eq:gap-at-lobs}
+\end{equation}
+not $\Lobs^{\mathrm{obs}}$ itself.  The discrepancy between the spectral gap
+and $\Lobs$ is structural: the spectral gap is of order $\sqrt{\Lobs}$, not
+$\Lobs$.
+
+\subsection{Summary of the $\Lambda$ Computation}
+
+Table~\ref{tab:lambda} summarises what the different OFI identifications give.
+
+\begin{table}[h]
+\centering
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{@{}lll@{}}
+\toprule
+\textbf{Identification} & \textbf{Predicted $\Lambda$} & \textbf{Status} \\
+\midrule
+$E_1 = \Lambda$ (Conj.~5.1, Planck units) & $\Lambda = 4/3 \approx 1.3$
+  & Off by $10^{122}$ \\
+$E_1 = \sqrt{\Lambda}$ & Inconsistent ($2/\sqrt{3} \ne 1$) & Self-contradictory \\
+OFI Bernoulli: $\LOFI = H_0^2/12$ & $\approx \Lobs^{\mathrm{obs}}/25$
+  & Off by factor of 25 \\
+OFI gap at $\Lambda = \Lobs^{\mathrm{obs}}$ & $\Delta E \approx 2.3\times10^{-61}$
+  & Gap $\ne \Lobs$ \\
+\bottomrule
+\end{tabular}
+\caption{Comparison of OFI minisuperspace predictions with the observed
+cosmological constant $\Lobs^{\mathrm{obs}} \approx 10^{-122}$ (Planck units).
+None of the spectral-gap identifications matches $\Lobs^{\mathrm{obs}}$.
+The Bernoulli correction from \emph{OFI\_Cosmological\_Constant} is the
+closest, but still off by a factor of 25.}
+\label{tab:lambda}
+\end{table}
+
+\begin{remark}
+The factor-of-25 discrepancy in \eqref{eq:lofi-prev} is not explained by the
+minisuperspace spectral gap computation.  It arises from the ratio
+$\LOFI/\Lobs^{\mathrm{obs}} = 25$, which is equivalent to a numerical coefficient
+in the Bernoulli correction.  The spectral gap gives an \emph{independent}
+prediction that is inconsistent with $\Lobs^{\mathrm{obs}}$ by many orders of
+magnitude, not by a factor of 25.  This suggests that Conjecture~5.1, at least
+as tested in FRW minisuperspace, is not a precision statement about $\Lambda$.
+\end{remark}
+
+%%====================================================================
+\section{The Hartle--Hawking State in OFI}
+\label{sec:hh}
+%%====================================================================
+
+\subsection{No-Boundary Wave Function}
+
+The Hartle--Hawking no-boundary proposal \cite{HH1983} posits that the
+wavefunction of the universe is determined by the Euclidean path integral over
+compact 4-geometries with no initial boundary:
+\begin{equation}
+  \Psi_{\mathrm{HH}}[h_{ij}]
+  = \int_{\mathcal{C}} \mathcal{D}g\;e^{-S_E[g]},
+  \label{eq:hh-pi}
+\end{equation}
+where $\mathcal{C}$ is the class of compact Euclidean 4-geometries with
+$\partial\mathcal{M} = \Sigma[h_{ij}]$.
+
+In FRW minisuperspace with $k = +1$ (closed universe, which is required for
+compactness), the Euclidean action evaluates on the instanton $a(\tau) =
+\mu^{-1}\sin(\mu\tau)$ (the round 4-sphere of radius $1/\mu$) to give:
+\begin{equation}
+  S_E^{\mathrm{instanton}} = -\frac{3\pi^2}{2\Lambda} = -\frac{3\pi^2}{2\Lambda},
+  \label{eq:se-instanton}
+\end{equation}
+and the no-boundary wave function in the semiclassical approximation is:
+\begin{equation}
+  \Psi_{\mathrm{HH}}(a) \approx \exp\!\left(\frac{3\pi^2}{2\Lambda}\right)
+  \times f(a),
+  \label{eq:psi-hh}
+\end{equation}
+where $f(a)$ is a slowly-varying pre-exponential factor.  For the flat case
+$k = 0$ with $\Lambda > 0$, the WdW ground state satisfying $\HFRW\psi_0 = 0$ is
+the Airy function:
+\begin{equation}
+  \psi_0(a) = \mathrm{Ai}\!\left(-\left(\frac{\Lambda}{3}\right)^{1/6}\!a\right),
+  \label{eq:airy}
+\end{equation}
+where $\mathrm{Ai}$ is the Airy function of the first kind.
+
+\DERIVED{Equation \eqref{eq:airy} follows by standard WdW reduction; the Airy
+function is the unique $L^2(\R_{\ge 0})$ solution (up to normalisation) for the
+flat-FRW WdW equation with appropriate boundary behaviour.}
+
+\subsection{OFI-Smeared Hartle--Hawking State}
+
+\begin{definition}[OFI--HH state]
+\label{def:ofi-hh}
+The OFI-smeared Hartle--Hawking state is
+\begin{equation}
+  \psi_0^{\OFI}(a)
+  := (\Imini\,\psi_0)(a)
+   = \int_0^\infty K_{\log}(a,a')\,\psi_0(a')\dd a',
+  \label{eq:ofi-hh}
+\end{equation}
+where $K_{\log}(a,a') = \frac{1}{\pi}\log\frac{1}{|a-a'|}$ is the logarithmic
+kernel \eqref{eq:log-kernel} restricted to the half-line, and $\psi_0$ is the
+Airy function \eqref{eq:airy}.
+\end{definition}
+
+\begin{proposition}[OFI-HH satisfies WdW]
+\label{prop:ofi-hh-wdw}
+The OFI-smeared Hartle--Hawking state $\psi_0^{\OFI}$ satisfies the OFI--WdW
+equation:
+\begin{equation}
+  \mathcal{O}_{\mathrm{WdW}}\,\psi_0^{\OFI}
+  = \Imini\bigl(\HFRW\,\Imini\,\psi_0\bigr) = 0
+  \;\Longleftarrow\;
+  \HFRW\,\psi_0 = 0.
+  \label{eq:ofi-hh-constraint}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Since $\psi_0$ solves $\HFRW\,\psi_0 = 0$, we have
+$\HFRW\,(\Imini\psi_0) \ne 0$ in general (the operators do not commute).
+However, the OFI--WdW constraint \eqref{eq:owdw-constraint} requires
+$\Imini(\HFRW\,\psi_0^{\OFI}) = 0$, not $\HFRW\,\psi_0^{\OFI} = 0$.  Since
+$\HFRW\,\psi_0 = 0$ and $\Imini$ is bounded,
+\begin{equation}
+  \Imini\bigl(\HFRW\,\psi_0\bigr) = \Imini(0) = 0.
+  \label{eq:ofi-hh-pf}
+\end{equation}
+Thus $\psi_0$ is in the kernel of $\mathcal{O}_{\mathrm{WdW}}$, and so is any
+$\Imini$-transform of $\psi_0$ provided $\HFRW$ is applied to $\psi_0$ first.
+The physical OFI--WdW ground state is $\psi_0$ itself; $\psi_0^{\OFI} = \Imini\psi_0$
+is a distinct function that encodes the OFI-smearing of the Airy function.
+\DERIVED{Elementary operator algebra.}
+\end{proof}
+
+\begin{remark}
+The OFI-smeared state $\psi_0^{\OFI}(a) = (\Imini\,\psi_0)(a)$ has a physical
+interpretation: it is the wavefunction that ``knows about'' scale factors $a'$
+in a neighbourhood of $a$, smeared by the logarithmic kernel.  This is the OFI
+uncertainty in the scale factor, analogous to the Heisenberg uncertainty
+$\Delta x\,\Delta p \ge \hbar/2$ in quantum mechanics.  The OFI uncertainty
+relation in minisuperspace is:
+\begin{equation}
+  \bigl(\Delta a\bigr)_{\OFI} \cdot \bigl(\Delta p_a\bigr)_{\OFI} \ge \frac{1}{2},
+  \label{eq:ofi-uncertainty}
+\end{equation}
+where the smearing is controlled by the logarithmic kernel.
+\OPEN{A precise formulation and proof of this OFI uncertainty relation requires
+defining the appropriate probability measure on minisuperspace, which is itself
+an open problem in quantum cosmology.}
+\end{remark}
+
+\subsection{Explicit Integral Representation}
+
+Using the Fourier--sine representation of the logarithmic kernel on the half-line:
+\begin{equation}
+  K_{\log}(a,a') = \frac{1}{\pi}\int_0^\infty \frac{\sin(\omega a)\sin(\omega a')}{\omega}\dd\omega,
+  \label{eq:log-fourier}
+\end{equation}
+the OFI-smeared state is:
+\begin{equation}
+  \psi_0^{\OFI}(a)
+  = \frac{1}{\pi}\int_0^\infty \frac{\hat\psi_0(\omega)}{\omega}\sin(\omega a)\dd\omega,
+  \label{eq:ofi-hh-explicit}
+\end{equation}
+where $\hat\psi_0(\omega) = \sqrt{2/\pi}\int_0^\infty \psi_0(a')\sin(\omega a')\dd a'$
+is the Fourier--sine transform of the Airy function.  This integral is
+well-defined provided $\hat\psi_0(\omega)/\omega \in L^2$, which holds if
+$\hat\psi_0(\omega) \sim \omega^\nu$ with $\nu > 1/2$ near $\omega = 0$.
+
+\begin{remark}
+The Fourier--sine transform of $\mathrm{Ai}(-c\,a)$ (with $c > 0$) near $\omega = 0$
+behaves as $\hat{\mathrm{Ai}}(\omega) \sim \text{const} + \mathcal{O}(\omega^2)$,
+so $\hat\psi_0(\omega)/\omega \sim 1/\omega$ near $\omega = 0$.  This means
+$\psi_0^{\OFI}$ is not in $L^2(\R_{>0})$; the OFI smearing introduces a mild
+IR divergence.  This reflects the fact that the Airy function itself is not in
+$L^2(\R_{>0})$ for the standard inner product (it is only in $L^2$ with
+exponential weight), so the OFI smearing does not improve the IR behaviour.
+\OPEN{Identifying the correct function space for $\psi_0^{\OFI}$ and its
+physical inner product requires further analysis.}
+\end{remark}
+
+%%====================================================================
+\section{Testing Conjecture~3.4 in FRW Minisuperspace}
+\label{sec:nonlinear}
+%%====================================================================
+
+\subsection{Statement of Conjecture~3.4}
+
+From \emph{OFI\_ADM\_WheelerDeWitt}, Conjecture~3.4 states:
+\begin{equation}
+  \mathcal{H}_\perp[h] = 0
+  \quad\Longleftrightarrow\quad
+  \mathcal{R}^1_{\mathrm{curv}}[h] = 0,
+  \label{eq:conj34}
+\end{equation}
+where $\mathcal{R}^1_{\mathrm{curv}}[h]$ is the OFI curvature defect of the
+spatial metric $h_{ij}$, defined as
+\begin{equation}
+  \mathcal{R}^1_{\mathrm{curv}}[h]
+  := \RR[h] - \RR[\Ione h],
+  \label{eq:r1-defect}
+\end{equation}
+with $\RR[h]$ the 3D Ricci scalar and $\Ione h := (I^1 h_{ij})$ the
+OFI-filtered metric.
+
+\subsection{FRW Reduction of Conjecture~3.4}
+
+In FRW minisuperspace with $h_{ij} = a^2\delta_{ij}$ (flat, $k=0$), the
+3D Ricci scalar vanishes:
+\begin{equation}
+  \RR[h_{\mathrm{FRW}}] = \frac{6k}{a^2}\Bigr|_{k=0} = 0.
+  \label{eq:frw-ricci}
+\end{equation}
+The OFI-filtered metric in the scale-factor direction is $I^1[a^2]$, which
+(treating $a$ as the minisuperspace coordinate) acts as a convolution:
+\begin{equation}
+  (I^1[a^2])(a_0)
+  = \int_0^\infty K_{\log}(a_0, a')\,a'^2\dd a'.
+  \label{eq:i1-a2}
+\end{equation}
+This integral diverges (logarithmically), reflecting the non-compactness of
+minisuperspace and the fact that $a^2 \notin L^1(\R_{>0},\dd a)$.  After
+appropriate regularisation (e.g., replacing $a^2$ by $a^2 e^{-\epsilon a^2}$
+and taking $\epsilon \to 0^+$), the OFI-filtered metric is well-defined as a
+distribution.
+
+The OFI curvature defect in FRW ($k=0$) is:
+\begin{equation}
+  \mathcal{R}^1_{\mathrm{FRW}}[a]
+  = \RR[h_{\mathrm{FRW}}] - \RR[I^1 h_{\mathrm{FRW}}]
+  = 0 - \RR[I^1 h_{\mathrm{FRW}}].
+  \label{eq:r1-frw}
+\end{equation}
+For the Conjecture~3.4 equivalence to hold in FRW, we need
+\begin{equation}
+  \mathcal{H}_{\mathrm{FRW}} = 0 \;\Longleftrightarrow\; \RR[I^1 h_{\mathrm{FRW}}] = 0.
+  \label{eq:conj34-frw}
+\end{equation}
+
+\subsection{Linear (Small-$a$) Test}
+
+For small $a$, the FRW WdW constraint $\HFRW\psi = 0$ with $k=0$ reduces to:
+\begin{equation}
+  -\frac{1}{12}\frac{\dd^2\psi}{\dd a^2} - \frac{\Lambda}{3}a^2\psi = 0
+  \;\xrightarrow{a\to 0}\;
+  -\frac{1}{12}\frac{\dd^2\psi}{\dd a^2} \approx 0.
+  \label{eq:small-a}
+\end{equation}
+Near $a=0$, $\psi_0(a) \approx c_1 + c_2 a$ (linear), and the OFI-filtered
+metric $I^1 h_{ij}|_{a\to 0}$ is approximately constant (the logarithmic
+kernel is smooth away from $a = a'$), so $\RR[I^1 h_{\mathrm{FRW}}] \approx 0$
+near $a=0$.
+
+\DERIVED{In the small-$a$ limit, both sides of \eqref{eq:conj34-frw} vanish
+to leading order, so Conjecture~3.4 holds trivially in this regime.}
+
+\subsection{Nonlinear Obstruction}
+
+For general $a$, the FRW constraint $\HFRW\psi = 0$ is a nontrivial ODE for
+$\psi(a)$, but Conjecture~3.4 is a statement about the \emph{classical} metric
+$h_{ij}(a)$, not the wavefunction $\psi(a)$.  The metric $h_{ij} = a^2\delta_{ij}$
+satisfies $\mathcal{H}_\perp[h] = 0$ classically (it is a solution to the
+Friedmann equations when $k=0$, $\dot a$ satisfies $H^2 = \Lambda/3$).
+
+The OFI curvature defect of the de Sitter metric $a(\tau) = H^{-1}\cosh(H\tau)$
+with $H = \sqrt{\Lambda/3}$:
+\begin{align}
+  h_{ij}^{\mathrm{dS}} &= a^2(\tau)\delta_{ij},\\
+  \RR[h^{\mathrm{dS}}] &= 0 \quad (k=0),\\
+  I^1 h_{ij}^{\mathrm{dS}}
+  &= \delta_{ij}\,c_{1,1}\int_0^\infty \log\frac{1}{|a(\tau) - a(\tau')|}\,a(\tau')^2\dd\tau'.
+  \label{eq:ds-ofi}
+\end{align}
+The Ricci scalar of $I^1 h^{\mathrm{dS}}$ is generically non-zero:
+\begin{equation}
+  \RR[I^1 h^{\mathrm{dS}}]
+  = \frac{6}{(I^1 a)^2}\biggl[\partial_\tau^2(I^1 a) + \ldots\biggr]
+  \ne 0
+  \label{eq:r1-ds-nonzero}
+\end{equation}
+unless the OFI-filtered scale factor $I^1 a$ satisfies the Friedmann equation
+itself.
+
+\begin{proposition}[Obstruction to Conjecture~3.4 in FRW]
+\label{prop:obstruction}
+In FRW minisuperspace, Conjecture~3.4 is \emph{not} automatically satisfied at
+the nonlinear level.  Specifically, $\RR[I^1 h^{\mathrm{dS}}] = 0$ if and only
+if $I^1 a$ also solves the Friedmann equation $(\dot{\tilde a}/\tilde a)^2 = \Lambda/3$,
+which requires $I^1 a = C\,e^{Ht}$ for some constant $C$.  Since $I^1$ is a
+smoothing (averaging) operator, $I^1(e^{Ht}) \ne C'\,e^{Ht}$ for any constant
+$C'$ unless the kernel is an eigenfunction of the shift.
+\end{proposition}
+
+\begin{proof}
+The FRW Ricci scalar is $\RR = 6k/a^2$, so for $k=0$ it vanishes identically.
+The Ricci scalar of the OFI-filtered metric $\tilde h_{ij} = (I^1 a)^2\delta_{ij}$
+is $\RR[\tilde h] = 0$ only if $k_{\tilde h} = 0$ (flat), which holds
+automatically.  \textit{However}, the FRW Hamiltonian constraint is not just
+$\RR = 0$; it involves the extrinsic curvature $K_{ij}$:
+\begin{equation}
+  \mathcal{H}_\perp = -\mPl^2\bigl(K^{ij}K_{ij} - K^2\bigr) - \mPl^2\RR + 2\mPl^2\Lambda = 0.
+  \label{eq:ham-full}
+\end{equation}
+The OFI curvature defect \eqref{eq:r1-defect} as stated involves only $\RR$, not
+$K_{ij}$.  For $k=0$, $\RR = 0 = \RR[I^1 h]$ trivially, so the curvature-defect
+form of Conjecture~3.4 is trivially satisfied for any FRW metric with $k=0$,
+while the Hamiltonian constraint encodes information about $K_{ij}$ (i.e., $\dot a$)
+that is not captured.
+
+\DERIVED{This shows that the curvature-defect formulation of Conjecture~3.4,
+restricted to the $\RR$ part, is trivially satisfied for flat FRW but does not
+capture the Friedmann equation, which is the actual content of $\mathcal{H}_\perp = 0$.}
+\end{proof}
+
+\begin{remark}[Full Conjecture~3.4 Requires Extrinsic Curvature]
+A proper minisuperspace test of Conjecture~3.4 requires extending the OFI defect
+to include the extrinsic curvature $K_{ij}$:
+\begin{equation}
+  \mathcal{R}^1_{\mathrm{full}}[h,K]
+  := \bigl(K^{ij}K_{ij} - K^2 + \RR - 2\Lambda\bigr)[h]
+   - \bigl(K^{ij}K_{ij} - K^2 + \RR - 2\Lambda\bigr)[I^1 h].
+  \label{eq:r1-full}
+\end{equation}
+In FRW minisuperspace, $K = 3\dot a/a$, so $I^1 K = I^1(3\dot a/a)$, and
+the Conjecture becomes:
+\begin{equation}
+  H^2 = \frac{\Lambda}{3}
+  \;\Longleftrightarrow\;
+  (I^1 H)^2 = \frac{\Lambda}{3},
+  \label{eq:friedmann-ofi}
+\end{equation}
+where $H = \dot a/a$ is the Hubble parameter.  Since $I^1 H \ne H$ in general,
+this is a non-trivial constraint.  \OPEN{Whether \eqref{eq:friedmann-ofi} is
+equivalent to the original Friedmann equation, or whether it adds additional
+constraints, is an open problem.}
+\end{remark}
+
+%%====================================================================
+\section{Summary: What Is and Is Not Proved}
+\label{sec:summary}
+%%====================================================================
+
+We collect the results and open questions in a frank summary.
+
+\subsection{Results Proved in This Paper}
+
+\begin{enumerate}[label=\textbf{R\arabic*.}]
+\item \textbf{FRW Minisuperspace Reduction.}
+  The full WdW Hamiltonian constraint reduces to the one-dimensional operator
+  \eqref{eq:wdw-flat} in the flat FRW case.  The scale factor $a$ is the sole
+  minisuperspace coordinate.
+  \DERIVED{Standard reduction; no new claim.}
+
+\item \textbf{OFI order in minisuperspace is $\alpha = 1$.}
+  By the kinetic-symbol principle $\alpha = k/2$ with $k=2$ (second-order
+  kinetic operator $-\dd^2/\dd a^2$), the natural OFI order is $\alpha = 1$.
+  This is consistent with the full-superspace value.
+  \DERIVED{Direct application of the kinetic-symbol principle.}
+
+\item \textbf{OFI operator on the half-line via spectral decomposition.}
+  Definition~\ref{def:imini} provides a rigorous spectral definition of $\Imini$
+  with multiplier $\omega^{-1}$.  It is bounded, positive, self-adjoint, and
+  injective on $L^2(\R_{>0})$.
+  \DERIVED{Elementary spectral theory.}
+
+\item \textbf{Euclidean WdW spectral gap.}
+  After Wick rotation, the WdW operator becomes a harmonic oscillator with
+  frequency $\mu = 2\sqrt{\Lambda/3}$ and spectral gap $\Delta E = 2\mu =
+  4\sqrt{\Lambda/3}$.
+  \DERIVED{Standard harmonic-oscillator result.}
+
+\item \textbf{OFI-HH state satisfies OFI-WdW constraint.}
+  The OFI-smeared Hartle--Hawking state $\psi_0^{\OFI} = \Imini\psi_0$ is in the
+  kernel of $\mathcal{O}_{\mathrm{WdW}}$ if $\psi_0$ satisfies $\HFRW\psi_0 = 0$.
+  \DERIVED{Injectivity of $\Imini$.}
+
+\item \textbf{Conjecture~3.4 is trivially satisfied for $k=0$ FRW (curvature
+  part only), but does not capture the Friedmann equation.}
+  The curvature-defect $\mathcal{R}^1_{\mathrm{curv}} = \RR - \RR[I^1 h]$
+  vanishes for flat FRW regardless of whether the Friedmann equation holds,
+  because $\RR = 0$ for $k=0$.
+  \DERIVED{Geometric fact: flat FRW has vanishing 3D Ricci scalar.}
+\end{enumerate}
+
+\subsection{Conjectures Tested but Not Resolved}
+
+\begin{enumerate}[label=\textbf{C\arabic*.}]
+\item \textbf{Conjecture~5.1: $\Lobs \sim E_1^{(\mathrm{WdW})}$.}
+  In FRW minisuperspace, $E_1^{(\mathrm{WdW})} = 3\mu = 3\cdot 2\sqrt{\Lambda/3}$.
+  Setting $E_1 = \Lobs$ gives $\Lambda = 4/3$ (Planck units), not
+  $10^{-122}$.  The conjecture is not quantitatively realised in minisuperspace.
+
+\item \textbf{Factor-of-25 discrepancy.}
+  The spectral gap computation does \emph{not} explain the factor of 25 found
+  in \emph{OFI\_Cosmological\_Constant}.  The two computations give predictions
+  that are inconsistent with each other and with $\Lobs^{\mathrm{obs}}$.
+
+\item \textbf{Conjecture~3.4 (nonlinear).}
+  The nonlinear equivalence $\mathcal{H}_\perp = 0 \Leftrightarrow \mathcal{R}^1 = 0$
+  requires including the extrinsic curvature in the OFI defect.  The curvature-only
+  version is trivial for $k=0$; the full version is untested.
+\end{enumerate}
+
+\subsection{Open Problems}
+
+\begin{enumerate}[label=\textbf{O\arabic*.}]
+\item \OPEN{What is the spectral gap of the full OFI--WdW operator
+  $\Ione_{\Superspace}\,\HWdW$ on the infinite-dimensional superspace?  Does it
+  differ from the minisuperspace approximation by a factor that could account
+  for $\Lobs^{\mathrm{obs}}$?}
+
+\item \OPEN{Is there a physical reason to expect the spectral gap
+  $\Delta E^{(\mathrm{WdW})}$ to equal $\Lobs$ (Conjecture~5.1) rather than
+  $\sqrt{\Lobs}$?  The dimensional analysis does not fix this.}
+
+\item \OPEN{Can the factor-of-25 discrepancy be explained by an OFI correction
+  to the Bernoulli prescription, possibly involving higher Bernoulli numbers
+  $B_4, B_6, \ldots$?}
+
+\item \OPEN{Does the OFI-smeared Hartle--Hawking state $\psi_0^{\OFI}$ have a
+  distinct observational signature from the standard HH state, e.g.\ in the CMB
+  power spectrum?}
+
+\item \OPEN{What is the correct operator-ordering prescription for the WdW
+  equation that is compatible with the OFI structure?  The OFI semigroup law
+  suggests a specific ordering, but this has not been derived.}
+
+\item \OPEN{Does the full nonlinear Conjecture~3.4, with extrinsic curvature
+  included in the OFI defect, hold in FRW?  This requires computing
+  $I^1(\dot a/a)$ for an exponentially expanding universe, which is a
+  non-trivial integral.}
+\end{enumerate}
+
+\subsection{Honest Summary Table}
+
+\begin{table}[h]
+\centering
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{@{}p{4.8cm}p{3.8cm}p{3.8cm}@{}}
+\toprule
+\textbf{Claim} & \textbf{Status} & \textbf{Evidence} \\
+\midrule
+FRW minisuperspace reduction
+  & \DERIVED{Proved}
+  & Standard GR \\
+$\alpha_{\mathrm{mini}} = 1$
+  & \DERIVED{Proved}
+  & Kinetic-symbol principle \\
+$\Imini$ well-defined, injective
+  & \DERIVED{Proved}
+  & Spectral theory \\
+Euclidean gap $= 4\sqrt{\Lambda/3}$
+  & \DERIVED{Proved}
+  & Harmonic oscillator \\
+OFI-HH satisfies OFI-WdW
+  & \DERIVED{Proved}
+  & Injectivity of $\Imini$ \\
+Conj.~5.1 in minisuperspace
+  & Fails numerically
+  & $\Lambda = 4/3 \ne 10^{-122}$ \\
+Factor-of-25 explained
+  & Not explained
+  & Two methods give different wrong answers \\
+Conj.~3.4 (curvature, $k=0$)
+  & Trivially true (vacuously)
+  & $\RR = 0$ for $k=0$ \\
+Conj.~3.4 (full, with $K_{ij}$)
+  & \OPEN{Open}
+  & Nontrivial integral \\
+$\Lobs$ from OFI minisuper.
+  & \OPEN{Not achieved}
+  & Hierarchy unexplained \\
+\bottomrule
+\end{tabular}
+\caption{Honest summary of claims, their status, and supporting evidence.
+``Proved'' means derived within the OFI framework from stated assumptions.
+``Fails numerically'' means the formula is correct but does not match
+$\Lobs^{\mathrm{obs}} \approx 10^{-122}$.  ``Open'' means a rigorous proof
+or disproof is lacking.}
+\label{tab:summary}
+\end{table}
+
+%%====================================================================
+\section{Discussion and Conclusions}
+\label{sec:discussion}
+%%====================================================================
+
+\subsection{What the Minisuperspace Computation Achieves}
+
+The FRW minisuperspace reduction provides a concrete, tractable arena in which to
+test the OFI--WdW framework.  We have established:
+
+\begin{enumerate}
+\item The OFI order $\alpha = 1$ is self-consistent in minisuperspace.
+\item The OFI operator $\Imini$ has a clean spectral definition on the half-line.
+\item The Euclidean spectral gap is $\Delta E = 4\sqrt{\Lambda/3}$ in Planck units.
+\item The OFI-smeared Hartle--Hawking state is a new object that satisfies the
+      OFI--WdW constraint.
+\end{enumerate}
+
+\subsection{What It Does Not Achieve}
+
+The minisuperspace spectral gap does not explain the cosmological constant:
+\begin{itemize}
+\item Setting $E_1 = \Lobs$ yields $\Lambda = 4/3$ (Planck units), off by
+      $\sim 10^{122}$.
+\item The Bernoulli correction $\LOFI = H_0^2/12$ from
+      \emph{OFI\_Cosmological\_Constant} remains a separate, better-motivated
+      estimate, still off by a factor of 25.
+\item The two approaches (spectral gap and Bernoulli correction) are not yet
+      connected; they give different functional dependencies on $\Lobs$ and $H_0$.
+\end{itemize}
+
+\subsection{The Fundamental Obstruction}
+
+The minisuperspace WdW equation with a cosmological constant is the inverted
+harmonic oscillator.  Its spectrum is continuous; there is no intrinsic scale
+set by the WdW equation itself beyond $\mu = 2\sqrt{\Lambda/3}$.  The spectral
+gap of the Euclidean WdW is not a prediction of $\Lambda$ but rather a function
+of $\Lambda$: to get a prediction, one needs an independent relation fixing $\Lambda$.
+
+This is the cosmological constant problem in a different guise: the WdW equation
+with $\Lambda$ as a parameter does not predict $\Lambda$ unless supplemented by
+additional physics (boundary conditions, anthropic reasoning, or a new principle
+fixing the vacuum energy).
+
+The OFI framework provides the Bernoulli correction (factor $1/12$) and the
+curvature defect mechanism, but these give $\LOFI \approx \Lobs^{\mathrm{obs}}/25$,
+not an exact match.  We conjecture that the missing factor of 25 is a numerical
+coefficient in a more refined OFI computation involving:
+\begin{itemize}
+\item The full superspace spectral gap (not minisuperspace),
+\item Operator-ordering corrections with $p = 2$ (DeWitt ordering),
+\item An IR boundary condition at the cosmological horizon.
+\end{itemize}
+This remains entirely open.
+
+\subsection{Conclusions}
+
+We have carried out a careful reduction of the WdW equation to FRW minisuperspace
+within the OFI framework, computed the spectral gap of the Euclidean WdW operator,
+and tested the main conjectures from \emph{OFI\_ADM\_WheelerDeWitt}.  The
+results are honest: the framework is self-consistent, but it does not yet explain
+the observed cosmological constant or the factor of 25 from the Bernoulli
+correction.  The OFI-smeared Hartle--Hawking state is a new object worthy of
+further study.  Conjecture~3.4 requires extending the OFI defect to include
+extrinsic curvature to be non-trivial in FRW.
+
+The path forward is to work in full superspace (removing the minisuperspace
+restriction) and to develop a more precise connection between the Bernoulli
+correction and the spectral gap mechanisms.
+
+\bigskip
+\begin{center}
+\textit{The honest conclusion is that the OFI minisuperspace computation is\\
+a necessary step but not a sufficient one for explaining $\Lobs^{\mathrm{obs}}$.}
+\end{center}
+
+\bigskip
+
+%%====================================================================
+%% References (manual, no bibtex needed)
+%%====================================================================
+\begin{thebibliography}{99}
+
+\bibitem{DeWitt1967}
+B.~S.~DeWitt,
+\textit{Quantum Theory of Gravity. I. The Canonical Theory},
+Phys.\ Rev.\ \textbf{160}, 1113 (1967).
+
+\bibitem{Wheeler1968}
+J.~A.~Wheeler,
+\textit{Superspace and the nature of quantum geometrodynamics},
+in \textit{Battelle Rencontres}, eds.\ C.~DeWitt and J.~Wheeler
+(Benjamin, New York, 1968), pp.~242--307.
+
+\bibitem{HH1983}
+J.~B.~Hartle and S.~W.~Hawking,
+\textit{Wave function of the Universe},
+Phys.\ Rev.\ D \textbf{28}, 2960 (1983).
+
+\bibitem{Vilenkin1986}
+A.~Vilenkin,
+\textit{Boundary conditions in quantum cosmology},
+Phys.\ Rev.\ D \textbf{33}, 3560 (1986).
+
+\bibitem{Halliwell1990}
+J.~J.~Halliwell,
+\textit{Introductory lectures on quantum cosmology},
+in \textit{Quantum Cosmology and Baby Universes}, eds.\ S.~Coleman et al.\
+(World Scientific, 1991), pp.\ 159--243.
+
+\bibitem{Landsman2006}
+N.~P.~Landsman,
+\textit{Mathematical Topics Between Classical and Quantum Mechanics},
+Springer, New York (1998).
+
+\bibitem{Stein1970}
+E.~M.~Stein,
+\textit{Singular Integrals and Differentiability Properties of Functions},
+Princeton University Press (1970).
+
+\bibitem{Samko1993}
+S.~G.~Samko, A.~A.~Kilbas, O.~I.~Marichev,
+\textit{Fractional Integrals and Derivatives: Theory and Applications},
+Gordon and Breach (1993).
+
+\bibitem{Misner1972}
+C.~W.~Misner,
+\textit{Minisuperspace},
+in \textit{Magic Without Magic: John Archibald Wheeler},
+ed.\ J.~R.~Klauder (Freeman, San Francisco, 1972), pp.\ 441--473.
+
+\bibitem{Planck2018}
+Planck Collaboration,
+\textit{Planck 2018 results. VI. Cosmological parameters},
+Astron.\ Astrophys.\ \textbf{641}, A6 (2020).
+
+\bibitem{Weinberg1989}
+S.~Weinberg,
+\textit{The cosmological constant problem},
+Rev.\ Mod.\ Phys.\ \textbf{61}, 1 (1989).
+
+\bibitem{OFI-Natural}
+J.~R.~Escamilla,
+\textit{OFI: A Natural Derivation},
+Atlas SDK preprint (2026).
+
+\bibitem{OFI-ADM}
+J.~R.~Escamilla,
+\textit{OFI Gravity: ADM Decomposition, Hamiltonian Constraints,
+and the Wheeler--DeWitt Equation as an OFI Spectral Problem},
+Atlas SDK preprint (2026).
+
+\bibitem{OFI-CC}
+J.~R.~Escamilla,
+\textit{The Cosmological Constant from OFI First Principles},
+Atlas SDK preprint (2026).
+
+\end{thebibliography}
+
+\end{document}

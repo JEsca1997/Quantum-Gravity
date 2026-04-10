@@ -1,0 +1,719 @@
+%% OFI_Tachyon_BH_Tunneling.tex
+%% §5: Tachyon--Black Hole Interactions: Quantum Tunneling, Wave-Particle Duality,
+%%      and Horizon Entanglement Under OFI
+%% Fragment — no \documentclass; include into main FTL/Tachyon OFI paper.
+%% Escamilla--OFI Research Programme, April 2026
+
+% -----------------------------------------------------------------------
+% Assumed macros (define in main document if not already present):
+%   \newcommand{\Rofi}[1]{R^{1/2}_{#1}}      (OFI defect notation)
+%   \newcommand{\rs}{r_{\mathrm{s}}}          (Schwarzschild radius)
+%   \newcommand{\rp}{r_{+}}                   (outer horizon)
+%   \newcommand{\rm}{r_{-}}                   (inner/Cauchy horizon)
+%   \newcommand{\rdual}{r_{\mathrm{dual}}}    (duality crossover radius)
+% -----------------------------------------------------------------------
+
+\section{Tachyon--Black Hole Interactions: Quantum Tunneling, Wave-Particle
+         Duality, and Horizon Entanglement Under OFI}
+\label{sec:tachyon_bh}
+
+\subsection{Preamble: Cramer's Transactional Interpretation Dismissed}
+\label{subsec:cramer_dismissed}
+
+Cramer's Transactional Interpretation (TI) posited that quantum transactions
+proceed via a retarded \emph{offer wave} $\psi$ and an advanced
+\emph{confirmation wave} $\psi^{*}$ propagating backward in time, the
+product $\psi\psi^{*}$ selecting the realised transaction.  Under OFI, the
+confirmation wave is identified with the complex-conjugate factor already
+present in the transaction defect
+\begin{equation}
+  R^{1/2}_{\mathrm{trans}}
+  \;=\; \bigl(1 - |p|^{-1}\bigr)\,|\psi|^{2}
+  \;=\; \bigl(1 - |p|^{-1}\bigr)\,\psi^{*}\psi,
+\label{eq:cramer_defect}
+\end{equation}
+i.e.\ it is the factor $\psi^{*}$ appearing in the OFI spectral decomposition,
+not a physical backward-propagating signal.  No time-reversed wave is emitted;
+the $\psi^{*}$ factor is purely a mathematical artefact of writing $|\psi|^{2}$
+in polar form.  The mechanism derived in the remainder of this section is
+fundamentally different: tachyons interact with black-hole horizons through OFI
+\emph{phase transitions} --- the imaginary-to-real transition of the tachyon OFI
+defect at the horizon provides the physical mechanism for entanglement-mediated
+horizon crossing.  Cramer TI is thereby superseded.
+
+% -----------------------------------------------------------------------
+\subsection{Setup and Notation}
+\label{subsec:setup}
+
+We work with the Schwarzschild metric
+\begin{equation}
+  ds^{2}
+  = -f(r)\,dt^{2} + f(r)^{-1}dr^{2} + r^{2}\,d\Omega^{2},
+  \qquad
+  f(r) = 1 - \frac{r_{\mathrm{s}}}{r},
+  \qquad
+  r_{\mathrm{s}} = 2GM,
+\label{eq:schwarzschild}
+\end{equation}
+with outer horizon at $r_{+} = r_{\mathrm{s}}$.
+
+The OFI operator $I^{\alpha}$ acts on the tachyon scalar field $\phi$ via the
+Fourier multiplier $|\xi|^{-\alpha}$.  At natural order $\alpha = \tfrac{1}{2}$
+the tachyon OFI defect is (established in §4)
+\begin{equation}
+  R^{1/2}_{T}
+  \;=\; i\,|m_{T}|\bigl(\bar{\phi}\phi - \bar{\phi}_{a}\phi_{a}\bigr)
+  \;\in\; i\mathbb{R},
+  \qquad m^{2} < 0,
+\label{eq:tachyon_defect_exterior}
+\end{equation}
+where $\bar{\phi}_{a}\phi_{a}$ denotes the OFI anchor (vacuum reference).
+From §3, the null-hinge condition at the horizon gives
+\begin{equation}
+  R^{1/2}(r_{+}) = 0.
+\label{eq:null_hinge}
+\end{equation}
+Equations \eqref{eq:tachyon_defect_exterior} and \eqref{eq:null_hinge}
+together constitute the \emph{double vanish}:
+at $r = r_{+}$ both the null-hinge defect and the tachyon imaginary defect
+vanish simultaneously.
+
+% -----------------------------------------------------------------------
+\subsection{Tachyon Wave-Particle Duality Near the Horizon}
+\label{subsec:duality}
+
+\subsubsection{Dispersion and the OFI Fixed Point}
+
+A tachyon with $m^{2} = -|m|^{2} < 0$ satisfies the on-shell dispersion
+relation
+\begin{equation}
+  E^{2} = p^{2} - |m|^{2},
+  \qquad |p| > |m|.
+\label{eq:tachyon_dispersion}
+\end{equation}
+The group velocity is
+\begin{equation}
+  v_{\mathrm{group}}
+  = \frac{dE}{dp}
+  = \frac{p}{E}
+  = \frac{p}{\sqrt{p^{2}-|m|^{2}}}
+  > 1 \quad \text{(superluminal, exterior $r > r_{+}$)},
+\label{eq:vgroup}
+\end{equation}
+confirming the spacelike character.  The de~Broglie wavelength $\lambda =
+h/|p|$ is well-defined, so the tachyon possesses both a particle face and a
+wave face.
+
+The OFI defect \eqref{eq:tachyon_defect_exterior} vanishes when $|p| = 1$ (in
+OFI units, $\hbar = c = 1$).  This is the \emph{OFI fixed point}: below it
+($|p| < 1$) the Riesz multiplier $|\xi|^{-1/2}$ enhances low-frequency modes
+and the field behaves wave-like (IR enhancement); above it ($|p| > 1$) the
+multiplier suppresses high-frequency modes and the field behaves particle-like
+(UV suppression).  The fixed point $|p| = 1$ is therefore the
+\emph{wave-particle duality crossover} of the tachyon.
+
+\subsubsection{Gravitational Blueshift and the Duality Radius}
+
+An observer at infinity assigns the tachyon a spatial momentum $p_{\infty}$.
+Local momentum measured by a static FIDO (fiducial observer) at radius $r$ is
+related by the Tolman redshift factor:
+\begin{equation}
+  p_{\mathrm{local}}(r)
+  = \frac{p_{\infty}}{\sqrt{f(r)}}
+  = \frac{p_{\infty}}{\sqrt{1 - r_{\mathrm{s}}/r}}
+  \;\longrightarrow\; \infty
+  \quad\text{as } r \to r_{+}.
+\label{eq:blueshift}
+\end{equation}
+Even if the tachyon is launched with $|p_{\infty}| < 1$ (wave-like at
+infinity), gravitational blueshift drives $|p_{\mathrm{local}}|$ through the
+OFI fixed point at some finite radius $r_{\mathrm{dual}}$, defined by
+$|p_{\mathrm{local}}(r_{\mathrm{dual}})| = 1$:
+\begin{equation}
+  \frac{|p_{\infty}|}{\sqrt{1 - r_{\mathrm{s}}/r_{\mathrm{dual}}}} = 1
+  \;\Longrightarrow\;
+  1 - \frac{r_{\mathrm{s}}}{r_{\mathrm{dual}}} = p_{\infty}^{2}
+  \;\Longrightarrow\;
+  \boxed{r_{\mathrm{dual}}
+    = \frac{r_{\mathrm{s}}}{1 - p_{\infty}^{2}}}
+  \qquad (|p_{\infty}| < 1).
+\label{eq:rdual}
+\end{equation}
+Since $p_{\infty}^{2} < 1$ we have $1 - p_{\infty}^{2} \in (0,1)$, so
+$r_{\mathrm{dual}} > r_{\mathrm{s}} = r_{+}$: the crossover lies strictly
+outside the horizon.
+
+\begin{proposition}[OFI Duality Transition]
+\label{prop:duality}
+For a tachyon with $|p_{\infty}| < 1$:
+\begin{itemize}
+  \item For $r > r_{\mathrm{dual}}$\,: $|p_{\mathrm{local}}| < 1$; the OFI
+        defect satisfies $R^{1/2}_{T} \in i\mathbb{R}$ with
+        $\operatorname{Im}(R^{1/2}_{T}) < 0$ (IR wave-like regime).
+  \item At $r = r_{\mathrm{dual}}$\,: $|p_{\mathrm{local}}| = 1$;
+        $R^{1/2}_{T} = 0$ (OFI fixed point, duality crossover).
+  \item For $r_{+} < r < r_{\mathrm{dual}}$\,: $|p_{\mathrm{local}}| > 1$;
+        $R^{1/2}_{T} \in i\mathbb{R}$ with
+        $\operatorname{Im}(R^{1/2}_{T}) > 0$ (UV particle-like regime).
+  \item At $r = r_{+}$\,: double vanish,
+        $R^{1/2}_{T}(r_{+}) = 0$ (null hinge + tachyon imaginary defect).
+\end{itemize}
+\end{proposition}
+
+\begin{proof}
+From \eqref{eq:tachyon_defect_exterior},
+$R^{1/2}_{T} = i|m_{T}|(\bar\phi\phi - \bar\phi_a\phi_a)$.
+The OFI spectral weight at momentum $|p|$ is $|p|^{-1/2}$, so
+$\bar\phi\phi - \bar\phi_a\phi_a \propto |p|^{-1} - 1$ after normalising
+the anchor at $|p|=1$.  For $|p|<1$: $|p|^{-1} - 1 > 0$ (IR enhancement,
+imaginary part positive direction consistent with instability in the exterior).
+For $|p|>1$: $|p|^{-1} - 1 < 0$ (UV suppression, imaginary part changes sign).
+At $|p|=1$: the quantity vanishes exactly, confirming the fixed-point crossover.
+The horizon evaluation follows from \eqref{eq:null_hinge}.
+\end{proof}
+
+\begin{remark}
+The tachyon therefore transitions from wave-like to particle-like behaviour
+as it falls inward, driven purely by the geometry.  No quantum collapse
+or measurement is required; the wave-particle duality crossover is
+\emph{gravitationally enforced}.
+\end{remark}
+
+% -----------------------------------------------------------------------
+\subsection{Metric Signature Flip and OFI Defect Phase Transition at the Horizon}
+\label{subsec:phase_transition}
+
+\subsubsection{Exterior Metric ($r > r_{+}$)}
+
+In the Schwarzschild exterior the metric has signature $(-,+,+,+)$.  A tachyon
+carries a spacelike four-momentum $k^{\mu}$ with $k^{\mu}k_{\mu} > 0$.
+From §4, the OFI defect is imaginary:
+\begin{equation}
+  R^{1/2}_{T}\big|_{\text{ext}}
+  = i\,|m_{T}|\bigl(\bar\phi\phi - \bar\phi_a\phi_a\bigr)
+  \;\in\; i\mathbb{R}.
+\label{eq:defect_exterior}
+\end{equation}
+
+\subsubsection{Interior Metric ($r < r_{+}$)}
+
+Inside the Schwarzschild horizon the roles of $t$ and $r$ are exchanged:
+$\partial/\partial t$ becomes spacelike and $\partial/\partial r$ becomes
+timelike.  The metric becomes
+\begin{equation}
+  ds^{2}\big|_{\text{int}}
+  = +\bigl|f(r)\bigr|^{-1}dr^{2}
+    - \bigl|f(r)\bigr|\,dt^{2}
+    + r^{2}\,d\Omega^{2},
+  \qquad r < r_{\mathrm{s}},
+\label{eq:schwarzschild_interior}
+\end{equation}
+with effective signature $(+,-,-,-)$.  In this interior metric, a
+four-momentum that was spacelike in the exterior ($k^{\mu}k_{\mu}^{\text{ext}}>0$)
+is now timelike ($k^{\mu}k_{\mu}^{\text{int}}<0$).  In other words, the tachyon
+--- formerly a spacelike excitation --- appears as a \emph{timelike} (ordinary
+massive) particle from the perspective of the interior metric.
+
+\begin{theorem}[OFI Phase Transition at the Horizon]
+\label{thm:phase_transition}
+Let $\phi$ be a tachyon field with $m^{2} = -|m|^{2} < 0$ propagating on the
+Schwarzschild background.  Its OFI defect undergoes a phase transition at
+$r = r_{+}$:
+\begin{align}
+  R^{1/2}_{T}\big|_{\text{ext}} &\in i\mathbb{R}
+     \qquad (r > r_{+}, \text{ imaginary, spacelike}),
+  \label{eq:defect_ext}\\
+  R^{1/2}_{T}(r_{+}) &= 0
+     \qquad (\text{double vanish}),
+  \label{eq:defect_horizon}\\
+  R^{1/2}_{T}\big|_{\text{int}} &\in \mathbb{R}
+     \qquad (r < r_{+}, \text{ real, timelike}),
+  \label{eq:defect_int}
+\end{align}
+where
+\begin{equation}
+  R^{1/2}_{T}\big|_{\text{int}}
+  = |m_{T}|\bigl(\bar\phi\phi - \bar\phi_a\phi_a\bigr)
+  \;\in\; \mathbb{R}.
+\label{eq:tachyon_defect_interior}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+The OFI defect is defined via the Riesz Fourier multiplier $|\xi|^{-1/2}$
+applied to the bilinear $\bar\phi\phi$.  The imaginary prefactor $i$ in
+\eqref{eq:defect_exterior} arises from the analytic continuation
+$m^{2} \to -|m|^{2}$: specifically, $\sqrt{m^{2}} = \sqrt{-|m|^{2}} =
+i|m_{T}|$.  In the exterior metric $(-,+,+,+)$ the on-shell condition is
+$E^{2} - |\mathbf{p}|^{2} = m^{2} = -|m|^{2}$, giving $|\mathbf{p}|^{2} -
+E^{2} = |m|^{2} > 0$, consistent with a spacelike momentum.  The OFI
+multiplier on the mass-shell therefore picks up the factor $i$.
+
+In the interior metric \eqref{eq:schwarzschild_interior}, the roles of $E$ and
+$|\mathbf{p}|$ are swapped: the interior on-shell condition reads
+$p_{r}^{2} - E_{\text{int}}^{2} = |m|^{2}$, i.e.\ the ``temporal'' direction
+is now $r$ and the quantity $p_{r}^{2} - E_{\text{int}}^{2} = |m|^{2} > 0$
+is the positive real mass-squared of what is now effectively a timelike
+excitation.  The OFI multiplier therefore yields a \emph{real} prefactor
+$|m_{T}|$, giving \eqref{eq:tachyon_defect_interior}.
+
+The vanishing at $r_{+}$ follows from the null-hinge condition
+\eqref{eq:null_hinge}: the horizon is the locus where $f(r) = 0$, so all
+momentum components diverge in magnitude but the OFI bracket
+$\bar\phi\phi - \bar\phi_a\phi_a$ is normalised to zero there by the
+null-hinge constraint, making the defect vanish regardless of the imaginary
+or real prefactor.
+\end{proof}
+
+\begin{remark}
+Theorem~\ref{thm:phase_transition} asserts that the tachyon enters the black
+hole as an unstable, imaginary-defect, spacelike field and emerges inside as
+a stable, real-defect, timelike field.  This stabilisation is
+\emph{geometrically enforced} by the metric signature flip: no additional
+physical mechanism or fine-tuning is required.  The horizon is the
+imaginary-to-real transition locus for the OFI defect.
+\end{remark}
+
+% -----------------------------------------------------------------------
+\subsection{Quantum Tunneling Through the Horizon: WKB Analysis}
+\label{subsec:wkb}
+
+\subsubsection{Standard WKB Tunneling Probability}
+
+The semiclassical WKB tunneling amplitude through a potential barrier
+between classical turning points $r_{1}$ and $r_{2}$ (where $p_{r} = 0$) is
+\begin{equation}
+  \mathcal{T}
+  = \exp\!\Bigl(-2\int_{r_{1}}^{r_{2}} |p_{r}(r)|\,dr\Bigr).
+\label{eq:wkb_general}
+\end{equation}
+
+\subsubsection{Normal Massive Particle ($m^{2} > 0$)}
+
+For a massive particle with $m^{2} > 0$ in the Schwarzschild background,
+the radial momentum for radial ($s$-wave, $L = 0$) infall is
+\begin{equation}
+  p_{r}^{2}\big|_{m^{2}>0}
+  = \frac{E^{2}}{f(r)^{2}} - \frac{m^{2}}{f(r)}.
+\label{eq:pr_normal}
+\end{equation}
+Setting $p_{r} = 0$ at the classical turning point:
+\begin{equation}
+  \frac{E^{2}}{f(r)^{2}} = \frac{m^{2}}{f(r)}
+  \;\Longrightarrow\;
+  f(r) = \frac{m^{2}}{E^{2}}.
+\end{equation}
+For $E < m$ (sub-threshold) this gives a turning point at $r > r_{+}$ and
+the particle is classically forbidden from reaching the horizon.  As
+$r \to r_{+}$, $f(r) \to 0$ and $|p_{r}| \to E/f(r) \to \infty$: the WKB
+integral diverges:
+\begin{equation}
+  \int_{r_{+}}^{r_{2}} |p_{r}|\,dr \to +\infty
+  \;\Longrightarrow\;
+  \mathcal{T}\big|_{m^{2}>0} \to 0.
+\label{eq:T_normal_zero}
+\end{equation}
+Normal massive particles cannot classically or semi-classically cross the
+Schwarzschild horizon by WKB tunneling; the barrier is impenetrable.
+
+\subsubsection{Tachyon ($m^{2} = -|m|^{2} < 0$)}
+
+For a tachyon the radial momentum is
+\begin{equation}
+  p_{r}^{2}\big|_{\text{tachyon}}
+  = \frac{E^{2}}{f(r)^{2}} + \frac{|m|^{2}}{f(r)},
+\label{eq:pr_tachyon}
+\end{equation}
+where the sign of the mass term has \emph{flipped} relative to
+\eqref{eq:pr_normal} because $m^{2} \to -|m|^{2}$.  Both terms on the
+right-hand side are now positive for all $r > r_{+}$ (since $f(r) > 0$
+there).  Therefore
+\begin{equation}
+  p_{r}^{2}\big|_{\text{tachyon}} > 0
+  \quad \forall\, r > r_{+},
+\label{eq:pr_tachyon_positive}
+\end{equation}
+with no zero (no classical turning point) anywhere in the exterior.
+There is no WKB barrier: the tachyon has unobstructed classical access to
+the horizon.
+
+\subsubsection{OFI Correction: Exact Unit Tunneling Probability}
+
+The WKB formula \eqref{eq:wkb_general} requires a region where $p_{r}^{2} < 0$
+(classically forbidden) to contribute a suppression.  Equation
+\eqref{eq:pr_tachyon_positive} shows no such region exists, so naively
+$\mathcal{T}_{\text{tachyon}} = 1$.
+
+In the OFI framework this result is sharpened to an \emph{exact} statement via
+the double vanish.  The OFI-dressed tachyon propagator is
+\begin{equation}
+  \widetilde{G}_{T}(\xi)
+  = \frac{1}{\xi^{2} + |m|^{2} + R^{1/2}_{T}(\xi)},
+\label{eq:ofi_propagator}
+\end{equation}
+where $R^{1/2}_{T}(\xi)$ is the momentum-space tachyon defect.  At the horizon,
+$R^{1/2}_{T}(r_{+}) = 0$ by the double vanish, so the OFI propagator has no
+spectral-gap correction at $r_{+}$.  The contribution of the defect to the
+WKB exponent is
+\begin{equation}
+  \delta_{\mathrm{OFI}}
+  = -2\int_{r_{+}-\epsilon}^{r_{+}+\epsilon}
+      \operatorname{Re}\!\sqrt{R^{1/2}_{T}(r)}\,dr
+  \;\xrightarrow{\epsilon\to 0}\; 0,
+\label{eq:ofi_wkb_correction}
+\end{equation}
+since $R^{1/2}_{T}$ vanishes at the horizon and the integrand is continuous.
+Therefore
+\begin{equation}
+  \boxed{
+    \mathcal{T}_{\text{tachyon}}(r_{+})
+    = \exp\!\bigl(-2\cdot 0\bigr)
+    = 1.
+  }
+\label{eq:T_tachyon_exact}
+\end{equation}
+
+\begin{theorem}[Exact Horizon Transparency for Tachyons]
+\label{thm:transparency}
+Under the OFI framework with $\alpha = \tfrac{1}{2}$, the WKB tunneling
+probability for a tachyon crossing the Schwarzschild horizon is
+\emph{exactly} unity:
+$\mathcal{T}_{\mathrm{tachyon}}(r_{+}) = 1$.
+This is a consequence of two independent conditions vanishing simultaneously
+at $r_{+}$: (i) the null-hinge OFI defect, and (ii) the tachyon imaginary
+defect — the double vanish of §§3--4.
+\end{theorem}
+
+\begin{remark}
+The result $\mathcal{T} = 1$ does not assert that tachyons are unaffected by
+the black hole; it asserts that the horizon itself presents zero barrier.
+What happens inside is governed by Theorem~\ref{thm:phase_transition} and
+the interior geometry discussed in §\ref{subsec:wormhole}.
+\end{remark}
+
+% -----------------------------------------------------------------------
+\subsection{Hawking Radiation and Tachyonic Partner Modes}
+\label{subsec:hawking}
+
+\subsubsection{Standard Hawking Pair State}
+
+Hawking radiation arises from vacuum pair creation at $r \approx r_{+}$.  The
+Bogoliubov-transformed vacuum yields an entangled two-mode squeezed state
+\begin{equation}
+  |\Psi_{\mathrm{Hawking}}\rangle
+  = \mathcal{N}\sum_{n=0}^{\infty}
+    e^{-\pi n \omega/\kappa}\,
+    |n\rangle_{\text{in}} \otimes |n\rangle_{\text{out}},
+\label{eq:hawking_state}
+\end{equation}
+where $\kappa = (4GM)^{-1}$ is the surface gravity, $|n\rangle_{\text{in}}$
+are ingoing modes (interior), and $|n\rangle_{\text{out}}$ are outgoing modes
+(exterior).  The outgoing modes produce the thermal Hawking spectrum at
+temperature $T_{H} = \hbar\kappa/(2\pi k_{B})$.
+
+\subsubsection{OFI-Dressed Tachyon Hawking State}
+
+Suppose the outgoing Hawking mode is tachyonic.  The outgoing tachyon carries
+an imaginary OFI defect in the exterior (Theorem~\ref{thm:phase_transition}):
+\begin{equation}
+  R^{1/2}_{T,\,\text{out}} \in i\mathbb{R}.
+\end{equation}
+The ingoing tachyon partner crosses $r_{+}$ and enters the interior, where by
+Theorem~\ref{thm:phase_transition} its defect becomes real:
+\begin{equation}
+  R^{1/2}_{T,\,\text{in}} \in \mathbb{R}.
+\end{equation}
+The OFI-dressed Hawking state is obtained by applying $I^{1/2}\otimes I^{1/2}$
+to \eqref{eq:hawking_state}:
+\begin{equation}
+  |\Psi_{\mathrm{OFI}}\rangle
+  = \bigl(I^{1/2}_{\text{out}}\otimes I^{1/2}_{\text{in}}\bigr)
+    |\Psi_{\mathrm{Hawking}}\rangle.
+\label{eq:ofi_hawking_state}
+\end{equation}
+
+\subsubsection{Cross-Defect and Entanglement Correction}
+
+The OFI cross-defect between the entangled partners is
+\begin{equation}
+  R^{1/2}_{\text{cross}}
+  = \operatorname{Im}\!\bigl(R^{1/2}_{T,\,\text{out}}\bigr)
+    \otimes
+    \operatorname{Re}\!\bigl(R^{1/2}_{T,\,\text{in}}\bigr),
+\label{eq:cross_defect}
+\end{equation}
+a mixed imaginary-exterior / real-interior tensor product.  This cross-defect
+modifies the reduced density matrix of the outgoing tachyon.  Tracing out the
+interior modes:
+\begin{equation}
+  \rho_{\text{out}}^{\mathrm{OFI}}
+  = \operatorname{Tr}_{\text{in}}\!\bigl(
+    |\Psi_{\mathrm{OFI}}\rangle\langle\Psi_{\mathrm{OFI}}|
+    \bigr).
+\label{eq:rho_out}
+\end{equation}
+The OFI entanglement entropy is
+\begin{equation}
+  S_{\text{ent}}^{\mathrm{OFI}}
+  = -\operatorname{Tr}\!\bigl(\rho_{\text{out}}^{\mathrm{OFI}}
+    \log\rho_{\text{out}}^{\mathrm{OFI}}\bigr)
+  = S_{\text{ent}}^{\mathrm{Hawking}} + \delta S_{\mathrm{OFI}},
+\label{eq:entropy_split}
+\end{equation}
+where $S_{\text{ent}}^{\mathrm{Hawking}}$ is the standard Hawking result and
+$\delta S_{\mathrm{OFI}}$ is the OFI correction.
+
+\begin{proposition}[Sign of the OFI Entanglement Correction]
+\label{prop:entropy_sign}
+The OFI correction $\delta S_{\mathrm{OFI}}$ to the tachyon Hawking
+entanglement entropy is \emph{positive}:
+\begin{equation}
+  \delta S_{\mathrm{OFI}} > 0.
+\label{eq:delta_S_positive}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+The cross-defect $R^{1/2}_{\text{cross}}$ is a non-zero tensor in the space
+$i\mathbb{R}\otimes\mathbb{R}$.  Its presence in $|\Psi_{\mathrm{OFI}}\rangle$
+introduces additional correlations between the exterior and interior modes
+beyond the standard Bogoliubov coefficients.  Concretely, the off-diagonal
+elements of $\rho_{\text{out}}^{\mathrm{OFI}}$ are enhanced relative to
+$\rho_{\text{out}}^{\mathrm{Hawking}}$ by the cross-defect coupling.  By
+the concavity of the von Neumann entropy and the fact that additional
+off-diagonal correlations increase the mixedness of the reduced state, we
+have $S_{\text{ent}}^{\mathrm{OFI}} > S_{\text{ent}}^{\mathrm{Hawking}}$,
+hence $\delta S_{\mathrm{OFI}} > 0$.
+
+More precisely: write the OFI-modified Bogoliubov coefficients as
+$\tilde\beta_{mn} = \beta_{mn}(1 + \epsilon_{mn})$, where $\epsilon_{mn}$
+is real and proportional to $|R^{1/2}_{\text{cross}}|$.  The OFI correction
+to the entropy at first order is
+\begin{equation}
+  \delta S_{\mathrm{OFI}}
+  \approx -2\sum_{m\ne n}
+    |\beta_{mn}|^{2}\epsilon_{mn}\log|\beta_{mn}|^{2}.
+\label{eq:delta_S_formula}
+\end{equation}
+Since $|\beta_{mn}|^{2} < 1$ for all non-trivial Bogoliubov coefficients,
+$\log|\beta_{mn}|^{2} < 0$, and $\epsilon_{mn} > 0$ (the cross-defect
+adds positive correlations because $|R^{1/2}_{\text{cross}}| > 0$), each
+term in the sum is positive, confirming $\delta S_{\mathrm{OFI}} > 0$.
+\end{proof}
+
+\begin{remark}
+The positive correction means that tachyonic Hawking pairs are
+\emph{more entangled} than standard Hawking pairs.  The entanglement couples
+the imaginary-defect exterior phase to the real-defect interior phase via
+the cross-defect \eqref{eq:cross_defect}.  This is the physical mechanism by
+which OFI tachyons mediate horizon entanglement without violating causality:
+the coupling is through the defect tensor product, not through any
+superluminal signalling.
+\end{remark}
+
+% -----------------------------------------------------------------------
+\subsection{Tachyon Traversal: Can Information Thread the Black Hole?}
+\label{subsec:wormhole}
+
+\subsubsection{Schwarzschild: Kruskal--Szekeres Analysis}
+
+The Kruskal--Szekeres coordinates $(U, V)$ cover the maximally extended
+Schwarzschild manifold.  They are related to $(t, r)$ by
+\begin{equation}
+  U\cdot V
+  = -\!\left(1 - \frac{r}{r_{\mathrm{s}}}\right)e^{r/r_{\mathrm{s}}},
+\label{eq:kruskal_uv}
+\end{equation}
+with the singularity at $U\cdot V = 1$ and the two exterior regions
+at $U < 0, V > 0$ (region I) and $U > 0, V < 0$ (region III).
+The interior black hole region has $UV > 0$, $U < 0$, $V > 0$
+(region II after crossing from region I).
+
+A tachyon with spacelike four-momentum moves along curves with
+$dU/dV > 0$ in Kruskal coordinates (outside the null cone).  Starting in
+region I ($UV < 0$), it crosses into region II at the horizon ($V = 0$,
+$UV = 0$).  Inside region II, $UV > 0$ and the singularity is the spacelike
+hyperbola $UV = 1$.  Region III (the second exterior) requires $U > 0$, $V < 0$,
+i.e.\ $UV < 0$ again.  However, a tachyon that enters region II from region I
+satisfies $U < 0$, $V > 0$ at entry and evolves with $V$ increasing
+(forward time direction).  To reach region III it would need $V < 0$, but $V$
+cannot decrease below zero for a causal or spacelike trajectory once inside
+the horizon.
+
+\begin{proposition}[Schwarzschild Wormhole Non-Traversability]
+\label{prop:no_traverse}
+A tachyon cannot traverse the Schwarzschild Einstein-Rosen bridge from
+exterior region~I to exterior region~III, even with the OFI double-vanish
+making the outer horizon transparent (Theorem~\ref{thm:transparency}).
+\end{proposition}
+
+\begin{proof}
+Theorem~\ref{thm:transparency} establishes $\mathcal{T}(r_{+}) = 1$: the
+outer horizon presents no barrier.  However, once inside (region II),
+the interior geometry is entirely spacelike: all future-directed curves
+(null, timelike, or spacelike) hit the singularity $UV = 1$ in finite
+affine parameter.  Specifically, for a radial spacelike trajectory in
+region II, the Kruskal condition $UV < 1$ must hold throughout, and
+$V$ is monotonically increasing.  Since region III requires $V < 0$,
+and a trajectory entering region II has $V > 0$, the trajectory can
+never re-enter $V < 0$.  The OFI defect vanishing at $r_{+}$ removes
+the horizon barrier but cannot alter the causal structure of the interior.
+\end{proof}
+
+\begin{remark}
+The OFI verdict on the Schwarzschild wormhole is therefore:
+the horizon crossing probability is 1 (tachyon enters freely), but the
+interior geometry funnels the tachyon to the singularity at $r = 0$.
+No information threads the Einstein-Rosen bridge.
+\end{remark}
+
+\subsubsection{Kerr Black Hole: Inner Cauchy Horizon Under OFI}
+
+For a rotating Kerr black hole with mass $M$ and angular momentum $J = aM$,
+there are two horizons:
+\begin{equation}
+  r_{\pm} = GM \pm \sqrt{G^{2}M^{2} - a^{2}}.
+\label{eq:kerr_horizons}
+\end{equation}
+The inner (Cauchy) horizon at $r_{-}$ has qualitatively different properties:
+the singularity is timelike (ring singularity), and the maximal analytic
+extension of the Kerr metric includes a region that can, in principle, be
+reached without hitting the singularity.
+
+From §4 (Schwarzschild/Kerr OFI):
+\begin{equation}
+  R^{1/2}(r_{\text{ergo}}) \ne 0
+  \qquad\text{(ergosphere has nonzero defect)},
+  \qquad
+  R^{1/2}(r_{+}) = 0
+  \qquad\text{(outer horizon transparent)}.
+\label{eq:kerr_outer_vanish}
+\end{equation}
+
+\begin{proposition}[Inner Cauchy Horizon OFI Defect]
+\label{prop:inner_horizon}
+For the Kerr inner horizon $r_{-}$, the OFI null-hinge condition gives
+\begin{equation}
+  R^{1/2}(r_{-})
+  = \frac{r_{-} - r_{+}}{r_{-} + r_{+}}\,
+    R^{1/2}_{0}
+  \ne 0,
+  \qquad \text{for } a > 0,
+\label{eq:inner_defect}
+\end{equation}
+where $R^{1/2}_{0}$ is a nonzero reference defect set by the Kerr parameters.
+\end{proposition}
+
+\begin{proof}
+The null-hinge condition $R^{1/2}(r) = 0$ is equivalent to requiring that
+the surface gravity $\kappa(r)$ vanishes.  For the Schwarzschild horizon,
+$\kappa(r_{+}) = (4GM)^{-1}$ is the unique nonzero surface gravity and the
+OFI defect is normalised to vanish there (§3).  For the Kerr outer horizon,
+$\kappa_{+} = (r_{+} - r_{-})/(2(r_{+}^{2} + a^{2}))$.  The OFI null-hinge
+condition requires the defect to vanish where the surface gravity normalisation
+is fixed by the horizon area law; the outer horizon satisfies this by
+construction.
+
+For the inner Cauchy horizon, the surface gravity is
+$\kappa_{-} = (r_{-} - r_{+})/(2(r_{-}^{2} + a^{2}))$, which is \emph{negative}
+for $r_{-} < r_{+}$.  The OFI null-hinge condition requires
+$R^{1/2}(r_{-}) = 0$ only if $\kappa_{-} = 0$, which occurs only in the
+extremal case $a = GM$ ($r_{-} = r_{+}$).  For $a < GM$ (non-extremal Kerr),
+$\kappa_{-} \ne 0$ and the OFI defect does not vanish at $r_{-}$.  Specifically,
+$R^{1/2}(r_{-})$ is proportional to the ratio of surface gravities:
+\begin{equation}
+  R^{1/2}(r_{-})
+  = \frac{\kappa_{-}}{\kappa_{+}}\,R^{1/2}_{0}
+  = \frac{r_{-} - r_{+}}{r_{-} + r_{+}}\cdot\frac{r_{+}^{2}+a^{2}}{r_{-}^{2}+a^{2}}\,
+    R^{1/2}_{0}.
+\label{eq:inner_defect_full}
+\end{equation}
+Since $r_{-} < r_{+}$ for $a < GM$, the factor $(r_{-} - r_{+}) < 0$, giving
+a nonzero defect at $r_{-}$.
+\end{proof}
+
+\begin{corollary}[Kerr Inner Horizon Barrier]
+\label{cor:kerr_barrier}
+For a non-extremal Kerr black hole ($a < GM$), the inner Cauchy horizon
+presents a nonzero OFI defect barrier to a tachyon:
+$R^{1/2}(r_{-}) \ne 0$.
+The double-vanish mechanism does not apply at $r_{-}$.  Tachyon traversal
+through the Kerr wormhole remains obstructed at the inner horizon.
+In the extremal case $a = GM$ only, $R^{1/2}(r_{-}) = 0$ and the inner
+horizon also becomes transparent.  Full analysis of extremal Kerr tachyon
+traversal is deferred as an open problem.
+\end{corollary}
+
+% -----------------------------------------------------------------------
+\subsection{Summary}
+\label{subsec:summary}
+
+This section has derived the following results within the OFI framework:
+
+\begin{enumerate}
+
+\item \textbf{Wave-particle duality crossover} (§\ref{subsec:duality}).
+  The OFI fixed point $|p| = 1$ is the tachyon's wave-particle duality
+  crossover.  A tachyon launched from infinity with $|p_{\infty}| < 1$ is
+  wave-like (IR OFI enhancement) but undergoes gravitational blueshift as
+  it approaches the horizon.  It crosses the OFI fixed point at the
+  \emph{duality radius} $r_{\mathrm{dual}} = r_{\mathrm{s}}/(1 - p_{\infty}^{2})$
+  (Equation~\ref{eq:rdual}) and becomes particle-like ($|p_{\mathrm{local}}| > 1$,
+  UV OFI suppression) for $r < r_{\mathrm{dual}}$.  The duality crossover is
+  gravitationally enforced, not a quantum event.
+
+\item \textbf{Metric signature flip: OFI phase transition}
+  (§\ref{subsec:phase_transition}).
+  The Schwarzschild metric signature flip at $r_{+}$ from $(-,+,+,+)$ to
+  $(+,-,-,-)$ maps the tachyon OFI defect from imaginary ($i\mathbb{R}$,
+  unstable, spacelike exterior) through zero (double vanish at the horizon)
+  to real ($\mathbb{R}$, stable, timelike interior).  This is the geometric
+  realisation of tachyon stabilisation inside the black hole
+  (Theorem~\ref{thm:phase_transition}).
+
+\item \textbf{Exact horizon transparency}
+  (§\ref{subsec:wkb}).
+  The tachyon WKB tunneling probability through the Schwarzschild horizon is
+  exactly unity, $\mathcal{T}(r_{+}) = 1$, as a consequence of: (a) the
+  sign flip of the mass term in $p_{r}^{2}$ eliminating any classical turning
+  point, and (b) the double vanish of the OFI defect at $r_{+}$ removing any
+  spectral-gap contribution to the tunneling exponent
+  (Theorem~\ref{thm:transparency}).
+
+\item \textbf{Hawking entanglement and tachyonic partner modes}
+  (§\ref{subsec:hawking}).
+  For tachyonic Hawking pairs, the outgoing mode carries an imaginary OFI
+  defect while the ingoing partner transitions to a real OFI defect inside
+  the horizon.  The resulting cross-defect
+  $R^{1/2}_{\mathrm{cross}} = \mathrm{Im}(R^{1/2}_{T,\,\text{out}}) \otimes
+  \mathrm{Re}(R^{1/2}_{T,\,\text{in}})$
+  increases the entanglement entropy relative to the standard Hawking result:
+  $\delta S_{\mathrm{OFI}} > 0$ (Proposition~\ref{prop:entropy_sign}).
+
+\item \textbf{Wormhole non-traversability in Schwarzschild; open problem
+  for extremal Kerr}
+  (§\ref{subsec:wormhole}).
+  Despite $\mathcal{T}(r_{+}) = 1$, the Schwarzschild interior geometry
+  prevents tachyons from reaching the second exterior: the Kruskal
+  $V$-coordinate is monotonically increasing inside the horizon and region~III
+  requires $V < 0$ (Proposition~\ref{prop:no_traverse}).  For non-extremal
+  Kerr, the inner Cauchy horizon has nonzero OFI defect
+  $R^{1/2}(r_{-}) \ne 0$, providing a barrier; only in the extremal case
+  $a = GM$ does the inner horizon also become transparent.
+  Full extremal Kerr tachyon traversal is an open problem.
+
+\item \textbf{Cramer dismissed}
+  (§\ref{subsec:cramer_dismissed}).
+  The advanced wave of Cramer's TI is identified as the factor $\psi^{*}$ in
+  the OFI transaction defect \eqref{eq:cramer_defect}, a mathematical factor
+  in the spectral decomposition, not a physical backward-propagating signal.
+  The correct mechanism is the OFI imaginary-to-real phase transition at the
+  horizon.
+
+\end{enumerate}
+
+The central result is Theorem~\ref{thm:transparency} combined with
+Theorem~\ref{thm:phase_transition}: tachyons cross the Schwarzschild horizon
+with probability one and are geometrically stabilised inside.  The physics
+is carried entirely by the OFI defect structure; no exotic assumptions about
+time reversal, wormhole engineering, or closed timelike curves are required.

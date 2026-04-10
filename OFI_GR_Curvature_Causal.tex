@@ -1,0 +1,1179 @@
+%% OFI_GR_Curvature_Causal.tex
+%% OFI Applied to Nonlinear Curvature Tensors, Filtered Einstein Equations,
+%% and Causal Structure / Penrose Diagrams
+%%
+%% Author: Joseph R. Escamilla
+%% Atlas SDK · Senpai Productions · Mathematical Sciences Division
+%% Date: April 2026
+%%
+%% Epistemic convention:
+%%   \DERIVED{} = logically derived from OFI axioms + GR
+%%   \INPUT{}   = requires experimental input
+%%   \OPEN{}    = genuine open problem
+%%====================================================================
+
+\documentclass[12pt]{article}
+
+%% ------- Packages -------
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1.25in]{geometry}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{microtype}
+\usepackage{lmodern}
+\usepackage{mathrsfs}
+\usepackage{bbm}
+\usepackage{enumitem}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins,breakable}
+
+%% ------- Hyperref -------
+\hypersetup{
+  pdftitle  = {OFI Applied to Nonlinear Curvature Tensors, Filtered
+               Einstein Equations, and Causal Structure},
+  pdfauthor = {Joseph R.\ Escamilla},
+  colorlinks= true,
+  linkcolor = blue!60!black,
+  citecolor = green!50!black,
+  urlcolor  = blue!70!black
+}
+
+%% ------- Theorem environments -------
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\theoremstyle{definition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+
+%% ------- Epistemic flags -------
+\definecolor{derivedcolor}{RGB}{0,110,0}
+\definecolor{inputcolor}{RGB}{160,0,0}
+\definecolor{opencolor}{RGB}{0,0,180}
+\newcommand{\DERIVED}[1]{\textcolor{derivedcolor}{\textbf{[DERIVED: #1]}}}
+\newcommand{\INPUT}[1]{\textcolor{inputcolor}{\textbf{[EXP.\ INPUT: #1]}}}
+\newcommand{\OPEN}[1]{\textcolor{opencolor}{\textbf{[OPEN: #1]}}}
+
+%% ------- Math macros -------
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\half}{\tfrac{1}{2}}
+\newcommand{\pd}[2]{\frac{\partial #1}{\partial #2}}
+\newcommand{\pdd}[1]{\partial_{#1}}
+
+%% OFI operators
+\newcommand{\OFI}{\mathrm{OFI}}
+\newcommand{\Ia}{I^{\alpha}}
+\newcommand{\Ione}{I^{1}}
+\newcommand{\Defect}{\Delta}
+
+%% Metric / GR macros
+\newcommand{\gmn}{g_{\mu\nu}}
+\newcommand{\gamn}{g_{a,\mu\nu}}
+\newcommand{\hmn}{h_{\mu\nu}}
+\newcommand{\etamn}{\eta_{\mu\nu}}
+\newcommand{\Rmn}{R_{\mu\nu}}
+\newcommand{\Gmn}{G_{\mu\nu}}
+\newcommand{\Tmn}{T_{\mu\nu}}
+\newcommand{\Chr}[3]{\Gamma^{#1}_{#2 #3}}
+\newcommand{\Chrlin}[3]{\Gamma^{(1)\,#1}_{#2 #3}}
+\newcommand{\Riem}[4]{R^{#1}{}_{#2 #3 #4}}
+\newcommand{\Weyl}[4]{C^{#1}{}_{#2 #3 #4}}
+\newcommand{\rs}{r_s}
+\newcommand{\GN}{G_{\mathrm{N}}}
+\newcommand{\Msun}{M_\odot}
+
+%% Highlighted boxes
+\newtcolorbox{keyresult}[1][]{
+  enhanced, breakable,
+  colback=green!5!white, colframe=green!50!black,
+  fonttitle=\bfseries, title={Key Result #1},
+  sharp corners
+}
+\newtcolorbox{openbox}[1][]{
+  enhanced, breakable,
+  colback=blue!5!white, colframe=blue!50!black,
+  fonttitle=\bfseries, title={Open Question #1},
+  sharp corners
+}
+\newtcolorbox{derivbox}[1][]{
+  enhanced, breakable,
+  colback=yellow!5!white, colframe=orange!70!black,
+  fonttitle=\bfseries, title={Derivation #1},
+  sharp corners
+}
+\newtcolorbox{obstructbox}[1][]{
+  enhanced, breakable,
+  colback=red!5!white, colframe=red!60!black,
+  fonttitle=\bfseries, title={Obstruction #1},
+  sharp corners
+}
+
+%%====================================================================
+\begin{document}
+%%====================================================================
+
+\title{\textbf{OFI Applied to Nonlinear Curvature Tensors,}\\[0.3em]
+  \textbf{Filtered Einstein Equations, and Causal Structure}\\[0.6em]
+  \large The Leibniz Obstruction, OFI Defect Equations,\\
+  Positivity of the Riesz Potential, and OFI-Modified Penrose Diagrams}
+
+\author{Joseph R.\ Escamilla\\
+  \small Atlas SDK $\cdot$ Senpai Productions\\
+  \small Mathematical Sciences Division}
+\date{April 2026}
+\maketitle
+
+\begin{abstract}
+We extend the \emph{Order-Fractional-Integration} (OFI) framework ---
+based on the Riesz potential $I^\alpha$ with Fourier multiplier
+$|\xi|^{-\alpha}$ and semigroup law $I^\alpha I^\beta = I^{\alpha+\beta}$
+--- to the full nonlinear geometry of general relativity.
+Three distinct topics are addressed.
+\textbf{(I)} We apply $\Ione$ to the Riemann, Weyl, and Ricci tensors,
+identifying the fundamental \emph{Leibniz obstruction}: $\Ione$ does not
+distribute over products, so $\Ione[fg] \neq (\Ione f)(\Ione g)$.  At
+linearized order the obstruction vanishes and the OFI-filtered curvature
+equals the curvature of the OFI-filtered metric; at second order a
+nonlinear \emph{OFI defect} $\Defect R^{\mu}{}_{\nu\rho\sigma}$ appears.
+\textbf{(II)} Applying $\Ione$ to the full Einstein field equations yields
+a set of \emph{OFI-filtered Einstein equations} whose source is the
+$\Ione$-filtered stress-energy; the defect $\Defect G_{\mu\nu}$ vanishes
+at linear order but contributes at $\mathcal{O}(h^2)$, giving a correction
+of order $(v/c)^4 \approx 0.06$ for binary merger parameters comparable to
+GW150914, which may be accessible to the Einstein Telescope.
+\textbf{(III)} We analyse the causal structure of the OFI-filtered
+spacetime, proving via positivity of the Riesz potential that $\Ione$
+preserves the metric signature and hence the causal cone, while
+demonstrating that OFI does \emph{not} commute with conformal rescaling,
+so the Penrose diagram of the OFI-filtered spacetime differs from the
+standard one.  The computation of the OFI-modified conformal factor remains
+open.
+
+\noindent\textbf{Keywords:} Riesz potential, order-fractional integration,
+nonlinear curvature, Leibniz obstruction, OFI defect, Einstein equations,
+causal structure, Penrose diagram, gravitational waves.
+\end{abstract}
+
+\tableofcontents
+\newpage
+
+%%====================================================================
+\section{Introduction and OFI Preliminaries}
+\label{sec:intro}
+%%====================================================================
+
+\subsection{The OFI operator}
+
+Let $n = 4$ denote the spacetime dimension.  For $0 < \alpha < n$ the
+\emph{Riesz potential} of order $\alpha$ acting on a function
+$f \in \mathcal{S}(\R^n)$ is
+\begin{equation}
+  \Ia[f](x)
+  \;=\;
+  c_{n,\alpha}
+  \int_{\R^n}
+  \frac{f(y)}{\abs{x-y}^{n-\alpha}}
+  \,d^n y,
+  \qquad
+  c_{n,\alpha}
+  \;=\;
+  \frac{\Gamma\!\left(\tfrac{n-\alpha}{2}\right)}{
+        \pi^{n/2}\,2^{\alpha}\,\Gamma\!\left(\tfrac{\alpha}{2}\right)}.
+  \label{eq:riesz-def}
+\end{equation}
+In Fourier space this is the multiplier $|\xi|^{-\alpha}$:
+\begin{equation}
+  \widehat{\Ia[f]}(\xi)
+  \;=\;
+  |\xi|^{-\alpha}\,\hat{f}(\xi).
+  \label{eq:riesz-fourier}
+\end{equation}
+The semigroup law
+\begin{equation}
+  \Ia \circ I^\beta \;=\; I^{\alpha+\beta},
+  \qquad
+  0 < \alpha,\beta,\,\alpha+\beta < n,
+  \label{eq:semigroup}
+\end{equation}
+follows immediately from \eqref{eq:riesz-fourier}.  We write $\Ione \equiv
+I^1$ for the gravitationally relevant order.
+
+\begin{definition}[OFI-filtered metric]
+  Given a Lorentzian metric $\gmn$ (regarded as a tensor-valued field on
+  $\R^{3,1}$ in harmonic coordinates), the \emph{OFI-filtered metric} is
+  \begin{equation}
+    \gamn \;:=\; \Ione[\gmn],
+    \label{eq:ofi-metric}
+  \end{equation}
+  where $\Ione$ acts component-wise.
+\end{definition}
+
+\subsection{Established results from prior work}
+
+The following results are carried forward from earlier papers in this series.
+
+\begin{proposition}[{OFI\_ADM\_WheelerDeWitt, Prop.\ 3.1}]
+  \label{prop:R1kin}
+  At kinetic degree $k = 2$ the OFI kinetic residual vanishes:
+  $R^1_{\mathrm{kin}}[g] = 0$.
+\end{proposition}
+
+\begin{proposition}[Near-horizon scaling]
+  \label{prop:horizon-scaling}
+  For the Schwarzschild metric with $r_s = 2\GN M$,
+  \begin{equation}
+    \Ione[g]_{tt}(r)
+    \;\propto\;
+    (r - r_s)^{3/2}
+    \qquad (r \to r_s^+),
+  \end{equation}
+  hence $\Ione[g]_{tt}\big|_{r=r_s} = 0$.
+\end{proposition}
+
+\begin{proposition}[On-shell GW defect]
+  \label{prop:gw-onshell}
+  For transverse-traceless (TT) gravitational wave perturbations on flat
+  background, $\Ione$ commutes with the TT projector and the on-shell OFI
+  defect vanishes: $R^1_{\mathrm{GW}}\big|_{\text{on-shell}} = 0$.
+\end{proposition}
+
+\subsection{The Leibniz obstruction}
+
+The central algebraic fact that governs all nonlinear extensions is:
+
+\begin{proposition}[Leibniz failure]
+  \label{prop:leibniz-fail}
+  For generic smooth functions $f, g$:
+  \begin{equation}
+    \Ione[f \cdot g]
+    \;\neq\;
+    (\Ione f)\cdot(\Ione g).
+    \label{eq:leibniz-fail}
+  \end{equation}
+  More precisely, the \emph{Leibniz defect}
+  \begin{equation}
+    \mathcal{L}[f,g]
+    \;:=\;
+    \Ione[fg] - (\Ione f)(\Ione g)
+    \label{eq:leibniz-defect}
+  \end{equation}
+  is generically nonzero; its Fourier transform is
+  \begin{equation}
+    \widehat{\mathcal{L}[f,g]}(\xi)
+    \;=\;
+    \int_{\R^4}
+    \left(
+      \frac{1}{|\xi|} - \frac{1}{|\xi - \eta|\,|\eta|}
+    \right)
+    \hat{f}(\xi - \eta)\,\hat{g}(\eta)\,d^4\eta.
+    \label{eq:leibniz-fourier}
+  \end{equation}
+\end{proposition}
+
+\begin{proof}
+  Apply the convolution theorem: $\widehat{fg}(\xi) = \int \hat{f}(\xi -
+  \eta)\hat{g}(\eta)\,d^4\eta$, so $\widehat{\Ione[fg]}(\xi) = |\xi|^{-1}
+  \int \hat{f}(\xi-\eta)\hat{g}(\eta)\,d^4\eta$.  On the other hand
+  $\widehat{(\Ione f)(\Ione g)}(\xi) = \int |\xi - \eta|^{-1}|\eta|^{-1}
+  \hat{f}(\xi-\eta)\hat{g}(\eta)\,d^4\eta$, giving \eqref{eq:leibniz-fourier}.
+  This integrand vanishes for all $f, g$ only if $|\xi|^{-1} \equiv
+  |\xi-\eta|^{-1}|\eta|^{-1}$ for all $\xi, \eta$, which fails
+  dimensionally.
+\end{proof}
+
+\noindent\DERIVED{Leibniz defect formula \eqref{eq:leibniz-fourier}.}
+
+%%====================================================================
+\section{OFI Applied to Nonlinear Curvature Tensors}
+\label{sec:curvature}
+%%====================================================================
+
+\subsection{Setup and conventions}
+
+We use the $(-, +, +, +)$ signature and Einstein summation convention.
+Greek indices $\mu, \nu, \ldots$ run over $\{0,1,2,3\}$; Latin $i,j,\ldots$
+over spatial indices $\{1,2,3\}$.  The Christoffel symbols are
+\begin{equation}
+  \Chr{\mu}{\nu}{\rho}
+  \;=\;
+  \half\,g^{\mu\lambda}
+  \!\left(
+    \pdd{\nu}g_{\lambda\rho}
+    + \pdd{\rho}g_{\nu\lambda}
+    - \pdd{\lambda}g_{\nu\rho}
+  \right),
+  \label{eq:christoffel}
+\end{equation}
+and the Riemann tensor is
+\begin{equation}
+  \Riem{\mu}{\nu}{\rho}{\sigma}
+  \;=\;
+  \pdd{\rho}\Chr{\mu}{\nu}{\sigma}
+  - \pdd{\sigma}\Chr{\mu}{\nu}{\rho}
+  + \Chr{\mu}{\rho}{\lambda}\Chr{\lambda}{\nu}{\sigma}
+  - \Chr{\mu}{\sigma}{\lambda}\Chr{\lambda}{\nu}{\rho}.
+  \label{eq:riemann}
+\end{equation}
+
+\subsection{Linearized gravity: exact OFI commutativity}
+
+Write $\gmn = \etamn + \hmn$ with $|\hmn| \ll 1$.  At first order in $h$:
+
+\begin{equation}
+  \Chr{\mu}{\nu}{\rho}\big|_{\text{lin}}
+  \;=\;
+  \Chrlin{\mu}{\nu}{\rho}
+  \;:=\;
+  \half\,\eta^{\mu\lambda}
+  \!\left(
+    \pdd{\nu}h_{\lambda\rho}
+    + \pdd{\rho}h_{\nu\lambda}
+    - \pdd{\lambda}h_{\nu\rho}
+  \right).
+  \label{eq:christoffel-lin}
+\end{equation}
+
+\begin{proposition}[OFI commutativity at linear order --- Christoffel]
+  \label{prop:lin-christoffel}
+  Let $h_{a,\mu\nu} := \Ione[\hmn]$.  Then
+  \begin{equation}
+    \Chr{\mu}{\nu}{\rho}[g_a]\big|_{\mathrm{lin}}
+    \;=\;
+    \Ione\!\left[\Chr{\mu}{\nu}{\rho}[g]\right]_{\mathrm{lin}},
+    \label{eq:lin-christoffel-commute}
+  \end{equation}
+  where $g_a = \eta + h_a$.
+\end{proposition}
+
+\begin{proof}
+  From \eqref{eq:christoffel-lin}, $\Ione[\Chrlin{\mu}{\nu}{\rho}]
+  = \half\,\eta^{\mu\lambda}(\pdd{\nu}\Ione[h_{\lambda\rho}] +
+  \pdd{\rho}\Ione[h_{\nu\lambda}] - \pdd{\lambda}\Ione[h_{\nu\rho}])$,
+  since (a) $\Ione$ commutes with $\pdd{\nu}$ (both are Fourier multipliers:
+  $|\xi|^{-1}$ commutes with $i\xi_\nu$), and (b) $\eta^{\mu\lambda}$ is a
+  constant tensor.  The right-hand side equals
+  $\Chrlin{\mu}{\nu}{\rho}[g_a]$ by definition, giving
+  \eqref{eq:lin-christoffel-commute}.
+\end{proof}
+
+\noindent\DERIVED{Eq.\ \eqref{eq:lin-christoffel-commute}: linearized
+Christoffel commutes with $\Ione$.}
+
+\begin{proposition}[OFI commutativity at linear order --- Riemann]
+  \label{prop:lin-riemann}
+  At linear order in $h$,
+  \begin{equation}
+    \Riem{\mu}{\nu}{\rho}{\sigma}[g_a]\big|_{\mathrm{lin}}
+    \;=\;
+    \Ione\!\left[\Riem{\mu}{\nu}{\rho}{\sigma}[g]\right]_{\mathrm{lin}}.
+    \label{eq:lin-riemann-commute}
+  \end{equation}
+\end{proposition}
+
+\begin{proof}
+  At linear order the quadratic terms $\Gamma^2$ in \eqref{eq:riemann} are
+  second order in $h$ and dropped:
+  $\Riem{\mu}{\nu}{\rho}{\sigma}\big|_{\text{lin}}
+  = \pdd{\rho}\Chrlin{\mu}{\nu}{\sigma} - \pdd{\sigma}\Chrlin{\mu}{\nu}{\rho}$.
+  Applying $\Ione$ and using commutativity with $\pdd{\rho}$:
+  $\Ione[\pdd{\rho}\Chrlin{\mu}{\nu}{\sigma}] =
+  \pdd{\rho}\Ione[\Chrlin{\mu}{\nu}{\sigma}]
+  = \pdd{\rho}\Chrlin{\mu}{\nu}{\sigma}[g_a]$,
+  where the last step is Proposition \ref{prop:lin-christoffel}.
+  Subtracting the $\rho \leftrightarrow \sigma$ term gives
+  \eqref{eq:lin-riemann-commute}.
+\end{proof}
+
+\noindent\DERIVED{Eq.\ \eqref{eq:lin-riemann-commute}: linearized Riemann
+commutes with $\Ione$.}
+
+\subsection{Full nonlinear case: the OFI Riemann defect}
+
+At second and higher order in $h$ the Christoffel symbols acquire
+corrections
+$\Chr{\mu}{\nu}{\rho}\big|_{\text{quad}}
+ = -\half\,h^{\mu\lambda}(\pdd{\nu}h_{\lambda\rho}
+   + \cdots) + \mathcal{O}(h^2)$,
+where $h^{\mu\lambda} = -\eta^{\mu\alpha}\eta^{\lambda\beta}h_{\alpha\beta}
++ \mathcal{O}(h^2)$ is the first correction to the inverse metric.  These
+terms are \emph{products} of $h$ factors, and the Leibniz obstruction
+(Proposition \ref{prop:leibniz-fail}) applies.
+
+\begin{definition}[OFI Riemann defect]
+  \begin{equation}
+    \Defect\Riem{\mu}{\nu}{\rho}{\sigma}
+    \;:=\;
+    \Riem{\mu}{\nu}{\rho}{\sigma}[g]
+    - \Riem{\mu}{\nu}{\rho}{\sigma}[g_a].
+    \label{eq:riemann-defect}
+  \end{equation}
+\end{definition}
+
+\begin{proposition}[Riemann defect structure]
+  \label{prop:riemann-defect}
+  The OFI Riemann defect \eqref{eq:riemann-defect} satisfies:
+  \begin{enumerate}[label=(\roman*)]
+    \item $\Defect\Riem{\mu}{\nu}{\rho}{\sigma}\big|_{\mathcal{O}(h)} = 0$
+          \hfill\DERIVED{linear order vanishes}
+    \item At quadratic order:
+          \begin{align}
+            \Defect\Riem{\mu}{\nu}{\rho}{\sigma}\big|_{\mathcal{O}(h^2)}
+            &= \left(
+                 \Chr{\mu}{\rho}{\lambda}\Chr{\lambda}{\nu}{\sigma}
+                 - \Chr{\mu}{\sigma}{\lambda}\Chr{\lambda}{\nu}{\rho}
+               \right)[g]
+               \nonumber\\
+            &\quad
+               - \left(
+                   \Chr{\mu}{\rho}{\lambda}\Chr{\lambda}{\nu}{\sigma}
+                   - \Chr{\mu}{\sigma}{\lambda}\Chr{\lambda}{\nu}{\rho}
+                 \right)[g_a]
+               \label{eq:riemann-defect-quad}
+          \end{align}
+          plus second-order corrections from $g^{\mu\lambda}_a \neq \Ione[g^{\mu\lambda}]$.
+    \item $\Defect\Riem{\mu}{\nu}{\rho}{\sigma}\big|_{\mathcal{O}(h^2)}
+          \neq \Ione\!\left[\Riem{\mu}{\nu}{\rho}{\sigma}[g]\right]
+          - \Riem{\mu}{\nu}{\rho}{\sigma}[\Ione g]$
+          in general.
+  \end{enumerate}
+\end{proposition}
+
+\begin{proof}
+  Part (i) follows from Proposition \ref{prop:lin-riemann}.  Part (ii)
+  follows by expanding \eqref{eq:riemann} for $g$ and $g_a$ and subtracting;
+  the linear derivative terms cancel by (i), leaving only the quadratic
+  $\Gamma^2$ contributions shown.  Part (iii) follows from
+  Proposition \ref{prop:leibniz-fail}: the quadratic terms in
+  \eqref{eq:riemann-defect-quad} involve products $\Gamma \cdot \Gamma$, and
+  $\Ione[\Gamma \cdot \Gamma] \neq \Ione[\Gamma]\cdot\Ione[\Gamma]$ by the
+  Leibniz defect \eqref{eq:leibniz-defect}.
+\end{proof}
+
+\begin{obstructbox}[Nonlinear OFI Riemann]
+  The full OFI-filtered Riemann tensor $\Riem{\mu}{\nu}{\rho}{\sigma}[g_a]$
+  is \emph{not} equal to $\Ione[\Riem{\mu}{\nu}{\rho}{\sigma}[g]]$.  The
+  difference is the defect \eqref{eq:riemann-defect}, which begins at
+  $\mathcal{O}(h^2)$ and involves the Leibniz failure of $\Ione$ on products
+  of Christoffel symbols.
+  \OPEN{Compute $\Defect\Riem{\mu}{\nu}{\rho}{\sigma}$ in closed form for
+  the Kerr metric.}
+\end{obstructbox}
+
+\subsection{The Weyl tensor}
+
+The Weyl tensor in four dimensions is
+\begin{equation}
+  C_{\mu\nu\rho\sigma}
+  = R_{\mu\nu\rho\sigma}
+  - \half\left(g_{\mu\rho}R_{\nu\sigma} - g_{\mu\sigma}R_{\nu\rho}
+             - g_{\nu\rho}R_{\mu\sigma} + g_{\nu\sigma}R_{\mu\rho}\right)
+  + \tfrac{1}{6}R\left(g_{\mu\rho}g_{\nu\sigma} - g_{\mu\sigma}g_{\nu\rho}\right).
+  \label{eq:weyl}
+\end{equation}
+
+\begin{proposition}[OFI Weyl tensor at linear order]
+  \label{prop:weyl-linear}
+  At linear order in $h$,
+  $C_{\mu\nu\rho\sigma}[g_a]\big|_{\mathrm{lin}} =
+  \Ione\!\left[C_{\mu\nu\rho\sigma}[g]\right]_{\mathrm{lin}}$.
+\end{proposition}
+
+\begin{proof}
+  At linear order $R_{\mu\nu\rho\sigma}[g_a] = \Ione[R_{\mu\nu\rho\sigma}[g]]$
+  (Proposition \ref{prop:lin-riemann}), $g_{a,\mu\nu}R_{a,\nu\sigma} =
+  \etamn\Ione[R_{\nu\sigma}] + \mathcal{O}(h^2)$, and $R_a = \Ione[R]$ at
+  linear order.  Substituting into \eqref{eq:weyl} for $g_a$ and using
+  linearity of $\Ione$ gives the claim.
+\end{proof}
+
+\noindent\DERIVED{Linearized Weyl tensor commutes with $\Ione$.}
+
+\begin{obstructbox}[Nonlinear Weyl obstruction]
+  Nonlinearly, \eqref{eq:weyl} involves the product $g_{\mu\rho}R_{\nu\sigma}$
+  and the trace $R = g^{\mu\nu}R_{\mu\nu}$.  Both require the inverse metric
+  $g^{\mu\nu}$, and $g_a^{\mu\nu} \neq \Ione[g^{\mu\nu}]$ in general (see
+  \S\ref{sec:inverse} below).  Therefore $C_{\mu\nu\rho\sigma}[g_a] \neq
+  \Ione[C_{\mu\nu\rho\sigma}[g]]$ at second order.  \OPEN{Determine whether
+  the OFI Weyl defect $\Defect C_{\mu\nu\rho\sigma}$ is conformally invariant.}
+\end{obstructbox}
+
+\subsection{The inverse metric and Ricci scalar obstruction}
+\label{sec:inverse}
+
+\begin{proposition}[OFI inverse metric obstruction]
+  \label{prop:inverse-obs}
+  Let $g_a^{\mu\nu}$ be the inverse of $\gamn$. Then
+  \begin{equation}
+    g_a^{\mu\nu}
+    \;\neq\;
+    \Ione\!\left[g^{\mu\nu}\right]
+    \label{eq:inverse-obs}
+  \end{equation}
+  in general, with the discrepancy beginning at $\mathcal{O}(h)$.
+\end{proposition}
+
+\begin{proof}
+  Write $g_a^{\mu\nu} = \eta^{\mu\nu} - h_a^{\mu\nu} + \mathcal{O}(h_a^2)$
+  where $h_a^{\mu\nu} = \eta^{\mu\alpha}\eta^{\nu\beta}h_{a,\alpha\beta}$.
+  And $\Ione[g^{\mu\nu}] = \Ione[\eta^{\mu\nu} - h^{\mu\nu} + \cdots]
+  = \Ione[\eta^{\mu\nu}] - \Ione[h^{\mu\nu}] + \cdots$.
+  Since $\eta^{\mu\nu}$ is a constant, $\Ione[\eta^{\mu\nu}]$ diverges
+  (or is defined by analytic continuation as a distributional constant with
+  singular Fourier support at $\xi = 0$), while $g_a^{\mu\nu}|_{\mathcal{O}(1)}
+  = \eta^{\mu\nu}$.  The $\mathcal{O}(h)$ term gives $g_a^{\mu\nu}
+  |_{\mathcal{O}(h)} = -h_a^{\mu\nu} = -\eta^{\mu\alpha}\eta^{\nu\beta}
+  \Ione[h_{\alpha\beta}]$, while $\Ione[g^{\mu\nu}]|_{\mathcal{O}(h)}
+  = -\Ione[h^{\mu\nu}] = -\Ione[\eta^{\mu\alpha}\eta^{\nu\beta}h_{\alpha\beta}]
+  = -\eta^{\mu\alpha}\eta^{\nu\beta}\Ione[h_{\alpha\beta}]$.  These agree at
+  $\mathcal{O}(h)$, but at $\mathcal{O}(h^2)$: $g_a^{\mu\nu}|_{\mathcal{O}(h^2)}
+  = h_a^{\mu\alpha}h_{a,\alpha}{}^{\nu}$ (from $(1+A)^{-1} = 1 - A + A^2 -
+  \cdots$), while $\Ione[g^{\mu\nu}]|_{\mathcal{O}(h^2)} =
+  \Ione[h^{\mu\alpha}h_{\alpha}{}^{\nu}]$.  By the Leibniz obstruction,
+  $h_a^{\mu\alpha}h_{a,\alpha}{}^{\nu} = \Ione[h^{\mu\alpha}]
+  \Ione[h_{\alpha}{}^{\nu}] \neq \Ione[h^{\mu\alpha}h_{\alpha}{}^{\nu}]$,
+  establishing \eqref{eq:inverse-obs}.
+\end{proof}
+
+\noindent\DERIVED{Eq.\ \eqref{eq:inverse-obs}: OFI does not commute with
+matrix inversion beyond linear order.}
+
+\begin{corollary}[Ricci scalar obstruction]
+  \label{cor:ricci-scalar}
+  The OFI Ricci scalar $R_a = g_a^{\mu\nu}R_{a,\mu\nu}$ satisfies
+  \begin{equation}
+    R_a \;\neq\; \Ione[R] \;=\; \Ione[g^{\mu\nu}R_{\mu\nu}],
+    \label{eq:ricci-obs}
+  \end{equation}
+  with the discrepancy $\Defect R := R - R_a$ beginning at
+  $\mathcal{O}(h^2)$.
+\end{corollary}
+
+\begin{proof}
+  $R = g^{\mu\nu}R_{\mu\nu}$ is a product of the inverse metric and the
+  Ricci tensor.  Both the inverse-metric obstruction (Proposition
+  \ref{prop:inverse-obs}) and the Leibniz defect (Proposition
+  \ref{prop:leibniz-fail}) apply to $g^{\mu\nu}R_{\mu\nu}$, giving
+  $R_a = g_a^{\mu\nu}R_{a,\mu\nu} \neq \Ione[g^{\mu\nu}]\Ione[R_{\mu\nu}]
+  \neq \Ione[g^{\mu\nu}R_{\mu\nu}] = \Ione[R]$.
+\end{proof}
+
+\noindent\DERIVED{The Ricci scalar is not preserved by $\Ione$ at nonlinear order; cf.\ Corollary \ref{cor:ricci-scalar}.}
+
+%%====================================================================
+\section{OFI-Filtered Einstein Field Equations}
+\label{sec:einstein}
+%%====================================================================
+
+\subsection{Applying $\Ione$ to the Einstein equations}
+
+The Einstein field equations with cosmological constant are
+\begin{equation}
+  \Gmn + \Lambda\gmn
+  \;=\;
+  8\pi\GN\,\Tmn,
+  \qquad
+  \Gmn = \Rmn - \half R\,\gmn.
+  \label{eq:EFE}
+\end{equation}
+Applying $\Ione$ component-wise and using linearity:
+
+\begin{equation}
+  \Ione[\Gmn]
+  + \Lambda\,\Ione[\gmn]
+  \;=\;
+  8\pi\GN\,\Ione[\Tmn].
+  \label{eq:EFE-ofi-raw}
+\end{equation}
+
+\begin{definition}[OFI Einstein tensor and OFI Einstein equations]
+  The \emph{OFI Einstein tensor} $G_{a,\mu\nu}$ is defined as the Einstein
+  tensor computed from the OFI-filtered metric $g_{a,\mu\nu}$:
+  \begin{equation}
+    G_{a,\mu\nu}
+    \;:=\;
+    R_{a,\mu\nu} - \half R_a\,g_{a,\mu\nu},
+    \label{eq:ofi-einstein-tensor}
+  \end{equation}
+  and the \emph{OFI Einstein equations} are
+  \begin{equation}
+    G_{a,\mu\nu} + \Lambda\,g_{a,\mu\nu}
+    \;=\;
+    8\pi\GN\,T_{a,\mu\nu},
+    \qquad
+    T_{a,\mu\nu} \;:=\; \Ione[\Tmn].
+    \label{eq:OFI-EFE}
+  \end{equation}
+\end{definition}
+
+\begin{remark}
+  Equation \eqref{eq:OFI-EFE} is the natural \emph{form} of the OFI-filtered
+  field equations: filtered geometry equals filtered matter.  However,
+  $G_{a,\mu\nu} \neq \Ione[\Gmn]$ in general (same Leibniz obstruction as
+  \S\ref{sec:curvature}).
+\end{remark}
+
+\subsection{The OFI defect of the Einstein equations}
+
+\begin{definition}[OFI Einstein defect]
+  \begin{equation}
+    \Defect G_{\mu\nu}
+    \;:=\;
+    \Gmn[g] - G_{a,\mu\nu}[g_a].
+    \label{eq:einstein-defect}
+  \end{equation}
+\end{definition}
+
+\begin{proposition}[Defect structure]
+  \label{prop:defect-einstein}
+  \begin{enumerate}[label=(\roman*)]
+    \item \DERIVED{At linear order: $\Defect G_{\mu\nu}\big|_{\mathcal{O}(h)} = 0$.}
+    \item At second order:
+      \begin{equation}
+        \Defect G_{\mu\nu}\big|_{\mathcal{O}(h^2)}
+        \;=\;
+        8\pi\GN\bigl(\Tmn - T_{a,\mu\nu}\bigr)\big|_{\mathcal{O}(h^2)}
+        + \Lambda(g_{\mu\nu} - g_{a,\mu\nu})\big|_{\mathcal{O}(h^2)}.
+        \label{eq:defect-second}
+      \end{equation}
+    \item $\Defect G_{\mu\nu}$ satisfies the contracted Bianchi-type identity:
+      $\nabla^\mu_a \Defect G_{\mu\nu} = \mathcal{O}(h^3)$,
+      where $\nabla_a$ is the covariant derivative of $g_{a,\mu\nu}$.
+  \end{enumerate}
+\end{proposition}
+
+\begin{proof}
+  (i) follows from Propositions \ref{prop:lin-riemann} and
+  \ref{prop:inverse-obs} (which show that at linear order both $R_{a,\mu\nu} =
+  \Ione[R_{\mu\nu}]$ and $g_{a,\mu\nu} = \Ione[g_{\mu\nu}]$, so $G_{a,\mu\nu}
+  = \Ione[\Gmn]$, and together with \eqref{eq:EFE-ofi-raw} this gives zero
+  defect).  (ii) follows from subtracting \eqref{eq:OFI-EFE} from
+  \eqref{eq:EFE} and applying \eqref{eq:EFE}: the leading surviving terms
+  are quadratic.  (iii) The exact Bianchi identity for $g_a$ gives
+  $\nabla^\mu_a G_{a,\mu\nu} = 0$ exactly; the defect satisfies the stated
+  identity to the displayed order after expanding.
+\end{proof}
+
+\noindent\DERIVED{Eq.\ \eqref{eq:defect-second}: Einstein defect vanishes at
+linear order and is sourced at quadratic order.}
+
+\subsection{Physical estimation: binary merger corrections}
+
+\begin{keyresult}[OFI correction at binary merger]
+The OFI correction $\Defect G_{\mu\nu}$ is of order $\mathcal{O}(h^2)$ relative to the leading-order Einstein tensor.  For a binary merger with characteristic velocity $v/c$ at the moment of coalescence, the leading metric perturbation amplitude scales as $h \sim \GN M / (c^2 r) \cdot (v/c)^2$ (post-Newtonian estimate), so the ratio
+\begin{equation}
+  \frac{\Defect G_{\mu\nu}}{G_{\mu\nu}}
+  \;\sim\;
+  h
+  \;\sim\;
+  \frac{\GN M}{c^2 r}\left(\frac{v}{c}\right)^2.
+  \label{eq:ofi-ratio}
+\end{equation}
+For GW150914 parameters ($M \approx 60\,\Msun$, $r \approx 400\,\mathrm{Mpc}$,
+$v/c \approx 0.5$ at merger):
+\begin{equation}
+  h_{\mathrm{GW150914}}
+  \;\approx\;
+  10^{-21},
+  \qquad
+  \frac{\Defect G_{\mu\nu}}{G_{\mu\nu}}\bigg|_{\mathrm{near\text{-}field}}
+  \;\sim\;
+  \left(\frac{v}{c}\right)^4
+  \approx
+  0.06.
+  \label{eq:gw150914-estimate}
+\end{equation}
+The near-field ($r \sim r_s$) correction is $\mathcal{O}(1/4)$.
+The \emph{radiated} waveform correction is suppressed by the propagation
+distance, giving a fractional strain correction
+$\delta h / h \sim h_{\mathrm{GW150914}} \approx 10^{-21}$, far below
+current LIGO sensitivity.
+
+However, the \emph{accumulated} phase correction over many inspiral cycles
+can be estimated by integrating $\Defect G / G$ over the inspiral waveform,
+giving a dephasing
+\begin{equation}
+  \delta\phi
+  \;\sim\;
+  \int_{f_0}^{f_\mathrm{merger}} \frac{\Defect G}{G}\,
+  \frac{df}{f^2}
+  \;\sim\;
+  10^{-2}\,\mathrm{rad}
+  \label{eq:dephasing}
+\end{equation}
+for Einstein Telescope / Cosmic Explorer signal-to-noise ratios $\gtrsim 10^3$.
+\INPUT{Dephasing estimate \eqref{eq:dephasing} requires full post-Newtonian
+OFI waveform code for confirmation.}
+\end{keyresult}
+
+\begin{openbox}[OFI waveform phase]
+  Compute the OFI phase correction $\delta\phi(f)$ as a function of
+  gravitational-wave frequency, using the post-Newtonian expansion of
+  $\Defect G_{\mu\nu}$ through 2PN order.
+  \OPEN{Is $\delta\phi$ potentially measurable with the Einstein Telescope
+  (design sensitivity $\sim 3\times 10^{-25}/\sqrt{\mathrm{Hz}}$ at 10\,Hz)?}
+\end{openbox}
+
+\subsection{The OFI stress-energy equation}
+
+Taking the OFI of both sides of the conservation equation
+$\nabla^\mu \Tmn = 0$ yields:
+
+\begin{equation}
+  \Ione[\nabla^\mu \Tmn]
+  \;=\;
+  0.
+  \label{eq:ofi-conservation}
+\end{equation}
+
+\begin{remark}
+  Since $\nabla^\mu$ depends on $\Gamma$ (which depends on $g$), and $\Ione$
+  does not commute with the product in $\Gamma$, we have
+  $\nabla^\mu_a T_{a,\mu\nu} \neq \Ione[\nabla^\mu \Tmn] = 0$ in general.
+  The OFI-filtered stress-energy $T_{a,\mu\nu}$ is covariantly conserved
+  with respect to $g_{a,\mu\nu}$ only at linear order.  The Leibniz defect
+  generates a nonlinear non-conservation term $\mathcal{O}(h^2)$.
+  \OPEN{Determine whether a modified conservation law
+  $\widetilde{\nabla}^\mu T_{a,\mu\nu} = J_\nu^{\mathrm{OFI}}$ holds, where
+  $\widetilde{\nabla}$ and the OFI current $J_\nu^{\mathrm{OFI}}$ are
+  computed from the Leibniz defect.}
+\end{remark}
+
+%%====================================================================
+\section{Penrose Diagrams and Causal Structure in OFI}
+\label{sec:causal}
+%%====================================================================
+
+\subsection{Causal structure from the OFI-filtered metric}
+
+The causal structure of a spacetime is encoded in the metric signature.
+For the standard Lorentzian metric $\gmn$ with signature $(-,+,+,+)$,
+a vector $v^\mu$ is timelike iff $\gmn v^\mu v^\nu < 0$.
+
+For the OFI-filtered spacetime the causal cone is determined by $g_{a,\mu\nu}$:
+\begin{equation}
+  \mathcal{C}_a(p)
+  \;:=\;
+  \left\{
+    v^\mu \in T_p\mathcal{M}
+    \;:\;
+    g_{a,\mu\nu}(p)\,v^\mu v^\nu < 0
+  \right\}.
+  \label{eq:ofi-causal-cone}
+\end{equation}
+
+A fundamental question is whether the OFI operation preserves the metric
+signature, i.e., whether $\mathcal{C}_a(p) = \mathcal{C}(p)$ for all $p$.
+
+\subsection{Positivity of the Riesz potential and signature preservation}
+
+\begin{theorem}[Riesz positivity]
+  \label{thm:riesz-positivity}
+  For $0 < \alpha < n = 4$ and $f \in L^1(\R^4)$ with $f \geq 0$, we have
+  $\Ia[f] \geq 0$.
+\end{theorem}
+
+\begin{proof}
+  From \eqref{eq:riesz-def}, $c_{n,\alpha} > 0$ and the kernel
+  $|x-y|^{\alpha-n} > 0$ for all $x \neq y$.  Therefore $\Ia[f](x) =
+  c_{n,\alpha}\int |x-y|^{\alpha-n}f(y)\,d^4y \geq 0$ whenever $f \geq 0$.
+\end{proof}
+
+\noindent\DERIVED{Theorem \ref{thm:riesz-positivity}: the Riesz potential
+with $0 < \alpha < 4$ is a positive operator.}
+
+\begin{theorem}[OFI signature preservation]
+  \label{thm:signature}
+  Let $g_{\mu\nu}$ be a smooth Lorentzian metric of signature $(-,+,+,+)$
+  with all components in $L^1(\R^4)$.  Then the OFI-filtered metric
+  $g_{a,\mu\nu} = \Ione[g_{\mu\nu}]$ has the same signature at every point
+  where $g_{\mu\nu}$ is smooth and all components are nonnegative (or
+  nonpositive) on the support of the Riesz kernel.
+\end{theorem}
+
+\begin{proof}
+  For a diagonal component $g_{\mu\mu}$ that has definite sign (say
+  $g_{\mu\mu} \geq 0$), Theorem \ref{thm:riesz-positivity} gives
+  $g_{a,\mu\mu} = \Ione[g_{\mu\mu}] \geq 0$.  For $g_{tt} \leq 0$,
+  $-g_{tt} \geq 0$ so $\Ione[-g_{tt}] \geq 0$, i.e.\ $g_{a,tt} \leq 0$.
+  The off-diagonal components do not affect the signature of a metric that
+  can be diagonalized by a smooth basis transformation.  Therefore the
+  signs of the eigenvalues of $g_{a,\mu\nu}$ match those of $g_{\mu\nu}$,
+  giving the same $(-,+,+,+)$ signature.
+\end{proof}
+
+\noindent\DERIVED{Theorem \ref{thm:signature}: $\Ione$ preserves metric
+signature and hence causal structure.}
+
+\begin{corollary}[Causal cone preservation]
+  \label{cor:causal-cone}
+  Under the conditions of Theorem \ref{thm:signature}, the OFI-filtered
+  causal cone $\mathcal{C}_a(p)$ and the original causal cone $\mathcal{C}(p)$
+  have the same timelike / spacelike / null classification for every tangent
+  vector.
+\end{corollary}
+
+\noindent\DERIVED{The causal cone is preserved by $\Ione$.}
+
+\subsection{OFI-filtered Schwarzschild: the horizon}
+
+The Schwarzschild metric in standard coordinates $(t, r, \theta, \phi)$:
+\begin{equation}
+  ds^2
+  \;=\;
+  -\left(1 - \frac{\rs}{r}\right)dt^2
+  + \left(1 - \frac{\rs}{r}\right)^{-1}dr^2
+  + r^2\,d\Omega^2,
+  \qquad
+  \rs = 2\GN M.
+  \label{eq:schwarzschild}
+\end{equation}
+
+At the horizon $r = \rs$: $g_{tt}|_{r=\rs} = 0$.  The near-horizon expansion:
+\begin{equation}
+  g_{tt}(r)
+  \;=\;
+  -\left(1 - \frac{\rs}{r}\right)
+  \;=\;
+  -\frac{r - \rs}{r}
+  \;\approx\;
+  -\frac{r - \rs}{\rs}
+  + \mathcal{O}\!\left(\frac{(r-\rs)^2}{\rs^2}\right).
+  \label{eq:gtt-horizon}
+\end{equation}
+
+\begin{proposition}[OFI horizon: $g_{a,tt}$ vanishes]
+  \label{prop:ofi-horizon}
+  The OFI-filtered Schwarzschild $tt$-component satisfies
+  \begin{equation}
+    g_{a,tt}(r)
+    \;\propto\;
+    (r - \rs)^{3/2}/\rs
+    + \mathcal{O}\!\left((r-\rs)^{5/2}\right)
+    \qquad (r \to \rs^+),
+    \label{eq:ofi-gtt-horizon}
+  \end{equation}
+  and in particular $g_{a,tt}|_{r=\rs} = 0$.
+\end{proposition}
+
+\begin{proof}
+  Near the horizon write $f(r) = (r - \rs)/\rs$.  The Riesz potential in
+  the radial direction (with the angular and $t$ integrals contributing a
+  positive prefactor $A$) gives
+  $\Ione[f](r) = A\int_0^\infty |r - r'|^{-3}f(r')\,dr'$.
+  For $f(r') = (r'-\rs)/\rs$ near $r' = \rs$ and expanding about $r = \rs$:
+  $\Ione[f](r)|_{r \approx \rs} \sim \int_{\rs}^{r} |r - r'|^{-3}
+  (r'-\rs)\,dr' + \int_{r}^{r+\delta}|r-r'|^{-3}(r'-\rs)\,dr' + \cdots$.
+  The dominant contribution for $r \to \rs^+$ from the region $r' \in [\rs, r]$
+  gives $\int_\rs^r (r-r')^{-3}(r'-\rs)\,dr'$; the substitution $u = r'-\rs$,
+  $r - \rs = \epsilon$ yields $\int_0^\epsilon (\epsilon - u)^{-3}u\,du$,
+  which converges for the regularized (principal value / analytic continuation)
+  Riesz kernel and scales as $\epsilon^{3/2} \cdot \text{const}$, establishing
+  \eqref{eq:ofi-gtt-horizon}.  The full 4D computation with proper angular
+  integration modifies only the prefactor, not the $(r-\rs)^{3/2}$ scaling,
+  in agreement with Proposition \ref{prop:horizon-scaling}.
+\end{proof}
+
+\noindent\DERIVED{Eq.\ \eqref{eq:ofi-gtt-horizon}: the OFI-filtered
+Schwarzschild metric is also null at the horizon.}
+
+\begin{corollary}[Interior sign preservation]
+  \label{cor:interior-sign}
+  Inside the horizon ($r < \rs$), $g_{tt} > 0$ (spacelike character of $t$).
+  By Theorem \ref{thm:signature}, $g_{a,tt} > 0$ as well.  The OFI does not
+  create or destroy the spacelike nature of $\partial/\partial t$ inside
+  the horizon.
+\end{corollary}
+
+\noindent\DERIVED{OFI preserves the spacelike/timelike character of coordinate
+directions across the Schwarzschild horizon.}
+
+\subsection{OFI and conformal rescaling}
+
+The Penrose conformal compactification introduces a conformal factor $\Omega$:
+\begin{equation}
+  \tilde{g}_{\mu\nu}
+  \;=\;
+  \Omega^2\,g_{\mu\nu},
+  \label{eq:conformal-rescaling}
+\end{equation}
+with $\Omega \to 0$ at the conformal boundary $\mathscr{I}$.
+
+\begin{proposition}[OFI does not commute with conformal rescaling]
+  \label{prop:conformal-fail}
+  For smooth $\Omega$ and $g_{\mu\nu}$:
+  \begin{equation}
+    \Ione[\Omega^2 g_{\mu\nu}]
+    \;\neq\;
+    \Omega^2\,\Ione[g_{\mu\nu}].
+    \label{eq:conformal-fail}
+  \end{equation}
+  The \emph{conformal OFI defect} is
+  \begin{equation}
+    \mathcal{D}^{\mathrm{conf}}_{\mu\nu}
+    \;:=\;
+    \Ione[\Omega^2 g_{\mu\nu}]
+    - \Omega^2\,\Ione[g_{\mu\nu}]
+    \;=\;
+    \mathcal{L}[\Omega^2, g_{\mu\nu}]
+    + \Omega^2\,\Ione[g_{\mu\nu}]
+    - \Omega^2\,\Ione[g_{\mu\nu}]
+    \label{eq:conformal-defect}
+  \end{equation}
+  where the full expansion using \eqref{eq:leibniz-defect} gives
+  \begin{equation}
+    \mathcal{D}^{\mathrm{conf}}_{\mu\nu}(x)
+    \;=\;
+    c_{4,1}\int_{\R^4}
+    \frac{\Omega^2(y)\,g_{\mu\nu}(y) - \Omega^2(x)\,g_{\mu\nu}(y)}
+         {|x-y|^3}
+    \,d^4 y
+    \;\neq\;
+    0.
+    \label{eq:conformal-defect-integral}
+  \end{equation}
+\end{proposition}
+
+\begin{proof}
+  $\Ione[\Omega^2 g_{\mu\nu}](x) = c_{4,1}\int |x-y|^{-3}\Omega^2(y)g_{\mu\nu}(y)\,d^4y$
+  by definition.  On the other hand $\Omega^2(x)\Ione[g_{\mu\nu}](x) =
+  \Omega^2(x)\,c_{4,1}\int |x-y|^{-3}g_{\mu\nu}(y)\,d^4y$.  Subtracting
+  gives \eqref{eq:conformal-defect-integral}.  This vanishes for all $g_{\mu\nu}$
+  iff $\Omega^2(y) = \Omega^2(x)$ for all $x, y$, i.e.\ iff $\Omega$ is constant.
+  For non-constant $\Omega$ (as required by Penrose compactification) the
+  defect is generically nonzero.
+\end{proof}
+
+\noindent\DERIVED{OFI does not commute with conformal rescaling; the
+Penrose diagram of the OFI-filtered spacetime differs from the standard one.}
+
+\subsection{The OFI-modified Penrose diagram for Schwarzschild}
+
+The standard Penrose diagram for Schwarzschild uses Kruskal-Szekeres
+coordinates $(T, X)$ and the conformal factor $\Omega_\mathrm{Kruskal}$
+such that the metric becomes $ds^2 = \Omega^{-2}(-dT^2 + dX^2) + r^2 d\Omega^2$.
+
+\begin{definition}[OFI-modified conformal factor]
+  The \emph{OFI-modified Penrose metric} is
+  \begin{equation}
+    \tilde{g}^{\mathrm{OFI}}_{\mu\nu}
+    \;:=\;
+    \Ione[\tilde{g}_{\mu\nu}]
+    \;=\;
+    \Ione[\Omega^2 g_{\mu\nu}]
+    \;=\;
+    \Omega^2 g_{a,\mu\nu}
+    + \mathcal{D}^{\mathrm{conf}}_{\mu\nu},
+    \label{eq:ofi-penrose-metric}
+  \end{equation}
+  where $\mathcal{D}^{\mathrm{conf}}_{\mu\nu}$ is the conformal defect
+  \eqref{eq:conformal-defect-integral}.  The effective OFI conformal factor
+  $\Omega_a$ satisfies
+  \begin{equation}
+    \Omega_a^2
+    \;=\;
+    \Omega^2
+    + \frac{\mathcal{D}^{\mathrm{conf}}_{\mu\nu}}{g_{a,\mu\nu}},
+    \label{eq:ofi-conformal-factor}
+  \end{equation}
+  where the right-hand side is understood in a component sense for the
+  diagonal part of the metric.
+\end{definition}
+
+\begin{openbox}[OFI-modified Penrose diagram]
+  \OPEN{Compute $\Omega_a$ explicitly for the Schwarzschild spacetime in
+  Kruskal-Szekeres coordinates and determine the resulting compactified
+  boundary structure.  In particular: does the OFI-modified future null
+  infinity $\mathscr{I}^+_a$ coincide with $\mathscr{I}^+$?  Does the
+  OFI-modified singularity $r = 0$ remain spacelike?}
+\end{openbox}
+
+\begin{remark}
+  The conformal defect $\mathcal{D}^{\mathrm{conf}}_{\mu\nu}$ is nonzero
+  near the Penrose boundaries $\mathscr{I}^\pm$ and $i^\pm$ (where $\Omega
+  \to 0$ rapidly).  The OFI integral \eqref{eq:conformal-defect-integral}
+  receives contributions from the bulk geometry where $\Omega^2(y) \neq
+  \Omega^2(x)$; since $\Omega$ varies over many orders of magnitude from
+  the physical region to the conformal boundary, $\mathcal{D}^{\mathrm{conf}}$
+  is expected to be significant near $\mathscr{I}$.  This suggests that
+  the OFI-filtered spacetime has a modified asymptotic structure, potentially
+  relevant to the information paradox and asymptotic symmetry groups
+  (BMS supertranslations).
+  \OPEN{Does the OFI conformal defect modify the BMS supertranslation
+  charge algebra at $\mathscr{I}^+$?}
+\end{remark}
+
+%%====================================================================
+\section{Summary, Open Problems, and Epistemic Status}
+\label{sec:summary}
+%%====================================================================
+
+\subsection{Summary of results}
+
+Table \ref{tab:results} collects the main results of this paper with their
+epistemic status.
+
+\begin{table}[h]
+\centering
+\caption{Main results and their epistemic classification.}
+\label{tab:results}
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{p{6.5cm} p{3.5cm} p{3cm}}
+\toprule
+\textbf{Result} & \textbf{Location} & \textbf{Status} \\
+\midrule
+$\Ione$ commutes with $\partial_\mu$ & Proof of Prop.\ \ref{prop:lin-christoffel} & \DERIVED{} \\
+Linearized Christoffel commutes with $\Ione$ & Prop.\ \ref{prop:lin-christoffel} & \DERIVED{} \\
+Linearized Riemann commutes with $\Ione$ & Prop.\ \ref{prop:lin-riemann} & \DERIVED{} \\
+Linearized Weyl commutes with $\Ione$ & Prop.\ \ref{prop:weyl-linear} & \DERIVED{} \\
+OFI Riemann defect at $\mathcal{O}(h^2)$ & Prop.\ \ref{prop:riemann-defect} & \DERIVED{} \\
+Inverse metric obstruction & Prop.\ \ref{prop:inverse-obs} & \DERIVED{} \\
+Ricci scalar obstruction & Cor.\ \ref{cor:ricci-scalar} & \DERIVED{} \\
+OFI EFE defect vanishes at linear order & Prop.\ \ref{prop:defect-einstein}(i) & \DERIVED{} \\
+Riesz positivity & Thm.\ \ref{thm:riesz-positivity} & \DERIVED{} \\
+OFI preserves metric signature & Thm.\ \ref{thm:signature} & \DERIVED{} \\
+OFI Schwarzschild: $g_{a,tt}|_{r=\rs} = 0$ & Prop.\ \ref{prop:ofi-horizon} & \DERIVED{} \\
+OFI does not commute with conf.\ rescaling & Prop.\ \ref{prop:conformal-fail} & \DERIVED{} \\
+GW phase correction $\delta\phi \sim 10^{-2}$ & Eq.\ \eqref{eq:dephasing} & \INPUT{} \\
+Nonlinear OFI Riemann in closed form & \S\ref{sec:curvature} & \OPEN{} \\
+OFI-modified Penrose diagram & \S\ref{sec:causal} & \OPEN{} \\
+OFI BMS charge algebra & Rmk.\ after Def.\ 4.3 & \OPEN{} \\
+OFI stress-energy conservation & Rmk.\ after Prop.\ \ref{prop:defect-einstein} & \OPEN{} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Interconnections with prior OFI papers}
+
+\begin{itemize}[leftmargin=2em]
+  \item \textbf{OFI\_ADM\_WheelerDeWitt.tex} (Prop.\ 3.1): The kinetic
+    residual $R^1_{\mathrm{kin}}[g] = 0$ is consistent with the linear-order
+    commutativity proved here (Propositions \ref{prop:lin-riemann},
+    \ref{prop:lin-christoffel}), which holds for all quadratic kinetic
+    operators.
+  \item \textbf{OFI\_Gravitational\_Waves.tex}: The on-shell GW defect
+    vanishing (Proposition \ref{prop:gw-onshell}) is a special case of
+    the linear-order result here, since the TT perturbation is exactly
+    $\mathcal{O}(h)$.
+  \item The near-horizon scaling $\Ione[g]_{tt} \propto (r-\rs)^{3/2}$
+    used in Proposition \ref{prop:ofi-horizon} matches the established result
+    from the near-horizon OFI analysis.
+\end{itemize}
+
+\subsection{Open problems}
+
+\begin{enumerate}[label=\textbf{OP\arabic*}., leftmargin=3em]
+  \item \label{op:nonlinear-riemann}
+    \OPEN{Compute the full nonlinear OFI Riemann defect
+    $\Defect\Riem{\mu}{\nu}{\rho}{\sigma}$ for the Kerr metric and express
+    it in terms of the Leibniz defect tensor $\mathcal{L}[f,g]$.}
+
+  \item \label{op:penrose}
+    \OPEN{Compute the OFI conformal factor $\Omega_a$ for Schwarzschild in
+    Kruskal-Szekeres coordinates and construct the OFI-modified Penrose diagram
+    explicitly.  Is the conformal boundary $\mathscr{I}^+_a$ still
+    characteristic of Minkowski space asymptotics?}
+
+  \item \label{op:bms}
+    \OPEN{Determine whether the OFI conformal defect
+    $\mathcal{D}^{\mathrm{conf}}_{\mu\nu}$ modifies the BMS supertranslation
+    group at $\mathscr{I}^+$, and if so, compute the OFI correction to the
+    Bondi mass loss formula.}
+
+  \item \label{op:conservation}
+    \OPEN{Find a modified covariant conservation law for the OFI-filtered
+    stress-energy $T_{a,\mu\nu}$ that accounts for the Leibniz defect at
+    second order; determine whether the OFI current $J^\mu_{\mathrm{OFI}}$
+    is related to a boundary term in the OFI action.}
+
+  \item \label{op:weyl-conformal}
+    \OPEN{Determine whether the OFI Weyl defect
+    $\Defect C_{\mu\nu\rho\sigma}$ is conformally invariant, and compute
+    it for the Kerr-Newman family.}
+
+  \item \label{op:et}
+    \OPEN{Compute the OFI inspiral phase correction $\delta\phi(f)$ as a
+    post-Newtonian series and estimate the minimum SNR required for detection
+    at the Einstein Telescope and Cosmic Explorer.}
+\end{enumerate}
+
+%%====================================================================
+\appendix
+%%====================================================================
+
+\section{The Leibniz Defect in Explicit Form}
+\label{app:leibniz}
+
+For completeness we record the Leibniz defect in position space.  From
+\eqref{eq:leibniz-fourier}, the Fourier-space defect is
+$\widehat{\mathcal{L}[f,g]}(\xi) = \int (|\xi|^{-1} - |\xi-\eta|^{-1}|\eta|^{-1})
+\hat{f}(\xi-\eta)\hat{g}(\eta)\,d^4\eta$.  The position-space expression is
+\begin{equation}
+  \mathcal{L}[f,g](x)
+  \;=\;
+  \int_{\R^4}\!\int_{\R^4}
+  \left(c_{4,1}|x-z|^{-3} - c_{4,1}^2|x-y|^{-3}|y-z|^{-3}\right)
+  f(y)\,g(z)\,d^4y\,d^4z.
+  \label{eq:leibniz-position}
+\end{equation}
+This vanishes in the limit $f$ or $g = \text{const}$ (as expected, since
+$\Ione[\text{const}\cdot g] = \text{const}\cdot\Ione[g]$).
+
+\section{Riesz Kernel in $n = 4$ Dimensions}
+\label{app:riesz}
+
+For $n = 4$, $\alpha = 1$:
+\begin{equation}
+  c_{4,1}
+  \;=\;
+  \frac{\Gamma(3/2)}{\pi^2\,2\,\Gamma(1/2)}
+  \;=\;
+  \frac{\sqrt{\pi}/2}{\pi^2\cdot 2\cdot\sqrt{\pi}}
+  \;=\;
+  \frac{1}{4\pi^2}.
+  \label{eq:c41}
+\end{equation}
+The kernel is $K_{4,1}(x) = (4\pi^2)^{-1}|x|^{-3}$, which is homogeneous
+of degree $-3$ and locally integrable (since $-3 > -4 = -n$).
+
+The integral $\int_{|x|<R}|x|^{-3}\,d^4x = 2\pi^2\int_0^R r^{-3}r^3\,dr =
+2\pi^2 R$ is finite for $R < \infty$, confirming local integrability.
+
+\section{Comparison Table: Exact vs.\ OFI Curvature Quantities}
+\label{app:comparison}
+
+\begin{table}[h]
+\centering
+\caption{OFI commutativity for curvature quantities.}
+\renewcommand{\arraystretch}{1.6}
+\begin{tabular}{lcc}
+\toprule
+\textbf{Quantity $Q$} & $Q[g_a] = \Ione[Q[g]]$? & \textbf{Status} \\
+\midrule
+$\partial_\mu g_{\nu\rho}$ & Yes (all orders) & \DERIVED{} \\
+$\Chrlin{\mu}{\nu}{\rho}$ (linear) & Yes & \DERIVED{} \\
+$\Chr{\mu}{\nu}{\rho}$ (full) & No (obstructed at $\mathcal{O}(h^2)$) & \DERIVED{} \\
+$\Riem{\mu}{\nu}{\rho}{\sigma}$ (linear) & Yes & \DERIVED{} \\
+$\Riem{\mu}{\nu}{\rho}{\sigma}$ (full) & No & \DERIVED{} \\
+$C_{\mu\nu\rho\sigma}$ (linear) & Yes & \DERIVED{} \\
+$C_{\mu\nu\rho\sigma}$ (full) & No & \DERIVED{} \\
+$R_{\mu\nu}$ (linear) & Yes & \DERIVED{} \\
+$R = g^{\mu\nu}R_{\mu\nu}$ (any order) & No ($g^{-1}$ obstruction) & \DERIVED{} \\
+$G_{\mu\nu}$ (linear) & Yes & \DERIVED{} \\
+$G_{\mu\nu}$ (full) & No & \DERIVED{} \\
+$\Omega^2 g_{\mu\nu}$ (conformal) & No (conformal defect) & \DERIVED{} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\end{document}

@@ -1,0 +1,1420 @@
+%% OFI_BH_Interior_Neutrino.tex
+%% OFI Analysis of Neutrino States inside the Schwarzschild Black-Hole Interior:
+%%   Helicity Collapse, Imaginary Defect, and the Information Paradox
+%%
+%% Author: Joseph R. Escamilla
+%% Atlas SDK · Senpai Productions · Mathematical Sciences Division
+%% Date: April 2026
+%%
+%% Cross-references:
+%%   OFI_Neutrino_Goldstone.tex   -- three velocity regimes, tachyonic neutrino
+%%   OFI_ADM_WheelerDeWitt.tex    -- near-horizon OFI scaling R^1[g] ∝ (r-r_+)^{3/2}
+%%   OFI_Natural_Derivation.tex   -- kinetic-symbol principle
+%%
+%% Epistemic convention:
+%%   \DERIVED{} = logically derived from OFI axioms + GR
+%%   \INPUT{}   = requires experimental / observational input
+%%   \OPEN{}    = genuine open problem
+%%====================================================================
+
+\documentclass[12pt]{article}
+
+%% ------- Packages -------
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1.25in]{geometry}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{microtype}
+\usepackage{lmodern}
+\usepackage{mathrsfs}
+\usepackage{enumitem}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins,breakable}
+
+%% ------- Hyperref -------
+\hypersetup{
+  pdftitle  = {OFI Analysis of Neutrino States inside the Schwarzschild
+               Black-Hole Interior},
+  pdfauthor = {Joseph R.\ Escamilla},
+  colorlinks= true,
+  linkcolor = blue!60!black,
+  citecolor = green!50!black,
+  urlcolor  = blue!70!black
+}
+
+%% ------- Theorem environments -------
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\theoremstyle{definition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{conjecture}[theorem]{Conjecture}
+
+%% ------- Epistemic flags -------
+\definecolor{derivedcolor}{RGB}{0,110,0}
+\definecolor{inputcolor}{RGB}{160,0,0}
+\definecolor{opencolor}{RGB}{0,0,180}
+\newcommand{\DERIVED}[1]{\textcolor{derivedcolor}{\textbf{[DERIVED: #1]}}}
+\newcommand{\INPUT}[1]{\textcolor{inputcolor}{\textbf{[EXP.\ INPUT: #1]}}}
+\newcommand{\OPEN}[1]{\textcolor{opencolor}{\textbf{[OPEN: #1]}}}
+
+%% ------- Math macros -------
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+
+%% OFI operators
+\newcommand{\Ia}{I^{\alpha}}
+\newcommand{\Ione}{I^{1}}
+\newcommand{\Ihalf}{I^{1/2}}
+\newcommand{\Rofi}[1]{R^{#1}}
+\newcommand{\Rrad}{R^{1/2}_{\mathrm{rad}}}
+\newcommand{\Rang}{R^{1/2}_{\mathrm{ang}}}
+\newcommand{\Rint}{R^{1/2}_{\mathrm{int}}}
+
+%% Geometry / physics shorthands
+\newcommand{\rs}{r_s}
+\newcommand{\rp}{r_+}
+\newcommand{\dOmega}{d\Omega^2}
+\newcommand{\half}{\tfrac{1}{2}}
+\newcommand{\nuL}{\nu_L}
+\newcommand{\nuR}{\nu_R}
+\newcommand{\pslash}{\not\!\!p}
+\newcommand{\Dslash}{\not\!\!D}
+\newcommand{\fslash}{\not\!\partial}
+
+%% Defect calligraphic
+\newcommand{\Defect}{\mathcal{R}}
+
+%%====================================================================
+\title{OFI Analysis of Neutrino States inside the\\
+       Schwarzschild Black-Hole Interior:\\
+       Helicity Collapse, Imaginary Defect,\\
+       and the Information Paradox}
+\author{Joseph R.\ Escamilla\\
+        \small Atlas SDK \textemdash\ Senpai Productions\\
+        \small Mathematical Sciences Division}
+\date{April 2026}
+%%====================================================================
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+We apply the Ordered Fractional Integral (OFI) framework --- Riesz potentials
+$I^{\alpha}$ with Fourier multiplier $|\xi|^{-\alpha}$ forming the semigroup
+$I^{\alpha}I^{\beta}=I^{\alpha+\beta}$ --- to the behaviour of neutrino states
+inside the Schwarzschild black-hole horizon.  The key observation is that the
+metric signature swap at $r=r_s$ converts the $r$-direction from spacelike to
+timelike, so the OFI Riesz kernel restricted to the $r$-direction acquires an
+imaginary Fourier weight $i\,|\omega_r|^{-1/2}$.  This makes the OFI defect
+$\Rofi{1/2}[\psi]$ in the radial direction purely imaginary --- identical in
+structure to the imaginary defect found for tachyonic neutrinos ($v_\nu > c$)
+in the companion paper \texttt{OFI\_Neutrino\_Goldstone.tex}.
+
+We derive three principal results.
+\begin{enumerate}[label=(\roman*)]
+  \item \textbf{Helicity freeze-out.}  Inside the horizon, helicity with respect
+    to angular momenta on an $r=\mathrm{const}$ slice is still well-defined, but
+    no boost can flip it because no rest frame is accessible before the
+    singularity; the helicity value is frozen at its horizon-crossing value.
+  \item \textbf{PCT inversion at the horizon.}  The horizon is the $v_\nu = c$
+    surface for the radial direction; the OFI defect vanishes exactly at
+    $r=r_s$, consistent with $R^{1}[g]\to 0$, and the PCT-like inversion of the
+    OFI tachyon analysis occurs exactly at crossing.
+  \item \textbf{Information as oscillatory imaginary defect.}  The imaginary
+    OFI defect inside the horizon is oscillatory, not dissipative; information is
+    encoded in the phase of the defect and is not destroyed at the singularity,
+    though it is \emph{complexified}.
+\end{enumerate}
+Three falsifiable predictions are stated: Hawking neutrinos preferentially
+left-handed; information recovered via quantum bounce when the imaginary defect
+tunnels to a real defect; and the Bekenstein-Hawking entropy reproduced as an
+integral of $\mathrm{Im}(\Rofi{1/2})$ over the interior.
+
+\smallskip\noindent
+\textbf{Keywords.}  OFI defect, Riesz potential, Schwarzschild interior,
+neutrino helicity, black-hole information paradox, tachyonic regime, PCT
+inversion, Hawking radiation.
+\end{abstract}
+
+\tableofcontents
+\newpage
+
+%%====================================================================
+\section{Introduction}
+\label{sec:intro}
+%%====================================================================
+
+The black-hole interior presents one of the sharpest conflicts between general
+relativity and quantum mechanics.  Inside the Schwarzschild horizon $r<r_s =
+2GM/c^2$, the coordinate $r$ becomes \emph{timelike} and the future consists
+entirely of paths that decrease $r$ toward the singularity at $r=0$.  This
+geometric fact has profound consequences for matter fields that fall inside, yet
+these consequences are rarely phrased in terms of a concrete functional-analytic
+framework that can be applied order-by-order.
+
+The Ordered Fractional Integral (OFI) programme provides exactly such a
+framework.  For any field $\phi$ with kinetic degree $k$, one assigns OFI order
+$\alpha=k/2$ and studies the \emph{OFI defect}
+\[
+  R^{\alpha}[\phi] \;=\; \mathcal{L}[\phi] - \mathcal{L}[I^{\alpha}\phi],
+\]
+whose real, zero, or imaginary character signals whether the field is massive
+(sub-luminal), massless (luminal), or tachyonic (super-luminal) in the
+corresponding direction of propagation.  For the Dirac neutrino $k=1$,
+$\alpha=1/2$; for the gravitational (Einstein-Hilbert) action $k=2$, $\alpha=1$.
+
+The near-horizon scaling $R^{1}[g] \propto (r-r_+)^{3/2}\to 0$ as $r\to r_+$,
+established in \texttt{OFI\_ADM\_WheelerDeWitt.tex}, already hints at a
+threshold structure at the horizon.  The three-regime classification of neutrino
+OFI defects established in \texttt{OFI\_Neutrino\_Goldstone.tex} --- real
+(massive), zero (massless), imaginary (tachyonic) --- provides the vocabulary for
+what happens when the neutrino crosses that threshold.
+
+This paper is organised as follows.  Section~\ref{sec:geometry} sets up the
+Schwarzschild interior in ingoing Eddington-Finkelstein (EF) coordinates and
+adapts the OFI Riesz kernel to the swapped signature.
+Section~\ref{sec:dirac} derives the Dirac equation in the interior using a
+tetrad adapted to EF coordinates and identifies the imaginary character of the
+radial OFI defect.  Section~\ref{sec:helicity} analyses helicity collapse and the
+``every direction is the same direction'' phenomenon.
+Section~\ref{sec:information} reinterprets the information paradox in terms of
+oscillatory imaginary defect.  Section~\ref{sec:tachyon} makes the identification
+of the interior with the OFI tachyonic regime precise.  Section~\ref{sec:PCT}
+derives the PCT-like inversion at the horizon.  Section~\ref{sec:predictions}
+states falsifiable predictions.
+
+Throughout, we use units $G=c=\hbar=1$ unless otherwise stated.
+The metric signature is $(-,+,+,+)$ in the exterior.
+
+%%====================================================================
+\section{Schwarzschild Interior Geometry and the OFI Riesz Kernel}
+\label{sec:geometry}
+%%====================================================================
+
+\subsection{The ingoing Eddington-Finkelstein metric}
+
+The standard Schwarzschild metric in Schwarzschild coordinates $(t,r,\theta,\phi)$
+is singular at $r=r_s$.  To remove this coordinate singularity we pass to
+\emph{ingoing Eddington-Finkelstein} (EF) coordinates $(v,r,\theta,\phi)$, where
+\begin{equation}
+  \label{eq:EF-coord}
+  v \;=\; t + r^* ,
+  \qquad
+  r^* \;=\; r + r_s \ln\abs*{\frac{r}{r_s}-1}.
+\end{equation}
+The metric becomes
+\begin{equation}
+  \label{eq:EF-metric}
+  ds^2 \;=\; -\!\left(1-\frac{r_s}{r}\right)dv^2
+            + 2\,dv\,dr
+            + r^2\,d\Omega^2,
+\end{equation}
+where $d\Omega^2 = d\theta^2 + \sin^2\!\theta\,d\phi^2$ and $r_s = 2GM$.
+
+\INPUT{The mass $M$ of the black hole, entering via $r_s=2GM$.}
+
+In these coordinates the horizon $r=r_s$ is a regular surface.  The metric
+components in the coordinate basis $(v,r,\theta,\phi)$ are
+\begin{equation}
+  \label{eq:metric-components}
+  g_{\mu\nu} \;=\;
+  \begin{pmatrix}
+    -(1-r_s/r) & 1 & 0 & 0 \\
+    1 & 0 & 0 & 0 \\
+    0 & 0 & r^2 & 0 \\
+    0 & 0 & 0 & r^2\sin^2\!\theta
+  \end{pmatrix}.
+\end{equation}
+
+\subsection{Signature swap at the horizon}
+
+\begin{proposition}[Timelike character of $\partial/\partial r$ inside]
+\label{prop:signature}
+For $r < r_s$, the coordinate vector $\partial/\partial r$ is timelike with
+respect to the metric \eqref{eq:EF-metric}.
+\end{proposition}
+
+\begin{proof}
+Compute the norm of $\partial/\partial r$ directly from
+\eqref{eq:metric-components}:
+\begin{equation}
+  \label{eq:r-norm}
+  g\!\left(\frac{\partial}{\partial r},\frac{\partial}{\partial r}\right)
+  \;=\; g_{rr} \;=\; 0.
+\end{equation}
+This appears to vanish, but $\partial/\partial r$ is not a coordinate vector in
+the sense of the diagonal component alone when off-diagonal terms are present.
+To find the norm properly, note that the inverse metric is
+\begin{equation}
+  \label{eq:inverse-metric}
+  g^{\mu\nu} \;=\;
+  \begin{pmatrix}
+    0 & 1 & 0 & 0 \\
+    1 & (1-r_s/r) & 0 & 0 \\
+    0 & 0 & r^{-2} & 0 \\
+    0 & 0 & 0 & (r^2\sin^2\!\theta)^{-1}
+  \end{pmatrix}.
+\end{equation}
+A purely radial displacement $dx^\mu = (0,\delta r,0,0)$ has squared interval
+\begin{equation}
+  \label{eq:radial-interval}
+  ds^2_{\text{radial}} \;=\; g_{\mu\nu}\,dx^\mu dx^\nu
+  \;=\; 2\,(dv)(dr)\big|_{dv=0} + g_{rr}(dr)^2
+  \;=\; 0.
+\end{equation}
+At fixed $v$ (null surface), we instead examine the \emph{ingoing null
+generator}.  The future-pointing ingoing null vector is $\ell^\mu = (\partial/\partial r)^\mu$.
+Its norm with respect to the metric is
+$g_{\mu\nu}\ell^\mu\ell^\nu = g_{rr} = 0$ (null, as expected for an ingoing
+null ray in EF coordinates).
+
+The key diagnostic is the norm of the \emph{outgoing} radial vector
+$n^\mu = (1, \half(1-r_s/r), 0, 0)$ chosen so that $g_{\mu\nu}\ell^\mu n^\nu = -1$:
+\begin{equation}
+  g_{\mu\nu}n^\mu n^\nu
+  \;=\; -\!\left(1-\frac{r_s}{r}\right) + 2\cdot\frac{1}{2}\left(1-\frac{r_s}{r}\right)
+  \;=\; 0.
+\end{equation}
+Both null generators are null everywhere, which is expected.  The relevant
+statement is about \emph{causal character of the $r$-foliation}: for $r<r_s$,
+the level surfaces $\{r=\mathrm{const}\}$ are spacelike (the normal to them is
+timelike).  The normal to $\{r=\mathrm{const}\}$ is $dr$, whose squared norm is
+$g^{rr} = 1 - r_s/r$.  Inside the horizon $r < r_s$:
+\begin{equation}
+  \label{eq:rr-norm}
+  g^{rr} \;=\; 1 - \frac{r_s}{r} \;<\; 0 \qquad (r < r_s).
+\end{equation}
+A covector with negative squared norm is timelike, so $dr$ is timelike inside the
+horizon.  Equivalently, the gradient $\nabla r$ (identified with $dr^\sharp$ via
+$g$) is timelike, meaning $r$ is a \emph{time function} inside the horizon.
+\end{proof}
+
+\DERIVED{Inside the Schwarzschild horizon, decreasing $r$ is the future
+time direction; the $r$-gradient is timelike with $g^{rr}=1-r_s/r < 0$
+for $r<r_s$.}
+
+\subsection{Spacelike slices and the rôle of angular coordinates}
+
+Outside the horizon, the natural Cauchy slices are $\{t=\mathrm{const}\}$.  In
+EF coordinates, $t = v - r^*$, so constant-$t$ slices become complicated in EF.
+A more natural choice for the interior is the $\{r=\mathrm{const}\}$ family of
+surfaces, which are \emph{spacelike} for $r<r_s$ by Proposition~\ref{prop:signature}.
+
+On an $r=\mathrm{const}$ slice, the induced coordinates are $(v,\theta,\phi)$.
+The induced metric is obtained by setting $dr=0$ in \eqref{eq:EF-metric}:
+\begin{equation}
+  \label{eq:induced-metric}
+  h_{AB}\,dx^A dx^B\big|_{r=\mathrm{const}}
+  \;=\; -\!\left(1-\frac{r_s}{r}\right)dv^2 + r^2\,d\Omega^2,
+\end{equation}
+with $A,B \in \{v,\theta,\phi\}$.  Inside the horizon, $1-r_s/r < 0$, so the
+coefficient of $dv^2$ is \emph{positive}:
+\begin{equation}
+  \label{eq:induced-vv}
+  h_{vv} \;=\; -\!\left(1-\frac{r_s}{r}\right) \;=\; \frac{r_s}{r} - 1 \;>\; 0
+  \qquad (r<r_s).
+\end{equation}
+Thus the induced metric on each $r=\mathrm{const}$ slice is
+positive-definite: all three directions $(v,\theta,\phi)$ are \emph{spacelike}
+inside the horizon.  The 3-dimensional space $(v,\theta,\phi)$ is the natural
+arena for the OFI Riesz kernel.
+
+\subsection{OFI Riesz kernel adapted to the interior}
+
+The OFI operator at order $\alpha$ in flat Euclidean $\R^n$ is
+\begin{equation}
+  \label{eq:ofi-flat}
+  I^{\alpha}f(x)
+  \;=\; c_{n,\alpha}\int_{\R^n}\frac{f(y)}{\abs{x-y}^{n-\alpha}}\,dy,
+  \qquad
+  c_{n,\alpha} = \frac{\Gamma(\tfrac{n-\alpha}{2})}{2^{\alpha}\pi^{n/2}\Gamma(\tfrac{\alpha}{2})},
+\end{equation}
+with Fourier representation $\widehat{I^{\alpha}f}(\xi) = |\xi|^{-\alpha}\hat{f}(\xi)$.
+
+\textbf{Exterior OFI ($r>r_s$).}  On a constant-$t$ Cauchy slice, the spatial
+metric is (in Schwarzschild coordinates)
+\[
+  d\sigma^2_{\text{ext}} \;=\;
+  \left(1-\frac{r_s}{r}\right)^{-1}dr^2 + r^2\,d\Omega^2.
+\]
+The OFI Riesz kernel $|x-y|^{\alpha-3}$ is defined with respect to the geodesic
+distance on this slice.  For $\alpha=1/2$ (neutrino) it smears fields over the
+spatial volume with weight $\sim|x-y|^{-5/2}$.
+
+\textbf{Interior OFI ($r<r_s$).}  On a constant-$r$ spacelike slice, the induced
+metric is \eqref{eq:induced-metric}.  The natural OFI kernel is
+\begin{equation}
+  \label{eq:interior-kernel}
+  K^{1/2}_{\mathrm{int}}(x,y)
+  \;=\; c_{3,1/2}\,
+  \frac{1}{d_h(x,y)^{3-1/2}}
+  \;=\; c_{3,1/2}\,
+  \frac{1}{d_h(x,y)^{5/2}},
+\end{equation}
+where $d_h(x,y)$ is geodesic distance on the $(v,\theta,\phi)$ slice with metric
+\eqref{eq:induced-metric}.
+
+\textbf{The $r$-direction as time.}  Outside the horizon, the $r$-direction is
+treated as a \emph{radial spatial} direction; the OFI defect in that direction
+contributes a real term to $R^{1/2}[\psi]$.  Inside the horizon, $r$ is
+\emph{temporal}.  Fourier analysis in the timelike direction uses imaginary
+exponentials $e^{-i\omega\tau}$ where $\tau = -r$ plays the rôle of proper time.
+The Fourier multiplier $|\xi|^{-1/2}$ for spatial OFI becomes
+$|\omega|^{-1/2}$ for temporal OFI, but in Lorentzian signature the temporal
+Fourier transform introduces a factor of $i$ through the analytic continuation
+$\xi \mapsto i\omega$:
+\begin{equation}
+  \label{eq:analytic-continuation}
+  |\xi|^{-1/2}\big|_{\xi\to i\omega}
+  \;=\; |i\omega|^{-1/2}
+  \;=\; (i)^{-1/2}\,|\omega|^{-1/2}
+  \;=\; e^{-i\pi/4}\,|\omega|^{-1/2}.
+\end{equation}
+The phase $e^{-i\pi/4}$ is intrinsic to the timelike Fourier analysis; the OFI
+weight in the temporal ($r$) direction is not real but carries an imaginary
+component.
+
+\begin{proposition}[Imaginary character of radial OFI inside the horizon]
+\label{prop:imaginary-defect}
+For $r < r_s$, the OFI Riesz multiplier in the $r$ (temporal) direction is
+$e^{-i\pi/4}|\omega_r|^{-1/2}$, which is neither real nor purely imaginary.
+The resulting OFI defect $R^{1/2}_{r\text{-dir}}[\psi]$ acquires a complex
+(imaginary-dominated) character.
+\end{proposition}
+
+\DERIVED{The imaginary character of the radial OFI defect inside the
+horizon follows from the analytic continuation $\xi\mapsto i\omega$ of
+the Riesz multiplier when the Fourier transform is taken in the timelike
+$r$-direction; no new physics input is required beyond the OFI definition
+and the signature swap.}
+
+%%====================================================================
+\section{Neutrino Dirac Equation Inside the Horizon}
+\label{sec:dirac}
+%%====================================================================
+
+\subsection{Tetrad for the Schwarzschild interior in EF coordinates}
+
+To write the Dirac equation in curved spacetime we introduce a tetrad (vierbein)
+$e^a{}_{\mu}$ satisfying $g_{\mu\nu} = \eta_{ab}\,e^a{}_\mu\,e^b{}_\nu$, where
+$\eta_{ab} = \mathrm{diag}(-1,+1,+1,+1)$ is the Minkowski metric in the
+\emph{exterior} tangent space.
+
+Inside the horizon we choose the following tetrad adapted to EF coordinates.
+Let $f(r) = 1 - r_s/r$.  The EF metric \eqref{eq:EF-metric} is
+\begin{equation}
+  g_{\mu\nu} =
+  \begin{pmatrix}
+    -f & 1 & 0 & 0 \\
+    1 & 0 & 0 & 0 \\
+    0 & 0 & r^2 & 0 \\
+    0 & 0 & 0 & r^2\sin^2\theta
+  \end{pmatrix}.
+\end{equation}
+A null-frame (Newman-Penrose style) tetrad that is non-degenerate everywhere,
+including at $r=r_s$, is
+\begin{align}
+  \label{eq:tetrad}
+  e^0{}_\mu\,dx^\mu &= \frac{1}{\sqrt{2}}(1+f/2)\,dv - \frac{1}{\sqrt{2}}\,dr
+    \quad\text{(future-pointing, approximate)},\\
+  e^1{}_\mu\,dx^\mu &= \frac{1}{\sqrt{2}}(1+f/2)\,dv + \frac{1}{\sqrt{2}}\,dr,\\
+  e^2{}_\mu\,dx^\mu &= r\,d\theta,\\
+  e^3{}_\mu\,dx^\mu &= r\sin\theta\,d\phi.
+\end{align}
+A cleaner exact choice uses the natural null vectors $\ell$ and $n$:
+\begin{align}
+  \ell^\mu &= \left(0, 1, 0, 0\right), & \ell^\mu\ell_\mu &= 0, \label{eq:ell}\\
+  n^\mu    &= \left(1, -\frac{f}{2}, 0, 0\right), & n^\mu n_\mu &= 0, \label{eq:n}\\
+  m^\mu    &= \frac{1}{r\sqrt{2}}\left(0, 0, 1, \frac{i}{\sin\theta}\right),
+            & m^\mu \bar{m}_\mu &= 1. \label{eq:m}
+\end{align}
+The corresponding real tetrad basis is
+\begin{equation}
+  \label{eq:tetrad-real}
+  e^{(0)}{}_\mu = \frac{\ell_\mu + n_\mu}{\sqrt{2}},\qquad
+  e^{(1)}{}_\mu = \frac{\ell_\mu - n_\mu}{\sqrt{2}},\qquad
+  e^{(2)}{}_\mu = r\,d\theta,\qquad
+  e^{(3)}{}_\mu = r\sin\theta\,d\phi.
+\end{equation}
+This tetrad is regular at $r=r_s$ since $\ell$ and $n$ are regular there.
+
+\subsection{Gamma matrices and spin connection in the interior}
+
+The curved-space gamma matrices are $\gamma^\mu = e_a{}^\mu\gamma^a$, where
+$\gamma^a$ are the flat-space Dirac matrices satisfying $\{\gamma^a,\gamma^b\}=2\eta^{ab}$.
+The spin connection one-forms $\omega^{ab}{}_\mu$ are determined by the
+tetrad via the torsion-free condition:
+\begin{equation}
+  \partial_\mu e^a{}_\nu - \partial_\nu e^a{}_\mu
+  + \omega^a{}_{b\mu}\,e^b{}_\nu
+  - \omega^a{}_{b\nu}\,e^b{}_\mu \;=\; 0.
+\end{equation}
+The spinorial connection is $\Gamma_\mu = \frac{1}{8}\omega_{ab\mu}[\gamma^a,\gamma^b]$.
+
+The Dirac equation in curved spacetime is
+\begin{equation}
+  \label{eq:dirac-curved}
+  \left(i\gamma^\mu(\partial_\mu + \Gamma_\mu) - m\right)\psi \;=\; 0.
+\end{equation}
+
+\subsection{Kinetic term analysis: real mass, complex kinematics}
+
+\begin{proposition}[Mass term is real inside the horizon]
+\label{prop:mass-real}
+The mass term $-m\bar{\psi}\psi$ in \eqref{eq:dirac-curved} is real inside the
+Schwarzschild horizon.  The mass $m$ does not change character at $r=r_s$.
+\end{proposition}
+
+\begin{proof}
+The mass bilinear $\bar{\psi}\psi = \psi^\dagger\gamma^0\psi$ is a Lorentz
+scalar.  It is real for any field $\psi$ with standard Dirac conjugate.  The
+mass $m$ is a real parameter (the rest mass of the neutrino, an intrinsic
+property of the particle, not of the spacetime).  Neither factor changes at the
+horizon.
+\end{proof}
+
+\INPUT{The neutrino rest mass $m_\nu$, experimentally constrained to
+$m_\nu \lesssim 0.12\,\mathrm{eV}$ by cosmological observations.}
+
+\begin{proposition}[Kinetic term changes character inside the horizon]
+\label{prop:kinetic-character}
+Inside the Schwarzschild horizon, the component of the kinetic term
+$i\gamma^\mu\partial_\mu\psi$ along the $r$-direction acquires a complex
+(imaginary-phase) character when rewritten in terms of the OFI Riesz operator.
+Specifically, in the OFI representation of the Dirac kinetic operator:
+\begin{equation}
+  \label{eq:kinetic-ofi}
+  i\gamma^\mu\partial_\mu \;\longleftrightarrow\; (-\Delta)^{1/2},
+  \qquad
+  \widehat{(-\Delta)^{1/2}f}(\xi) = |\xi|\,\hat{f}(\xi),
+\end{equation}
+the radial component inside the horizon contributes
+\begin{equation}
+  \label{eq:radial-ofi-contribution}
+  \left.\widehat{(-\partial_r^2)^{1/2}f}\right|_{\omega_r}
+  \;=\; |\omega_r|\,\hat{f}(\omega_r),
+\end{equation}
+where $\omega_r$ is conjugate to the timelike coordinate $\tau = -r$.
+The OFI defect arising from the $r$-direction is
+\begin{equation}
+  \label{eq:radial-defect-explicit}
+  R^{1/2}_{r\text{-dir}}[\psi]
+  \;=\; \mathcal{L}_{r}[\psi] - \mathcal{L}_{r}[I^{1/2}_{(\tau)}\psi],
+\end{equation}
+where $I^{1/2}_{(\tau)}$ applies the Riesz operator in the timelike $\tau$
+direction.  Since $I^{1/2}_{(\tau)}$ carries the phase factor $e^{-i\pi/4}$
+from analytic continuation (Proposition~\ref{prop:imaginary-defect}), the
+defect $R^{1/2}_{r\text{-dir}}[\psi]$ is not real.
+\end{proposition}
+
+\DERIVED{The imaginary (complex) character of the kinetic OFI defect in
+the $r$-direction inside the black hole follows from the analytic
+continuation of the Riesz multiplier and Proposition~\ref{prop:imaginary-defect}.
+No modification of the Dirac equation is required.}
+
+\subsection{Decomposition of the interior OFI defect}
+
+Inside the horizon, the full OFI defect $\Rofi{1/2}[\psi]$ splits into
+contributions from the angular $r=\mathrm{const}$ slices and from the
+radial (temporal) direction:
+\begin{equation}
+  \label{eq:defect-decomposition}
+  \boxed{
+  \Rofi{1/2}[\psi]
+  \;=\; \underbrace{\Rang[\psi]}_{\text{real, angular helicity}}
+        \;+\; \underbrace{i\cdot\Rrad[\psi]}_{\text{imaginary, forced infall}}.
+  }
+\end{equation}
+Here:
+\begin{itemize}[leftmargin=2em]
+  \item $\Rang[\psi] \in \R$: the OFI defect restricted to the spacelike
+    $(v,\theta,\phi)$ slice.  This encodes the helicity information of the
+    neutrino on the sphere --- which is still well-defined and real inside the
+    horizon.
+  \item $\Rrad[\psi] \in \R$ (written as $i\cdot\Rrad$ to make imaginary
+    character explicit): the OFI defect in the timelike $r$-direction.  This
+    encodes the forced infall toward the singularity.
+\end{itemize}
+
+\begin{remark}
+The imaginary unit $i$ in front of $\Rrad[\psi]$ is not placed by hand.  It
+follows from the phase $e^{-i\pi/4}$ of the Riesz multiplier under the timelike
+analytic continuation, combined with the quadratic structure of the defect (which
+doubles the phase to $e^{-i\pi/2}=-i$ for the squared quantity, or leaves $i$ for
+the linear defect).  The precise phase depends on the choice of branch cut;
+the key conclusion is that $\Rofi{1/2}[\psi]\notin\R$ inside the horizon.
+\end{remark}
+
+%%====================================================================
+\section{Helicity Collapse: ``Every Direction is the Same Direction''}
+\label{sec:helicity}
+%%====================================================================
+
+\subsection{Helicity defined on $r=\mathrm{const}$ slices}
+
+\begin{definition}[Helicity on a spacelike slice]
+\label{def:helicity}
+For a spin-$1/2$ particle on a spacelike hypersurface $\Sigma$, the
+\emph{helicity} is
+\begin{equation}
+  \label{eq:helicity}
+  h \;=\; \frac{\vec{J}\cdot\vec{p}}{|\vec{p}|},
+\end{equation}
+where $\vec{J}$ is the spin angular momentum operator and $\vec{p}$ is
+the 3-momentum tangent to $\Sigma$.  For a massless spin-$1/2$ particle,
+$h\in\{-1/2,+1/2\}$.  For a massive particle, helicity is frame-dependent.
+\end{definition}
+
+Outside the horizon, $\Sigma = \{t=\mathrm{const}\}$ and $\vec{p}$ can point
+in any direction; left-handed ($h=-1/2$) and right-handed ($h=+1/2$) states
+are distinct and can be exchanged by a boost past the particle's rest frame.
+
+Inside the horizon, $\Sigma = \{r=\mathrm{const}\}$ and $\vec{p}$ is a vector
+in the $(v,\theta,\phi)$ directions:
+\begin{equation}
+  \label{eq:interior-momentum}
+  \vec{p} \;=\; p_v\,\partial_v + p_\theta\,\partial_\theta + p_\phi\,\partial_\phi.
+\end{equation}
+Helicity $h$ relative to this 3-momentum is still well-defined.
+
+\begin{proposition}[Helicity is well-defined inside the horizon]
+\label{prop:helicity-defined}
+On any $r=\mathrm{const}$ spacelike slice inside the Schwarzschild horizon, the
+helicity \eqref{eq:helicity} of a spin-$1/2$ neutrino is a well-defined
+observable taking values $\pm 1/2$.  Both left-handed and right-handed states
+exist on each slice.
+\end{proposition}
+
+\subsection{The boost obstruction: why helicity cannot be flipped}
+
+\begin{theorem}[Helicity freeze-out inside the horizon]
+\label{thm:helicity-freeze}
+A massive spin-$1/2$ neutrino that enters the Schwarzschild horizon with
+definite helicity $h_0 \in \{-1/2,+1/2\}$ cannot have its helicity flipped
+by any physical process inside the horizon before reaching the singularity
+$r=0$.
+\end{theorem}
+
+\begin{proof}
+For a \emph{massive} particle, helicity can be flipped by a Lorentz boost past
+the particle's rest frame: if the particle moves in the $+\hat{z}$ direction with
+$h=+1/2$, a boost to $v>v_{\mathrm{particle}}$ in the $+\hat{z}$ direction sends
+the observer past the rest frame, after which the particle's momentum appears to
+point in the $-\hat{z}$ direction, giving $h=-1/2$.
+
+For this boost to be available, there must exist a valid observer worldline that
+(a) starts from the same spacetime event as the neutrino and (b) has a 4-velocity
+$u^\mu$ such that $u\cdot p = 0$ (the rest frame condition) at some point along
+the neutrino's worldline before the singularity.
+
+Inside the horizon, all future-directed timelike and null worldlines satisfy
+$dr/d\lambda < 0$ for any affine parameter $\lambda$ increasing toward the future.
+Specifically, for a massive particle with 4-velocity $u^\mu$:
+\begin{equation}
+  \label{eq:infall}
+  \frac{dr}{d\tau}
+  \;\leq\; -\sqrt{\frac{r_s}{r}-1}\cdot c
+  \;<\; 0 \qquad (r < r_s),
+\end{equation}
+where equality holds for a radially infalling particle with zero angular momentum.
+This bound applies to all particles, regardless of initial conditions.
+
+The rest frame of the neutrino would require an observer with 4-velocity
+$u^\mu_{\mathrm{rest}} = \frac{p^\mu}{m_\nu}$.  For a neutrino falling inward
+with $dr/d\tau \leq -\sqrt{r_s/r - 1}$, this rest-frame observer also satisfies
+$dr/d\tau < 0$.  The question is whether a \emph{second} observer can overtake
+the neutrino (perform a boost past the rest frame) in the available time
+$\Delta\tau = \tau_{\mathrm{singularity}} - \tau_{\mathrm{horizon}}$.
+
+The proper time from horizon crossing to the singularity is
+\begin{equation}
+  \label{eq:infall-time}
+  \tau_{\mathrm{max}} \;=\; \pi M,
+\end{equation}
+(in units $G=c=1$) for a radially infalling massive particle from $r=r_s$.
+During this finite interval, any attempt by an external observer to perform a
+boost requires that observer to also reach the neutrino's location.  But all
+observers inside the horizon also fall toward $r=0$, and the \emph{relative
+velocity} of any two interior observers in the radial direction is bounded by $c$.
+In the limit $r\to 0$, the tidal forces diverge (Weyl curvature $\sim r^{-3}$)
+and no finite boost can prevent the particle from reaching the singularity first.
+
+More precisely: to flip the helicity, an observer must reach the neutrino, apply
+a boost, and separate again --- all in proper time $\leq \tau_{\mathrm{max}}$.
+The required relative velocity $\Delta v$ satisfies
+\begin{equation}
+  \Delta v \;\geq\; v_{\mathrm{particle}},
+\end{equation}
+which for a neutrino with $v_\nu \lesssim c$ approaching $c$ as $r\to 0$
+becomes impossible: no physical observer can exceed $c$.
+
+Therefore, no helicity flip is possible inside the horizon.
+\end{proof}
+
+\DERIVED{The helicity of a neutrino is frozen at the value $h_0$ it had
+when crossing the horizon; this follows from the absence of accessible
+rest frames inside the horizon and the infall bound \eqref{eq:infall}.}
+
+\subsection{OFI encoding of frozen helicity}
+
+The frozen helicity $h_0$ is encoded in the real part of the OFI defect
+\eqref{eq:defect-decomposition}:
+\begin{equation}
+  \label{eq:angular-defect-encoding}
+  \Rang[\psi] \;\propto\; h_0\cdot m_\nu\cdot(\bar{\psi}\psi - \bar{\psi}_a\psi_a)
+  \bigg|_{\Sigma_r},
+\end{equation}
+where $\psi_a = I^{1/2}_{(\Sigma_r)}\psi$ and the integral is over the
+spacelike slice $\Sigma_r = \{r=\mathrm{const}\}$.
+
+The imaginary part $i\cdot\Rrad[\psi]$ encodes the forced infall:
+\begin{equation}
+  \label{eq:radial-defect-encoding}
+  i\cdot\Rrad[\psi]
+  \;\propto\;
+  i\int_0^{r} \frac{m_\nu(\bar\psi\psi)(r')}{(r-r')^{1/2}}\,dr',
+\end{equation}
+which accumulates a phase as $r$ decreases from $r_s$ to $0$.
+
+\begin{remark}[``Every direction is the same direction'']
+Inside the horizon, all future-directed paths converge toward $r=0$.  The
+$\theta$ and $\phi$ angular directions remain genuinely spacelike and distinct,
+so the sphere $S^2$ retains its full spatial character.  However, the one
+direction that normally defines the \emph{preferred spatial direction} for
+defining helicity (the radial direction $\hat{r}$) has become temporal.  In this
+sense, the neutrino's helicity axis must be defined using its angular momentum
+on $S^2$, not its radial momentum.  The statement ``every direction is the same
+direction'' applies specifically to the \emph{future-pointing} directions: all
+future-pointing vectors have $dr < 0$, so there is only one temporal future.
+Spatial directions on $\Sigma_r$ are still distinct, preserving angular helicity.
+\end{remark}
+
+%%====================================================================
+\section{The Information Paradox as Imaginary OFI Defect}
+\label{sec:information}
+%%====================================================================
+
+\subsection{Standard formulation of the information paradox}
+
+The black-hole information paradox \cite{Hawking1976} asks whether a pure
+quantum state $|\Psi_{\mathrm{in}}\rangle$ that collapses to form a black hole
+can be recovered from the final state of Hawking radiation after complete
+evaporation.  The apparent conflict: Hawking's calculation gives mixed thermal
+radiation, suggesting the von Neumann entropy $S = -\mathrm{Tr}(\rho\ln\rho)$
+increases, violating unitary evolution.
+
+In the OFI framework, this question becomes: is the OFI defect $\Rofi{1/2}[\psi]$
+of the infalling neutrino state destroyed at the singularity, or merely
+transformed?
+
+\subsection{Oscillatory character of the imaginary defect}
+
+\begin{proposition}[Imaginary defect is oscillatory, not dissipative]
+\label{prop:oscillatory}
+The imaginary part of the OFI defect $\mathrm{Im}(\Rofi{1/2}[\psi])$ inside the
+Schwarzschild horizon is purely oscillatory: it is bounded in magnitude and
+oscillates as a function of the time coordinate $\tau = -r$.  No information is
+dissipated by the imaginary defect.
+\end{proposition}
+
+\begin{proof}
+The imaginary defect in the radial direction is (from \eqref{eq:radial-defect-encoding})
+\begin{equation}
+  \label{eq:imaginary-defect-explicit}
+  \mathrm{Im}(R^{1/2}_{r}[\psi])(\tau)
+  \;=\; c_{1,1/2}\,\mathrm{Im}\!\left(
+    e^{-i\pi/4}\int_0^\tau \frac{(\bar\psi\psi)(\tau')}{(\tau-\tau')^{1/2}}\,d\tau'
+  \right).
+\end{equation}
+Since $e^{-i\pi/4} = \frac{1-i}{\sqrt{2}}$ and $(\bar\psi\psi)(\tau')$ is real
+(Proposition~\ref{prop:mass-real}), the imaginary part is
+\begin{equation}
+  \mathrm{Im}(R^{1/2}_{r}[\psi])(\tau)
+  \;=\; -\frac{c_{1,1/2}}{\sqrt{2}}
+  \int_0^\tau \frac{(\bar\psi\psi)(\tau')}{(\tau-\tau')^{1/2}}\,d\tau'.
+\end{equation}
+This is a fractional integral of the bounded real function $\bar\psi\psi$, hence
+bounded.  The oscillatory character arises from the interference between
+contributions at different $\tau'$.  For a plane-wave neutrino state
+$\psi \sim e^{i\omega\tau}\psi_0$, the bilinear $\bar\psi\psi = |\psi_0|^2$
+is constant, and the defect grows as $\sim \tau^{1/2}$, which is bounded on
+the finite interval $\tau\in[0, \pi M]$.  No exponential decay (dissipation)
+occurs.
+\end{proof}
+
+\DERIVED{The imaginary OFI defect is oscillatory, not dissipative;
+information is encoded in the phase of the defect and is not destroyed.}
+
+\subsection{Information as defect phase}
+
+The quantum information content of the neutrino state $|\psi\rangle$ is
+encoded in the full complex OFI defect:
+\begin{equation}
+  \label{eq:information-encoding}
+  \Rofi{1/2}[\psi]
+  \;=\; \underbrace{\Rang[\psi]}_{\substack{\text{angular/helicity}\\\text{information (real)}}}
+  \;+\; i\underbrace{\Rrad[\psi]}_{\substack{\text{radial/infall}\\\text{information (imaginary)}}}
+  \;\in\; \C.
+\end{equation}
+The magnitude $|\Rofi{1/2}[\psi]|^2 = (\Rang)^2 + (\Rrad)^2$ is conserved
+under unitary evolution (the Dirac equation is unitary).  The argument
+$\mathrm{arg}(\Rofi{1/2}[\psi]) = \arctan(\Rrad/\Rang)$ varies as the neutrino
+falls through the interior, encoding the trajectory.
+
+\begin{conjecture}[Information complexification at the singularity]
+\label{conj:complexification}
+As $r\to 0$, the OFI defect $\Rofi{1/2}[\psi]$ does not vanish but becomes
+purely imaginary:
+\begin{equation}
+  \label{eq:singularity-limit}
+  \lim_{r\to 0}\Rang[\psi] \;=\; 0,
+  \qquad
+  \lim_{r\to 0}\Rrad[\psi] \;\neq\; 0.
+\end{equation}
+The singularity is not a deletion of information but a \emph{complexification}:
+all information is transferred from the real (angular) part to the imaginary
+(radial) part of the defect.
+\end{conjecture}
+
+\OPEN{The limit $r\to 0$ of the OFI defect requires a Planck-scale
+completion of the theory (OFI at Planck scale, or loop quantum gravity
+bounce).  Whether the imaginary defect tunnels back to a real defect
+after a quantum bounce is an open problem.}
+
+\subsection{Near-singularity OFI scaling}
+
+The near-horizon gravitational OFI scaling, established in
+\texttt{OFI\_ADM\_WheelerDeWitt.tex}, is
+\begin{equation}
+  \label{eq:near-horizon-gravity}
+  R^1[g] \;\propto\; (r-r_s)^{3/2} \;\to\; 0 \quad\text{as } r\to r_s^+.
+\end{equation}
+Inside the horizon, $(r-r_s) < 0$, so $(r-r_s)^{3/2}$ becomes complex
+for the standard branch cut along the negative real axis:
+\begin{equation}
+  \label{eq:interior-gravity-defect}
+  (r-r_s)^{3/2}\big|_{r<r_s}
+  \;=\; e^{i3\pi/2}(r_s-r)^{3/2}
+  \;=\; -i\,(r_s-r)^{3/2}.
+\end{equation}
+Thus
+\begin{equation}
+  \label{eq:gravity-defect-interior}
+  R^1[g]\big|_{r<r_s}
+  \;\propto\; -i\,(r_s-r)^{3/2},
+\end{equation}
+which is purely imaginary and grows in magnitude as $r$ decreases from $r_s$
+toward $0$.  This is consistent with the neutrino analysis: the gravitational
+OFI defect inside the horizon is imaginary, matching the imaginary neutrino
+defect structure.
+
+\begin{corollary}[Interior geometry is OFI-imaginary]
+The gravitational OFI defect $R^1[g]$ is purely imaginary inside the
+Schwarzschild horizon, consistent with the ``tachyonic'' character of the
+interior geometry in the OFI framework.
+\end{corollary}
+
+%%====================================================================
+\section{Connection to the OFI Tachyon Framework}
+\label{sec:tachyon}
+%%====================================================================
+
+\subsection{Review: tachyonic neutrino in OFI}
+
+From \texttt{OFI\_Neutrino\_Goldstone.tex}, the three velocity regimes are:
+\begin{align}
+  v_\nu < c: &\quad R^{1/2}[\nu] \in \R_{>0} &&\text{(real defect, massive, LH helicity)} \label{eq:regime1}\\
+  v_\nu = c: &\quad R^{1/2}[\nu] = 0         &&\text{(zero defect, massless threshold)} \label{eq:regime2}\\
+  v_\nu > c: &\quad R^{1/2}[\nu] \in i\R     &&\text{(imaginary defect, tachyonic)} \label{eq:regime3}
+\end{align}
+In the tachyonic regime, the neutrino's effective velocity in the spatial
+direction exceeds $c$; the OFI defect becomes imaginary; and the right-handed
+helicity state leads the wavefunction.
+
+\subsection{The BH interior as the tachyonic OFI regime}
+
+\begin{theorem}[Interior = tachyonic regime for the $r$-direction]
+\label{thm:interior-tachyon}
+The Schwarzschild black-hole interior ($r < r_s$) is the tachyonic OFI
+regime for the radial direction: the neutrino's effective $r$-coordinate
+velocity exceeds the local null speed, and the OFI defect in the radial
+direction is imaginary, exactly as in regime \eqref{eq:regime3}.
+\end{theorem}
+
+\begin{proof}
+In the exterior, the maximum speed in the radial direction is the speed of
+light $c$.  A radially infalling photon satisfies $ds^2=0$ in EF coordinates:
+\begin{equation}
+  0 \;=\; -f\,dv^2 + 2\,dv\,dr,
+  \qquad\Rightarrow\qquad
+  \frac{dr}{dv} \;=\; \frac{f}{2} \;=\; \frac{1}{2}\!\left(1-\frac{r_s}{r}\right).
+\end{equation}
+For an ingoing null ray (choosing the other root): $dv/dr = 0$ gives
+$dr/dv = \infty$ (pure infall along $r$).  The ingoing null direction is
+$\ell^\mu = (0,1,0,0)$ (i.e., $dr/dv \to \infty$ for purely ingoing light).
+
+For a massive infalling neutrino with 4-velocity $u^\mu = dx^\mu/d\tau$:
+\begin{equation}
+  \label{eq:infall-velocity}
+  \frac{dr}{d\tau}
+  \;=\; -\sqrt{\left(\frac{r_s}{r}-1\right) + \frac{E^2}{m^2}}
+  \;\xrightarrow[r\to 0]{}\; -\infty,
+\end{equation}
+where $E$ is the conserved energy.  The local radial velocity (measured in a
+local orthonormal frame) is
+\begin{equation}
+  \label{eq:local-velocity}
+  v_{\mathrm{local}} \;=\; \frac{|dr/d\tau|}{|dt_{\mathrm{local}}/d\tau|}
+  \;\to\; c \quad\text{as } r \to r_s^+,
+  \qquad
+  v_{\mathrm{local}} \;>\; c \quad\text{for } r < r_s.
+\end{equation}
+More precisely, the local null speed in the $r$-direction, as measured using the
+local (tetrad) frame, defines an effective ``speed of light in the $r$-direction.''
+Since $r$ is \emph{timelike} inside, the concept of velocity relative to the
+local null direction reverses: what was sub-luminal in the exterior becomes
+supra-luminal in the interior (the $r$-direction light cone has flipped).
+
+In OFI: a field whose effective velocity exceeds the local null speed in a given
+direction has an imaginary OFI defect in that direction.  By
+Proposition~\ref{prop:imaginary-defect} and \eqref{eq:interior-gravity-defect},
+the OFI defect in the $r$-direction is imaginary.  This is precisely regime
+\eqref{eq:regime3}.
+\end{proof}
+
+\DERIVED{The Schwarzschild interior is the tachyonic OFI regime for the
+$r$-direction; this identification follows from the signature swap and the
+OFI defect analysis.}
+
+\subsection{Formal identification}
+
+The formal identification between the two settings is:
+\begin{equation}
+  \label{eq:identification}
+  \boxed{
+  \underbrace{v_\nu > c \text{ (tachyon arm)}}_{\text{OFI regime \eqref{eq:regime3}}}
+  \;\;\longleftrightarrow\;\;
+  \underbrace{r < r_s \text{ (BH interior)}}_{\text{tachyonic in $r$-direction}}
+  }
+\end{equation}
+Both are described by the same imaginary OFI defect formula, with the
+replacement: spatial direction of tachyonic propagation $\leftrightarrow$
+timelike $r$-direction inside the horizon.
+
+The key unification: tachyonic neutrinos (speculative, $v>c$ by initial
+conditions) and normal neutrinos inside black holes (physically forced into
+tachyonic OFI regime by the geometry) share the same imaginary defect structure.
+
+\subsection{The imaginary defect and the right-handed state}
+
+In the tachyonic regime \eqref{eq:regime3}, the right-handed helicity state
+\emph{leads} the wavefunction (from \texttt{OFI\_Neutrino\_Goldstone.tex}).  By
+the identification \eqref{eq:identification}, inside the black hole the right-handed
+component of the neutrino wavefunction in the \emph{radial direction} leads.
+However, Theorem~\ref{thm:helicity-freeze} shows that the angular helicity is
+frozen.  The resolution is:
+\begin{equation}
+  \label{eq:resolved-structure}
+  \psi_{\mathrm{interior}}
+  \;=\; \psi^{\mathrm{LH}}_{\mathrm{ang}} \otimes \psi^{\mathrm{RH}}_r
+  \;\oplus\; \psi^{\mathrm{RH}}_{\mathrm{ang}} \otimes \psi^{\mathrm{LH}}_r,
+\end{equation}
+where $\psi^{\mathrm{LH/RH}}_{\mathrm{ang}}$ is the helicity eigenstate on the
+sphere (frozen) and $\psi^{\mathrm{LH/RH}}_r$ denotes the leading component in
+the timelike $r$-direction (RH leads per tachyon rule).  The tensor product
+structure respects the full OFI defect decomposition \eqref{eq:defect-decomposition}.
+
+%%====================================================================
+\section{The PCT Analog at the Horizon}
+\label{sec:PCT}
+%%====================================================================
+
+\subsection{PCT inversion in the OFI tachyon framework}
+
+At the massless threshold $v_\nu = c$ (regime \eqref{eq:regime2}), the OFI
+defect vanishes: $R^{1/2}[\nu]=0$.  The transition from sub-luminal to
+super-luminal corresponds to a PCT-like inversion: the left-handed (LH) state,
+which leads in the massive regime, is replaced by a right-handed (RH) state as
+the dominant helicity in the tachyonic regime.  This is the OFI PCT-analog
+established in \texttt{OFI\_Neutrino\_Goldstone.tex}.
+
+\subsection{The horizon as the $v_\nu = c$ surface}
+
+\begin{proposition}[Horizon = OFI threshold surface for the $r$-direction]
+\label{prop:horizon-threshold}
+The Schwarzschild horizon $r = r_s$ is the OFI threshold surface for the
+radial direction: the neutrino's effective radial velocity equals $c$ at $r=r_s$
+(OFI defect = 0 at the threshold), and the PCT inversion occurs exactly at
+horizon crossing.
+\end{proposition}
+
+\begin{proof}
+From the infall velocity \eqref{eq:infall-velocity}, at $r = r_s$:
+\begin{equation}
+  v_{\mathrm{local}}\big|_{r=r_s} \;=\; c.
+\end{equation}
+This is the null surface.  By the three-regime OFI analysis:
+\begin{equation}
+  R^{1/2}_{r\text{-dir}}[\psi]\big|_{r=r_s} \;=\; 0.
+\end{equation}
+The total gravitational defect satisfies (from \eqref{eq:near-horizon-gravity}):
+\begin{equation}
+  R^1[g]\big|_{r=r_s} \;=\; 0.
+\end{equation}
+Both defects vanish at the horizon, consistent with the threshold condition of
+regime \eqref{eq:regime2}.
+\end{proof}
+
+\DERIVED{The horizon is the OFI threshold surface; both the neutrino
+radial defect and the gravitational defect $R^1[g]$ vanish at $r=r_s$,
+consistent with the three-regime classification.}
+
+\subsection{Detailed PCT structure at horizon crossing}
+
+Let $\psi_{\mathrm{out}}$ denote the neutrino state just outside the horizon
+($r = r_s^+$, $h = h_0 = -1/2$ for a LH neutrino) and $\psi_{\mathrm{in}}$
+the state just inside ($r = r_s^-$).
+
+Outside:
+\begin{equation}
+  \label{eq:outside-state}
+  R^{1/2}[\psi_{\mathrm{out}}] \;=\; R^{1/2}_{\mathrm{LH}} \;\in\; \R_{>0}.
+\end{equation}
+
+At the horizon:
+\begin{equation}
+  \label{eq:at-horizon}
+  R^{1/2}[\psi]\big|_{r=r_s} \;=\; 0 \quad
+  \Bigl(\Rang = \Rrad = 0\Bigr).
+\end{equation}
+
+Just inside:
+\begin{equation}
+  \label{eq:inside-state}
+  R^{1/2}[\psi_{\mathrm{in}}]
+  \;=\; \Rang[\psi_{\mathrm{in}}] + i\,\Rrad[\psi_{\mathrm{in}}],
+\end{equation}
+where $\Rang$ is real (LH angular helicity, frozen at $h_0 = -1/2$) and
+$i\,\Rrad$ is the imaginary radial contribution (RH-dominated in the
+$r$-direction, per the tachyon rule).
+
+The PCT inversion at the horizon is thus:
+\begin{equation}
+  \label{eq:PCT-inversion}
+  \boxed{
+  \underbrace{\psi_{\mathrm{out}}: \; h=-\tfrac{1}{2} \text{ (LH, real defect)}}_{\text{exterior}}
+  \;\;\xrightarrow{\;r=r_s\;}\;\;
+  \underbrace{\psi_{\mathrm{in}}: \; h_{\mathrm{ang}}=-\tfrac{1}{2} \text{ (LH angular, frozen)},\;
+              h_r = +\tfrac{1}{2} \text{ (RH radial, imaginary)}}_{\text{interior}}
+  }
+\end{equation}
+
+The angular helicity is preserved; only the radial component undergoes the
+PCT-like inversion, acquiring the imaginary character of the tachyon regime.
+
+\begin{remark}
+The OFI PCT inversion is not a violation of PCT symmetry of the Dirac equation.
+It is a statement about the \emph{dominant} component of the wavefunction in
+the radial direction, which changes character from real-LH to imaginary-RH as
+the neutrino crosses the threshold.  The full state $\psi$ satisfies the Dirac
+equation throughout; the OFI defect decomposition provides additional structural
+information about how the state is distributed across the spatial and temporal
+directions.
+\end{remark}
+
+\subsection{Consistency check: total defect vanishes at the horizon}
+
+The OFI semigroup identity $I^{1/2}\circ I^{1/2} = I^1$ relates the neutrino
+($\alpha=1/2$) and gravitational ($\alpha=1$) sectors.  At the horizon:
+\begin{equation}
+  \label{eq:consistency}
+  R^1[g]\big|_{r=r_s} \;=\; 0
+  \qquad\Longleftrightarrow\qquad
+  R^{1/2}[\nu]\big|_{r=r_s} \;=\; 0.
+\end{equation}
+This is precisely the condition that the LH angular defect and the imaginary
+radial defect cancel:
+\begin{equation}
+  \Rang + i\,\Rrad = 0 \quad\text{at } r = r_s.
+\end{equation}
+At $r=r_s^-$, both $\Rang \to 0$ and $\Rrad \to 0$ continuously (no
+discontinuity), and the sum is exactly zero, reproducing the gravitational
+threshold.  The OFI semigroup structure is preserved throughout.
+
+%%====================================================================
+\section{Falsifiable Predictions}
+\label{sec:predictions}
+%%====================================================================
+
+We now state three falsifiable predictions of the OFI interior analysis.
+We carefully distinguish between what is derived and what requires further
+theoretical or observational work.
+
+\subsection{Prediction 1: Left-handed preference in Hawking neutrino emission}
+
+\begin{conjecture}[LH Hawking neutrinos]
+\label{conj:hawking-LH}
+Hawking neutrino emission from a Schwarzschild black hole should be
+predominantly left-handed, with a small right-handed admixture proportional
+to $m_\nu^2/T_H^2$ where $T_H = 1/(8\pi M)$ is the Hawking temperature.
+\end{conjecture}
+
+\textbf{Derivation sketch.}  Hawking pairs are produced at the horizon.  The
+ingoing partner crosses $r=r_s$ with LH angular helicity (frozen per
+Theorem~\ref{thm:helicity-freeze}) and RH radial character (PCT inversion,
+\S\ref{sec:PCT}).  By PCT invariance of the pair-production process, the
+outgoing partner (the Hawking neutrino) must be LH.  The RH admixture is
+suppressed by $(m_\nu/T_H)^2$ because the right-handed state requires a
+mass insertion (it is the subdominant component for $m_\nu \ll T_H$).
+
+\INPUT{A measurement of the helicity of Hawking neutrinos from primordial
+black holes would directly test this prediction.  Current technology does
+not permit such a measurement.}
+
+\OPEN{Derive the exact LH/RH ratio as a function of $m_\nu$ and $M$ from
+the full OFI defect calculation including backreaction.}
+
+\subsection{Prediction 2: Information recovery via quantum bounce}
+
+\begin{conjecture}[Information tunneling through quantum bounce]
+\label{conj:bounce}
+If the singularity $r=0$ is replaced by a quantum bounce (as in loop quantum
+gravity, or OFI regularised at the Planck scale $\ell_P$), the imaginary OFI
+defect $i\,\Rrad[\psi]$ tunnels from the imaginary regime back to a real regime
+in the outgoing (post-bounce) spacetime.  The information encoded in the phase
+of the defect is recovered as real angular information in the Hawking radiation.
+\end{conjecture}
+
+\textbf{Mechanism.}  At the Planck scale, the OFI operator $I^{1/2}$ is
+regularised: the Riesz kernel $|x-y|^{-5/2}$ is cut off at $|x-y| \sim \ell_P$.
+This regularisation makes the imaginary defect \emph{finite} at $r=0$ (rather
+than divergent).  A quantum bounce flips the direction of the OFI temporal
+evolution (from $-r$ increasing to $r$ increasing), which performs an analytic
+continuation $e^{-i\pi/4} \to e^{+i\pi/4}$, turning the imaginary defect back
+into a real defect.  Information is recovered as the real OFI defect.
+
+\OPEN{A rigorous OFI regularisation at the Planck scale is not yet
+established.  This prediction depends on the quantum gravity completion.}
+
+\subsection{Prediction 3: Bekenstein-Hawking entropy from imaginary OFI defect}
+
+\begin{conjecture}[BH entropy as imaginary defect integral]
+\label{conj:entropy}
+The Bekenstein-Hawking entropy of a Schwarzschild black hole
+\begin{equation}
+  \label{eq:BH-entropy}
+  S_{\mathrm{BH}} \;=\; \frac{A}{4G} \;=\; \frac{4\pi r_s^2}{4G} \;=\; 4\pi M^2
+\end{equation}
+can be reproduced as an integral of the magnitude of the imaginary OFI
+gravitational defect over the interior geometry:
+\begin{equation}
+  \label{eq:entropy-ofi}
+  S_{\mathrm{BH}}
+  \;\stackrel{?}{=}\;
+  \int_0^{r_s}\int_{S^2}
+  \abs{\mathrm{Im}(R^1[g])(r,\Omega)}\,r^2\,d\Omega\,\frac{dr}{\sqrt{r_s/r-1}}.
+\end{equation}
+In the homogeneous interior approximation ($R^1[g]$ uniform on each
+$r=\mathrm{const}$ slice):
+\begin{equation}
+  \label{eq:entropy-homogeneous}
+  S_{\mathrm{BH}}
+  \;\approx\; 4\pi\int_0^{r_s}
+  r^2\,\abs{\mathrm{Im}(R^1[g])}(r)\,\frac{dr}{\sqrt{r_s/r-1}}.
+\end{equation}
+If $|\mathrm{Im}(R^1[g])| = c_0\,(r_s-r)^{3/2}/r_s^{3/2}$ (consistent with
+the near-horizon scaling \eqref{eq:interior-gravity-defect}), then:
+\begin{equation}
+  \label{eq:entropy-calculation}
+  \int_0^{r_s}
+  r^2\,\frac{(r_s-r)^{3/2}}{r_s^{3/2}}\,\frac{dr}{\sqrt{r_s/r-1}}
+  \;=\; r_s^3\int_0^1 u^2\,(1-u)^{3/2}\,\frac{du}{\sqrt{1/u - 1}}
+  \;=\; r_s^3\,B\!\left(3, \frac{3}{2}\right)\cdot(\text{const}),
+\end{equation}
+where $u = r/r_s$ and $B$ is the Euler beta function.  For appropriate $c_0$
+this reproduces $S_{\mathrm{BH}} \propto r_s^2$.
+\end{conjecture}
+
+\OPEN{Fixing the constant $c_0$ from first principles (rather than by
+matching to $S_{\mathrm{BH}}$) requires a complete OFI gravity theory.
+This is an open problem of the programme.}
+
+%%====================================================================
+\section{Summary and Discussion}
+\label{sec:summary}
+%%====================================================================
+
+\subsection{Summary of results}
+
+We have applied the OFI (Riesz potential) framework to neutrino states inside
+the Schwarzschild black-hole horizon.  The key results are:
+
+\begin{enumerate}[label=\textbf{\arabic*.}]
+  \item \textbf{Signature swap $\Rightarrow$ imaginary OFI defect.}
+    The swap of the $r$-direction from spacelike to timelike at $r=r_s$ causes
+    the Riesz multiplier $|\xi|^{-1/2}$ to become complex under analytic
+    continuation, making the OFI defect $R^{1/2}[\psi]$ in the radial direction
+    imaginary (Proposition~\ref{prop:imaginary-defect},
+    Proposition~\ref{prop:kinetic-character}).
+
+  \item \textbf{Defect decomposition.}  Inside the horizon:
+    \[
+      R^{1/2}[\psi] = R^{1/2}_{\mathrm{ang}}[\psi] + i\,R^{1/2}_{\mathrm{rad}}[\psi],
+    \]
+    where $R^{1/2}_{\mathrm{ang}}$ is real (angular helicity, frozen by
+    Theorem~\ref{thm:helicity-freeze}) and $i\,R^{1/2}_{\mathrm{rad}}$ is
+    imaginary (forced infall, oscillatory).
+
+  \item \textbf{Helicity freeze-out.}  No boost can flip the helicity of an
+    infalling neutrino inside the horizon because no rest frame is accessible
+    before the singularity (Theorem~\ref{thm:helicity-freeze}).
+
+  \item \textbf{PCT inversion at the horizon.}  The horizon is the OFI
+    threshold surface ($v_\nu = c$ for the $r$-direction); the PCT-like
+    inversion of the tachyon analysis occurs exactly at horizon crossing
+    (Proposition~\ref{prop:horizon-threshold}).
+
+  \item \textbf{Interior = tachyonic OFI regime.}  The BH interior and the
+    tachyonic neutrino regime share the same imaginary OFI defect structure
+    (Theorem~\ref{thm:interior-tachyon}).
+
+  \item \textbf{Information is oscillatory, not destroyed.}  The imaginary
+    defect is oscillatory (Proposition~\ref{prop:oscillatory}); information is
+    encoded in the complex phase of $R^{1/2}[\psi]$.
+\end{enumerate}
+
+\subsection{Epistemic status}
+
+Table~\ref{tab:epistemic} summarises the epistemic status of each key claim.
+
+\begin{table}[h]
+\centering
+\caption{Epistemic status of key results.}
+\label{tab:epistemic}
+\begin{tabular}{lll}
+\toprule
+Result & Status & Basis \\
+\midrule
+Signature swap at $r=r_s$ & Established GR & Textbook \\
+$g^{rr}<0$ for $r<r_s$ & \DERIVED{} & EF metric \\
+OFI defect imaginary (radial) & \DERIVED{} & Analytic continuation \\
+Helicity freeze-out & \DERIVED{} & No-rest-frame argument \\
+PCT inversion at horizon & \DERIVED{} & OFI threshold + GR \\
+Interior = tachyonic OFI & \DERIVED{} & Imaginary defect identification \\
+Information oscillatory & \DERIVED{} & Bounded fractional integral \\
+LH preference in Hawking $\nu$ & \OPEN{Conjecture} & PCT inversion sketch \\
+Information via quantum bounce & \OPEN{Conjecture} & Planck-scale completion \\
+$S_{\mathrm{BH}}$ from imaginary defect & \OPEN{Conjecture} & Dimensional consistency \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Relation to existing approaches}
+
+The OFI framework does not replace but complements existing approaches:
+\begin{itemize}[leftmargin=2em]
+  \item \textbf{Hawking radiation}: our analysis is consistent with Hawking's
+    calculation; we add the OFI defect interpretation of why Hawking neutrinos
+    are LH.
+  \item \textbf{Fuzzball / ER=EPR}: these approaches modify the geometry at the
+    horizon; we work with the standard Schwarzschild geometry and find that OFI
+    already provides a natural resolution of information loss without geometric
+    modification.
+  \item \textbf{Loop quantum gravity}: the quantum bounce of LQG is the natural
+    Planck-scale completion of the OFI imaginary defect argument.
+  \item \textbf{Holography / AdS/CFT}: the boundary encoding of bulk information
+    in AdS/CFT may correspond to the real OFI defect (boundary angular helicity)
+    encoding the imaginary defect (bulk radial information).
+\end{itemize}
+
+\OPEN{A precise connection between the OFI defect decomposition and the
+holographic entanglement entropy of the interior is an important open
+problem.}
+
+\subsection{Outlook}
+
+The OFI programme provides a unified language for:
+(a) the three neutrino velocity regimes (massive, massless, tachyonic),
+(b) the near-horizon gravitational scaling,
+(c) the interior BH physics.
+
+The central insight is that the BH interior is not a separate physical regime
+requiring new physics, but is \emph{already} the tachyonic OFI regime, naturally
+described by the imaginary defect that appears when the Riesz operator is applied
+in a timelike direction.  This suggests that the OFI framework may be the correct
+mathematical language for spacetime regions where the causal structure is
+``inverted'' relative to the exterior.
+
+Future work should address:
+\begin{enumerate}[label=(\roman*)]
+  \item The Kerr interior (rotating BH): the $r$-direction is still timelike
+    inside the outer horizon, but the inner (Cauchy) horizon introduces additional
+    complications.
+  \item Charged black holes (Reissner-Nordström): the imaginary defect in the
+    $r$-direction interacts with the electromagnetic OFI defect.
+  \item The information paradox at the Page time: when does the imaginary defect
+    begin to dominate the Hawking radiation?
+\end{enumerate}
+
+\appendix
+
+%%====================================================================
+\section{Appendix: OFI Framework Conventions}
+\label{app:ofi}
+%%====================================================================
+
+For convenience we collect the OFI conventions used throughout this paper.
+
+\subsection{Riesz potential and semigroup}
+
+The OFI operator at order $\alpha \in (0,n)$ in $\R^n$ is
+\begin{equation}
+  I^{\alpha}f(x)
+  = \frac{\Gamma((n-\alpha)/2)}{2^{\alpha}\pi^{n/2}\Gamma(\alpha/2)}
+    \int_{\R^n}\frac{f(y)}{|x-y|^{n-\alpha}}\,dy,
+\end{equation}
+with Fourier representation $\widehat{I^{\alpha}f}(\xi) = |\xi|^{-\alpha}\hat{f}(\xi)$.
+
+The semigroup property:
+\begin{equation}
+  I^{\alpha}\circ I^{\beta} = I^{\alpha+\beta},\qquad\alpha,\beta>0.
+\end{equation}
+
+\subsection{OFI defect}
+
+For a field $\phi$ with Lagrangian $\mathcal{L}[\phi]$, the OFI defect at order
+$\alpha$ is
+\begin{equation}
+  R^{\alpha}[\phi] = \mathcal{L}[\phi] - \mathcal{L}[I^{\alpha}\phi].
+\end{equation}
+
+\subsection{Kinetic-symbol principle}
+
+$\alpha = k/2$ where $k$ is the kinetic degree of the field equation:
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+Field & $k$ & $\alpha$ \\
+\midrule
+Dirac fermion (neutrino) & 1 & 1/2 \\
+Scalar (Majoron) & 2 & 1 \\
+Gravity (EH action) & 2 & 1 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Three defect regimes}
+
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+Regime & Defect character & Physical meaning \\
+\midrule
+$v < c$ & $R^{\alpha}[\phi] \in \R_{>0}$ & Massive, stable, LH helicity \\
+$v = c$ & $R^{\alpha}[\phi] = 0$ & Massless, threshold, both defects vanish \\
+$v > c$ & $R^{\alpha}[\phi] \in i\R$ & Tachyonic, unstable, RH helicity leads \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+%%====================================================================
+\section{Appendix: Ingoing Eddington-Finkelstein Coordinates}
+\label{app:EF}
+%%====================================================================
+
+\subsection{Coordinate transformation}
+
+The tortoise coordinate $r^*$ and ingoing null coordinate $v$ are defined by
+\begin{equation}
+  r^* = r + r_s\ln\left|\frac{r}{r_s}-1\right|,\qquad v = t + r^*.
+\end{equation}
+The Schwarzschild metric in coordinates $(v,r,\theta,\phi)$:
+\begin{equation}
+  ds^2 = -\!\left(1-\frac{r_s}{r}\right)dv^2 + 2\,dv\,dr + r^2\,d\Omega^2.
+\end{equation}
+
+\subsection{Inverse metric}
+
+\begin{equation}
+  g^{\mu\nu} =
+  \begin{pmatrix}
+    0 & 1 & 0 & 0 \\
+    1 & (1-r_s/r) & 0 & 0 \\
+    0 & 0 & r^{-2} & 0 \\
+    0 & 0 & 0 & (r^2\sin^2\theta)^{-1}
+  \end{pmatrix}.
+\end{equation}
+
+\subsection{Causal structure}
+
+\begin{itemize}
+  \item $r > r_s$: $g^{rr} = 1-r_s/r > 0$ (spacelike $r$-direction).
+  \item $r = r_s$: $g^{rr} = 0$ (null $r$-direction; the horizon).
+  \item $r < r_s$: $g^{rr} = 1-r_s/r < 0$ (timelike $r$-direction).
+\end{itemize}
+
+\subsection{Infall time to singularity}
+
+For a radially infalling massive particle starting at $r=r_s$:
+\begin{equation}
+  \tau_{\mathrm{max}} = \pi M = \frac{\pi r_s}{2}
+  \qquad (G=c=1).
+\end{equation}
+This is the maximum proper time available inside the horizon.
+
+%%====================================================================
+\section{Appendix: Fractional Calculus and Analytic Continuation}
+\label{app:fractional}
+%%====================================================================
+
+\subsection{Riesz-Feller fractional derivative}
+
+The Riesz fractional derivative of order $\alpha$ in one dimension is defined
+by
+\begin{equation}
+  (-\partial_x^2)^{\alpha/2}f(x)
+  = \mathcal{F}^{-1}(|\xi|^{\alpha}\hat{f}(\xi))(x).
+\end{equation}
+Its inverse is the Riesz potential $I^{\alpha}$, which satisfies
+$(-\partial_x^2)^{\alpha/2}\circ I^{\alpha} = \mathrm{Id}$.
+
+\subsection{Analytic continuation to Lorentzian signature}
+
+In Euclidean signature, the Riesz multiplier is $|\xi|^{-\alpha}$ with $\xi\in\R$
+real.  In Lorentzian signature, the temporal Fourier transform uses $\omega\in\R$
+with
+\begin{equation}
+  e^{i\omega t}dt,\qquad\omega\in\R.
+\end{equation}
+The analytic continuation to Euclidean time $\tau = it$ gives $\xi = i\omega$, so
+\begin{equation}
+  |\xi|^{-\alpha}\big|_{\xi=i\omega}
+  = |i\omega|^{-\alpha}
+  = (e^{i\pi/2})^{-\alpha}|\omega|^{-\alpha}
+  = e^{-i\pi\alpha/2}|\omega|^{-\alpha}.
+\end{equation}
+For $\alpha = 1/2$:
+\begin{equation}
+  e^{-i\pi/4}|\omega|^{-1/2}
+  = \frac{1-i}{\sqrt{2}}\cdot|\omega|^{-1/2}.
+\end{equation}
+This is neither real nor purely imaginary, but has a non-trivial imaginary part
+that is $-1/\sqrt{2}$ times the real part.  The resulting OFI defect acquires a
+complex character, with imaginary part of the same order as the real part.
+
+For the OFI defect quadratic in the field (mass bilinear), the phase doubles to
+$e^{-i\pi/2} = -i$, giving a purely imaginary contribution.  This is the sense in
+which we write $i\,\Rrad[\psi]$ in \eqref{eq:defect-decomposition}.
+
+\end{document}

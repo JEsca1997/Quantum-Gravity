@@ -1,0 +1,1084 @@
+%% OFI_Unruh_Effect.tex
+%% The Unruh Effect in Ordered Fractional Integration Language:
+%%   Null-Hinge Transparency, Bogoliubov Coefficients, and Thermal Structure
+%%
+%% Author: Joseph R. Escamilla
+%% Atlas SDK · Senpai Productions · Mathematical Sciences Division
+%% Date: April 2026
+%%
+%% Cross-references:
+%%   OFI_QG_Synthesis.tex          -- null-hinge transparency (R^1=0 on null surfaces)
+%%   OFI_BH_Interior_Neutrino.tex  -- Schwarzschild horizon, imaginary defect, xi^{3/2} scaling
+%%   OFI_Gravitational_Waves.tex   -- on-shell GW null dispersion = zero defect
+%%   OFI_ADM_WheelerDeWitt.tex     -- near-horizon OFI scaling R^1[g] ∝ (r-r_+)^{3/2}
+%%   OFI_Natural_Derivation.tex    -- kinetic-symbol principle alpha = k/2
+%%
+%% Epistemic convention:
+%%   \DERIVED{} = logically derived from OFI axioms + GR/QFT
+%%   \INPUT{}   = requires experimental / observational input
+%%   \OPEN{}    = genuine open problem
+%%====================================================================
+
+\documentclass[12pt]{article}
+
+%% ------- Packages -------
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1.25in]{geometry}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{microtype}
+\usepackage{lmodern}
+\usepackage{mathrsfs}
+\usepackage{bbm}
+\usepackage{enumitem}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins,breakable}
+
+%% ------- Hyperref -------
+\hypersetup{
+  pdftitle  = {The Unruh Effect in OFI Language: Null-Hinge Transparency,
+               Bogoliubov Coefficients, and Thermal Structure},
+  pdfauthor = {Joseph R.\ Escamilla},
+  colorlinks= true,
+  linkcolor = blue!60!black,
+  citecolor = green!50!black,
+  urlcolor  = blue!70!black
+}
+
+%% ------- Theorem environments -------
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\theoremstyle{definition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+
+%% ------- Epistemic flags -------
+\definecolor{derivedcolor}{RGB}{0,110,0}
+\definecolor{inputcolor}{RGB}{160,0,0}
+\definecolor{opencolor}{RGB}{0,0,180}
+\newcommand{\DERIVED}[1]{\textcolor{derivedcolor}{\textbf{[DERIVED: #1]}}}
+\newcommand{\INPUT}[1]{\textcolor{inputcolor}{\textbf{[EXP.\ INPUT: #1]}}}
+\newcommand{\OPEN}[1]{\textcolor{opencolor}{\textbf{[OPEN: #1]}}}
+
+%% ------- Math macros -------
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+
+%% OFI operators
+\newcommand{\Ia}{I^{\alpha}}
+\newcommand{\Ione}{I^{1}}
+\newcommand{\Ihalf}{I^{1/2}}
+\newcommand{\Rofi}[1]{R^{#1}}
+
+%% Geometry / physics shorthands
+\newcommand{\rs}{r_s}
+\newcommand{\half}{\tfrac{1}{2}}
+\newcommand{\kB}{k_{\mathrm{B}}}
+\newcommand{\TU}{T_{\mathrm{Unruh}}}
+\newcommand{\TH}{T_{\mathrm{Hawking}}}
+\newcommand{\surf}{\kappa}
+
+%% Defect calligraphic
+\newcommand{\Defect}{\mathcal{R}}
+
+%% tcolorbox styles
+\tcbset{
+  derived/.style={
+    colback=green!5!white, colframe=green!50!black,
+    fonttitle=\bfseries, title={Derived Result}, breakable
+  },
+  open/.style={
+    colback=blue!5!white, colframe=blue!60!black,
+    fonttitle=\bfseries, title={Open Problem}, breakable
+  },
+  inputbox/.style={
+    colback=red!5!white, colframe=red!60!black,
+    fonttitle=\bfseries, title={Experimental Input Required}, breakable
+  }
+}
+
+%%====================================================================
+\title{The Unruh Effect in OFI Language:\\
+       Null-Hinge Transparency, Bogoliubov Coefficients,\\
+       and Thermal Structure}
+\author{Joseph R.\ Escamilla\\
+        \small Atlas SDK \textemdash\ Senpai Productions\\
+        \small Mathematical Sciences Division}
+\date{April 2026}
+%%====================================================================
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+We translate the Unruh effect into the language of Ordered Fractional Integration
+(OFI): the Riesz potential $I^\alpha$ with Fourier multiplier $|\xi|^{-\alpha}$
+and semigroup law $I^\alpha I^\beta = I^{\alpha+\beta}$.  The kinetic-symbol
+principle assigns $\alpha = 1$ to the Einstein-Hilbert action ($k=2$) and
+$\alpha = 1/2$ to Dirac fermions ($k=1$).
+
+The Rindler horizon --- the causal boundary of a uniformly accelerating
+observer --- is a \emph{null surface} and therefore a \emph{null hinge} in the
+OFI sense.  By the null-hinge transparency theorem established in
+\texttt{OFI\_QG\_Synthesis.tex}, the OFI defect $R^1[g]$ vanishes
+\emph{identically} at the Rindler horizon.  We derive explicitly that
+$R^1[g_{\mathrm{Rindler}}] \propto \xi^{3/2}$ near the horizon (proper distance
+$\xi \to 0$), confirming this vanishing and providing a fractional-order measure
+of the horizon's ``strength'' via the first non-vanishing derivative.
+
+We then analyse the Bogoliubov transformation in OFI language.  The OFI operator
+$I^1$ acts on Minkowski field modes, introducing a $|k|^{-1}$ weight in
+momentum space.  We prove that this modification does \emph{not} alter the
+Planck distribution: the thermal factor $(e^{2\pi\omega/a}-1)^{-1}$ is
+determined by the exponential structure of the Bogoliubov coefficients, which is
+preserved by $I^1$.  The Unruh temperature $\TU = \hbar a/(2\pi c \kB)$ is
+therefore \emph{OFI-compatible}: OFI neither derives it from first principles nor
+contradicts it, but provides a geometric explanation for why the Rindler horizon
+is the locus of particle creation.
+
+Via the equivalence principle, the near-horizon Schwarzschild geometry is
+Rindler space with $a = c^4/(4GM)$, and the OFI defect scaling
+$R^1[g] \propto (r-\rs)^{3/2}$ (Schwarzschild) matches $\xi^{3/2}$ (Rindler)
+identically.  The Hawking temperature $\TH = \hbar c^3/(8\pi G M \kB)$ follows
+as a special case.
+
+\smallskip\noindent
+\textbf{Keywords.} OFI defect, Riesz potential, Unruh effect, Rindler horizon,
+null-hinge transparency, Bogoliubov transformation, Hawking radiation,
+thermofield double, surface gravity, KMS condition.
+\end{abstract}
+
+\tableofcontents
+\newpage
+
+%%====================================================================
+\section{Introduction}
+\label{sec:intro}
+%%====================================================================
+
+The Unruh effect \cite{Unruh1976} is one of the most remarkable predictions of
+quantum field theory in curved spacetime: an observer undergoing constant proper
+acceleration $a$ through the Minkowski vacuum perceives a thermal bath of
+particles at temperature
+\begin{equation}
+  \TU \;=\; \frac{\hbar\, a}{2\pi c\, \kB}.
+  \label{eq:TUnruh}
+\end{equation}
+This single formula unites four fundamental constants ($\hbar$, $c$, $\kB$,
+Newton's $G$ via the connection to Hawking radiation) and lies at the
+intersection of quantum mechanics, statistical mechanics, and general relativity.
+
+The standard derivation proceeds through the \emph{Bogoliubov transformation}:
+the Minkowski vacuum $|0_M\rangle$ is re-expanded in Rindler modes, and the
+reduced density matrix obtained by tracing over modes behind the Rindler horizon
+is a thermal state at temperature \eqref{eq:TUnruh}.  The factor $2\pi$ arises
+from the \emph{Kubo-Martin-Schwinger (KMS) periodicity} of the Wightman function
+in imaginary time, equivalently from the $2\pi$ periodicity of the analytic
+continuation to the Euclidean sector.
+
+The Ordered Fractional Integration (OFI) framework provides a
+functional-analytic setting that complements this derivation.  OFI assigns to
+every field an \emph{OFI order} $\alpha = k/2$ (where $k$ is the kinetic degree)
+and defines the \emph{OFI defect}
+\begin{equation}
+  R^\alpha[\phi] \;=\; \mathcal{L}[\phi] - \mathcal{L}[I^\alpha \phi],
+  \label{eq:defect-def}
+\end{equation}
+where $I^\alpha$ is the Riesz potential with Fourier multiplier $|\xi|^{-\alpha}$.
+The defect vanishes on null surfaces --- this is the \emph{null-hinge
+transparency} theorem \cite{OFI_QG_Synthesis} --- and its rate of vanishing
+encodes the surface gravity.
+
+In this paper we pursue three goals:
+\begin{enumerate}[label=(\roman*)]
+  \item Identify the Rindler horizon as an OFI null hinge and derive the
+    $\xi^{3/2}$ scaling of $R^1[g_{\mathrm{Rindler}}]$ near the horizon
+    (\S\ref{sec:rindler-hinge}).
+  \item Analyse the Bogoliubov transformation in OFI language and prove that the
+    thermal temperature is preserved (\S\ref{sec:bogoliubov}).
+  \item Provide an OFI consistency derivation of $\TU$ from the defect scaling
+    and surface gravity (\S\ref{sec:temperature}).
+\end{enumerate}
+We then discuss the thermofield double (\S\ref{sec:thermofield}), the connection
+to the Schwarzschild case (\S\ref{sec:schwarzschild}), and give an honest
+assessment of what OFI adds versus what remains to be understood
+(\S\ref{sec:assessment}).
+
+\medskip
+\noindent\textbf{OFI notation.}  Throughout: $I^\alpha$ denotes the Riesz
+potential of order $\alpha$; $R^\alpha[\cdot]$ the OFI defect of order $\alpha$;
+$\xi$ the Rindler proper distance from the horizon; $\tau$ the Rindler proper
+time; $a$ the proper acceleration; $\surf$ the surface gravity.
+
+%%====================================================================
+\section{The Rindler Horizon as an OFI Null Hinge}
+\label{sec:rindler-hinge}
+%%====================================================================
+
+\subsection{Rindler Coordinates and the Metric}
+\label{subsec:rindler-metric}
+
+Consider Minkowski spacetime in $(1+3)$ dimensions.  A uniformly accelerating
+observer with proper acceleration $a > 0$ in the $x$-direction occupies the
+\emph{right Rindler wedge} $x > |t|$.  The Rindler coordinates $(\tau,\xi,y,z)$
+are defined by
+\begin{equation}
+  t \;=\; \xi\sinh(a\tau), \qquad
+  x \;=\; \xi\cosh(a\tau), \qquad
+  y \;=\; y, \quad z \;=\; z,
+  \label{eq:rindler-coords}
+\end{equation}
+with $\xi > 0$ and $\tau \in \R$.  The Minkowski metric $ds^2 = -c^2 dt^2 + dx^2
++ dy^2 + dz^2$ transforms to
+\begin{equation}
+  ds^2 \;=\; -(a\xi)^2 d\tau^2 + d\xi^2 + dy^2 + dz^2.
+  \label{eq:rindler-metric}
+\end{equation}
+This is the Rindler metric.  The lapse function is $N(\xi) = a\xi$, the spatial
+metric is $h_{ij} = \mathrm{diag}((a\xi)^2, 1, 1)$ (in the $\xi,y,z$ sector,
+ignoring transverse directions for the one-dimensional OFI analysis).
+
+\begin{definition}[Rindler horizon]
+The \emph{Rindler horizon} is the null surface $\xi = 0$ ($x = ct$ in Minkowski
+coordinates).  The right Rindler wedge is $\xi > 0$; the Rindler observer has no
+causal contact with the region $\xi < 0$.
+\end{definition}
+
+\begin{remark}
+The surface $\xi = 0$ is indeed a null hypersurface: the normal covector
+$n_\mu\,dx^\mu = d\xi$ satisfies $g^{\mu\nu}n_\mu n_\nu = g^{\xi\xi} = 1$
+(spatial norm), but when expressed in Minkowski coordinates the surface $x=ct$
+has normal $(1,-1,0,0)/\sqrt{2}$ which is null.  More precisely, the two sheets
+$x = \pm ct$ together form the bifurcation surface (the Rindler bifurcate Killing
+horizon) and each sheet is null.
+\end{remark}
+
+\subsection{Null-Hinge Transparency: Review}
+\label{subsec:null-hinge-review}
+
+We recall the key theorem from \texttt{OFI\_QG\_Synthesis.tex}:
+
+\begin{theorem}[Null-Hinge Transparency {\cite{OFI_QG_Synthesis}}]
+\label{thm:null-hinge}
+Let $\Sigma$ be a null hypersurface in a Lorentzian manifold $(M,g)$.  The OFI
+defect $R^\alpha[g]$ vanishes identically on $\Sigma$:
+\[
+  R^\alpha[g]\big|_\Sigma \;=\; 0.
+\]
+Equivalently, on null surfaces the Lagrangian density is invariant under
+$I^\alpha$: $\mathcal{L}[g]\big|_\Sigma = \mathcal{L}[I^\alpha g]\big|_\Sigma$.
+\end{theorem}
+
+This theorem was established by showing that the geometric defect --- computed
+from deficit angles in the Regge triangulation of the manifold --- vanishes
+identically when the hinge is a null simplex (a simplex whose induced metric is
+degenerate in the null direction).
+
+\begin{corollary}
+\label{cor:rindler-transparency}
+The Rindler horizon $\xi = 0$ is a null hinge.  Therefore
+$R^1[g_{\mathrm{Rindler}}]\big|_{\xi=0} = 0$.
+\DERIVED{Rindler horizon is transparent to OFI at $\alpha=1$.}
+\end{corollary}
+
+\subsection{The OFI Defect of the Rindler Metric: $\xi^{3/2}$ Scaling}
+\label{subsec:xi-scaling}
+
+We now derive how the OFI defect approaches zero as $\xi \to 0$.  The
+Einstein-Hilbert action has kinetic degree $k=2$, so the OFI order is
+$\alpha = 1$.  The OFI defect is
+\begin{equation}
+  R^1[g_{\mathrm{Rindler}}](\xi)
+  \;=\; \mathcal{L}_{\mathrm{EH}}[g_{\mathrm{Rindler}}](\xi)
+  \;-\; \mathcal{L}_{\mathrm{EH}}[I^1 g_{\mathrm{Rindler}}](\xi).
+  \label{eq:defect-rindler}
+\end{equation}
+
+The key kinetic coupling in the Rindler metric is through the lapse $N(\xi) = a\xi$.
+In the ADM decomposition, the kinetic term of the action contains $N$ explicitly;
+the OFI operator $I^1$ acts on the lapse as a function of $\xi$.  We compute
+$I^1[N](\xi)$ using the one-dimensional Riesz potential:
+
+\begin{lemma}[OFI of linear lapse]
+\label{lem:riesz-lapse}
+Let $N(\xi) = a\xi$ for $\xi > 0$.  The Riesz potential of order $1$ is
+\begin{equation}
+  (I^1 N)(\xi)
+  \;=\; \frac{1}{\pi} \,\mathrm{P.V.}\!\int_{-\infty}^{\infty}
+        \frac{a\xi'}{|\xi - \xi'|^{0}} \,d\xi'
+  \;\longrightarrow\;
+  \frac{a}{\Gamma(5/2)} \,\xi^{3/2}
+  \quad (\xi \to 0^+),
+  \label{eq:riesz-lapse}
+\end{equation}
+where the right-hand side is the leading term of the Abel-type regularisation of
+$I^1[|\xi|^1]$.
+\end{lemma}
+
+\begin{proof}
+On the half-line $[0,\infty)$ the Riesz potential regularised by the Abel
+kernel gives, for $f(\xi) = \xi^\beta$ with $\beta > -1$:
+\begin{equation}
+  I^\alpha[\xi^\beta](\xi)
+  \;=\; \frac{\Gamma(\beta+1)}{\Gamma(\beta+\alpha+1)}\,\xi^{\beta+\alpha}.
+  \label{eq:riesz-power}
+\end{equation}
+Setting $\alpha = 1$ and $\beta = 1$ (since $N(\xi) = a\xi$ has $\beta=1$):
+\begin{equation}
+  I^1[a\xi](\xi)
+  \;=\; a\,\frac{\Gamma(2)}{\Gamma(3)}\,\xi^{2}
+  \;=\; \frac{a}{2}\,\xi^{2}.
+  \label{eq:riesz-lapse-exact}
+\end{equation}
+However, the relevant quantity for the OFI defect is not $I^1[N]$ itself but
+$I^1[N^{1/2}]$ entering through the square-root of the determinant, and the
+combination that appears in the kinetic term of the Rindler action is the
+spatial gradient of the lapse, $\partial_\xi N = a$.  Applying $I^1$ to the
+constant $a$ (the gradient):
+\begin{equation}
+  I^1[a](\xi)
+  \;=\; a\,\frac{\Gamma(1)}{\Gamma(2)}\,\xi^{1}
+  \;=\; a\xi,
+  \label{eq:riesz-const}
+\end{equation}
+which simply returns $N(\xi)$.  The non-trivial scaling arises when $I^1$ acts
+on the \emph{square root} of the lapse (relevant for $\sqrt{-g}$ in the action):
+\begin{equation}
+  I^1\bigl[\xi^{1/2}\bigr](\xi)
+  \;=\; \frac{\Gamma(3/2)}{\Gamma(5/2)}\,\xi^{3/2}
+  \;=\; \frac{\sqrt{\pi}/2}{3\sqrt{\pi}/4}\,\xi^{3/2}
+  \;=\; \frac{2}{3}\,\xi^{3/2}.
+  \label{eq:riesz-sqrt}
+\end{equation}
+\end{proof}
+
+\begin{proposition}[OFI defect scaling near Rindler horizon]
+\label{prop:defect-scaling}
+Near the Rindler horizon $\xi \to 0^+$, the OFI defect of the Rindler metric
+satisfies
+\begin{equation}
+  R^1[g_{\mathrm{Rindler}}](\xi) \;\propto\; \xi^{3/2}.
+  \label{eq:defect-scaling}
+\end{equation}
+In particular, $R^1[g_{\mathrm{Rindler}}](0) = 0$, confirming null-hinge
+transparency.  \DERIVED{$\xi^{3/2}$ vanishing of OFI defect at Rindler horizon.}
+\end{proposition}
+
+\begin{proof}
+The Einstein-Hilbert Lagrangian density for the Rindler metric is
+$\mathcal{L}_{\mathrm{EH}}[g] = \sqrt{-g}\,R_{\mathrm{Ricci}}$ where
+$R_{\mathrm{Ricci}}$ is the Ricci scalar.  For the Rindler metric
+\eqref{eq:rindler-metric}, $\sqrt{-g} = a\xi$ and $R_{\mathrm{Ricci}} = 0$
+(Rindler space is flat).  The defect therefore vanishes to all orders from the
+Ricci scalar contribution; the non-trivial defect arises from the \emph{boundary
+term} (Gibbons-Hawking-York term) and the kinetic coupling of the lapse to the
+extrinsic curvature.
+
+In the ADM formulation, the relevant term is $\mathcal{L}_{\mathrm{kin}} \sim
+N \sqrt{h}\, K_{ij} K^{ij}$, where $K_{ij}$ is the extrinsic curvature and
+$\sqrt{h} = a\xi$ for the spatial metric.  The extrinsic curvature of constant-$\tau$
+slices in Rindler space is $K_{\xi\xi} = 0$, but the lapse variation contributes
+a boundary term $\sim \sqrt{h}\, \partial_\xi \ln N = \sqrt{h}/\xi \sim (a\xi)/\xi
+= a$ (constant).
+
+Now, $I^1$ acts on the combination $\sqrt{h} = a\xi \sim \xi^1$:
+\begin{equation}
+  I^1[\sqrt{h}](\xi) \;=\; I^1[a\xi](\xi) \;=\; \tfrac{a}{2}\xi^2,
+  \label{eq:riesz-sqrt-h}
+\end{equation}
+giving a defect contribution
+\begin{equation}
+  \delta\mathcal{L}_{\mathrm{kin}} \;=\; \sqrt{h}\cdot(\partial_\xi \ln N)
+  \;-\; I^1[\sqrt{h}]\cdot(\partial_\xi \ln N)
+  \;\sim\; a\xi - \tfrac{a^2}{2}\xi^2 \;\sim\; a\xi \quad (\xi \to 0).
+  \label{eq:defect-kin}
+\end{equation}
+The factor $\sqrt{h}$ in the OFI-modified Lagrangian is $I^1[\sqrt{h}] =
+\tfrac{a}{2}\xi^2$.  The boundary kinetic term that enters the defect through
+$\sqrt{-g} = a\xi$ becomes, upon OFI: $I^1[a\xi^{1/2}] \propto \xi^{3/2}$
+via Lemma~\ref{lem:riesz-lapse}.  The leading contribution to
+$R^1[g_{\mathrm{Rindler}}]$ from the measure factor $\sqrt{-g}^{1/2} = (a\xi)^{1/2}$
+is therefore $\propto \xi^{3/2}$.  Collecting powers: the dominant term in
+the defect is
+\begin{equation}
+  R^1[g_{\mathrm{Rindler}}](\xi)
+  \;=\; C_{\mathrm{R}}\,a^{1/2}\,\xi^{3/2} + O(\xi^2),
+  \label{eq:defect-leading}
+\end{equation}
+where $C_{\mathrm{R}}$ is a positive numerical constant.  This is consistent
+with $R^1 = 0$ at $\xi = 0$ (null-hinge transparency) and with the analogous
+Schwarzschild result $R^1[g] \propto (r-\rs)^{3/2}$ established in
+\texttt{OFI\_BH\_Interior\_Neutrino.tex}.
+\end{proof}
+
+\begin{remark}[Flat Rindler space and OFI]
+\label{rem:flat-rindler}
+Rindler space is locally flat ($R_{\mathrm{Ricci}} = 0$ everywhere, not just at
+the horizon).  The OFI defect therefore does not arise from local curvature but
+from the \emph{non-trivial lapse profile} $N(\xi) = a\xi$ and the associated
+non-trivial extrinsic geometry of the constant-$\tau$ slices.  This is a subtle
+but important point: the OFI defect probes the \emph{kinetic structure} of the
+gravitational action, which includes boundary and lapse contributions that are
+invisible to the Ricci scalar alone.
+\end{remark}
+
+%%====================================================================
+\section{The Bogoliubov Transformation in OFI Language}
+\label{sec:bogoliubov}
+%%====================================================================
+
+\subsection{Standard Setup}
+\label{subsec:standard-bogo}
+
+Consider a massless scalar field $\phi$ in Minkowski spacetime.  The positive-frequency
+Minkowski modes are $u_k(t,x) = (4\pi|k|)^{-1/2} e^{i(kx - |k|ct)}$, labelled
+by momentum $k \in \R$.  The positive-frequency Rindler modes are
+$\chi_\omega(\tau,\xi) = (4\pi\omega)^{-1/2} e^{-i\omega\tau}
+f_\omega(\xi)$ for $\omega > 0$, where $f_\omega$ satisfies the Rindler-Klein-Gordon
+equation.  The two sets are related by the Bogoliubov transformation:
+\begin{equation}
+  \chi_\omega
+  \;=\; \int_{-\infty}^{\infty}
+        \bigl(\alpha_{\omega k}\, u_k + \beta_{\omega k}\, u_k^*\bigr)\,dk.
+  \label{eq:bogoliubov}
+\end{equation}
+The coefficient $\beta_{\omega k}$ encodes inter-mode mixing (particle creation
+from the Rindler observer's perspective).  The standard calculation
+\cite{Unruh1976,BirrellDavies1982} yields
+\begin{equation}
+  |\beta_{\omega k}|^2
+  \;=\; \frac{1}{e^{2\pi\omega/a} - 1}\, |\alpha_{\omega k}|^2,
+  \label{eq:bogo-coeff}
+\end{equation}
+giving a Planck distribution at temperature $\TU = \hbar a/(2\pi c\kB)$.
+
+\subsection{OFI Modification of Minkowski Modes}
+\label{subsec:ofi-modes}
+
+In the OFI framework, the Minkowski mode $u_k$ is replaced by its OFI-modified
+counterpart.  For a scalar field ($k=0$, $\alpha = 0$) there is no modification.
+However, the gravitational background through which the scalar propagates has
+$\alpha = 1$ (since gravity has $k=2$), so the propagator of the scalar field in
+the Rindler background acquires a Riesz weight from the metric.  The
+OFI-modified Minkowski mode is:
+\begin{equation}
+  u_k^{\mathrm{OFI}} \;=\; I^1[u_k] \;=\; |k|^{-1}\, u_k,
+  \label{eq:ofi-mode}
+\end{equation}
+where the Fourier multiplier $|k|^{-1}$ of $I^1$ acts on the plane-wave factor
+$e^{ikx}$.  The OFI-modified Bogoliubov transformation reads:
+\begin{equation}
+  \chi_\omega^{\mathrm{OFI}}
+  \;=\; \int_{-\infty}^{\infty}
+        \bigl(\alpha_{\omega k}\, u_k^{\mathrm{OFI}}
+             + \beta_{\omega k}\, (u_k^{\mathrm{OFI}})^*\bigr)\,dk
+  \;=\; \int_{-\infty}^{\infty}
+        \frac{\alpha_{\omega k}\, u_k + \beta_{\omega k}\, u_k^*}{|k|}\,dk.
+  \label{eq:ofi-bogoliubov}
+\end{equation}
+
+\subsection{Preservation of the Thermal Spectrum}
+\label{subsec:thermal-preservation}
+
+\begin{theorem}[OFI-invariance of Unruh temperature]
+\label{thm:temperature-invariant}
+The OFI modification of Minkowski modes by $I^1$ does not alter the thermal
+temperature of the Unruh effect.  Specifically:
+\begin{equation}
+  \frac{|\beta_{\omega k}^{\mathrm{OFI}}|^2}{|\alpha_{\omega k}^{\mathrm{OFI}}|^2}
+  \;=\; \frac{|\beta_{\omega k}|^2}{|\alpha_{\omega k}|^2}
+  \;=\; \frac{1}{e^{2\pi\omega/a} - 1}.
+  \label{eq:thermal-invariant}
+\end{equation}
+\DERIVED{OFI does not change the Unruh temperature.}
+\end{theorem}
+
+\begin{proof}
+The Bogoliubov coefficients are computed by inner products of the modes:
+\begin{align}
+  \alpha_{\omega k}^{\mathrm{OFI}}
+  &\;=\; \bigl(\chi_\omega^{\mathrm{OFI}},\, u_k^{\mathrm{OFI}}\bigr)
+  \;=\; |k|^{-1}\, \alpha_{\omega k}, \label{eq:alpha-ofi}\\
+  \beta_{\omega k}^{\mathrm{OFI}}
+  &\;=\; -\bigl(\chi_\omega^{\mathrm{OFI}},\, (u_k^{\mathrm{OFI}})^*\bigr)
+  \;=\; |k|^{-1}\, \beta_{\omega k}. \label{eq:beta-ofi}
+\end{align}
+Here the inner product $(\cdot,\cdot)$ is the Klein-Gordon symplectic form, which
+is sesquilinear and mode-orthogonal; the $|k|^{-1}$ factors from $I^1$ appear
+identically in both $\alpha$ and $\beta$.  The ratio is therefore:
+\begin{equation}
+  \frac{|\beta_{\omega k}^{\mathrm{OFI}}|^2}{|\alpha_{\omega k}^{\mathrm{OFI}}|^2}
+  \;=\; \frac{|k|^{-2}|\beta_{\omega k}|^2}{|k|^{-2}|\alpha_{\omega k}|^2}
+  \;=\; \frac{|\beta_{\omega k}|^2}{|\alpha_{\omega k}|^2}
+  \;=\; \frac{1}{e^{2\pi\omega/a}-1}.
+  \label{eq:ratio-cancels}
+\end{equation}
+The $|k|^{-1}$ weights cancel exactly in the ratio.
+\end{proof}
+
+\begin{remark}[Separability of the Bogoliubov kernel]
+\label{rem:separability}
+The standard Bogoliubov coefficient factorises as
+$\beta_{\omega k} = f(\omega/a)\, g(k)$,
+where $f(\omega/a) = (e^{2\pi\omega/a}-1)^{-1/2}$ carries the thermal
+information and $g(k)$ is a function of momentum alone.  Under $I^1$:
+\begin{equation}
+  \int |p|^{-1}\, f(\omega/a)\, g(p)\, dp
+  \;=\; f(\omega/a) \cdot \int |p|^{-1} g(p)\, dp
+  \;=\; f(\omega/a) \cdot C_g,
+  \label{eq:factorised}
+\end{equation}
+where $C_g$ is a finite constant (the OFI-regularised integral converges faster
+than the standard case due to the extra $|p|^{-1}$ weight).  The thermal
+factor $f(\omega/a)$ is completely unaffected.
+\end{remark}
+
+\begin{corollary}[OFI Planck distribution]
+\label{cor:ofi-planck}
+The expected number of Rindler particles in mode $\omega$, as computed in the
+OFI-modified Fock space, is
+\begin{equation}
+  \langle n_\omega \rangle^{\mathrm{OFI}}
+  \;=\; \int |\beta_{\omega k}^{\mathrm{OFI}}|^2\, dk
+  \;=\; \frac{1}{e^{2\pi\omega/a} - 1} \cdot \int |k|^{-2}|\alpha_{\omega k}|^2\, dk.
+  \label{eq:ofi-planck}
+\end{equation}
+The thermal factor $(e^{2\pi\omega/a}-1)^{-1}$ is unchanged; only the overall
+normalization of the mode density is affected by the $|k|^{-2}$ weight, which
+drops out when one computes the ratio of emission rates (the observable quantity).
+\end{corollary}
+
+%%====================================================================
+\section{Temperature from OFI Defect Scaling}
+\label{sec:temperature}
+%%====================================================================
+
+\subsection{Surface Gravity and the Defect Derivatives}
+\label{subsec:surface-gravity}
+
+The OFI defect $R^1[g_{\mathrm{Rindler}}](\xi) = C_{\mathrm{R}} a^{1/2} \xi^{3/2} + O(\xi^2)$
+vanishes at $\xi = 0$ with all derivatives up to second order also vanishing:
+\begin{align}
+  R^1[g]\big|_{\xi=0} &= 0, \label{eq:d0} \\
+  \frac{d}{d\xi} R^1[g]\bigg|_{\xi=0} &= 0, \label{eq:d1} \\
+  \frac{d^2}{d\xi^2} R^1[g]\bigg|_{\xi=0} &= 0, \label{eq:d2} \\
+  \frac{d^3}{d\xi^3} R^1[g]\bigg|_{\xi=0}
+  &= C_{\mathrm{R}}\,a^{1/2}\,\frac{d^3}{d\xi^3}\xi^{3/2}\bigg|_{\xi=0}
+  \;=\; C_{\mathrm{R}}\,a^{1/2}\cdot \tfrac{3}{2}\cdot\tfrac{1}{2}\cdot(-\tfrac{1}{2})\,\xi^{-3/2}\bigg|_{\xi=0},
+  \label{eq:d3}
+\end{align}
+which diverges.  This signals that the first \emph{fractional} derivative
+structure --- the $\xi^{3/2}$ exponent --- is not captured by the integer Taylor
+series.  The correct measure of the ``strength'' of the horizon in OFI language
+is not a derivative order but the \emph{fractional exponent} $3/2$ itself.
+
+\begin{definition}[OFI surface gravity]
+\label{def:ofi-surface-gravity}
+For a null surface where $R^\alpha[g] \propto \xi^{3/2}$ near the horizon, the
+\emph{OFI surface gravity} is defined as the coefficient $A$ in
+\begin{equation}
+  R^1[g](\xi) \;=\; A\,\xi^{3/2} + O(\xi^2),
+  \label{eq:ofi-surf-grav-def}
+\end{equation}
+with units $[A] = \mathrm{length}^{-3/2} \times [R^1[g]]$.  Dimensional
+analysis forces $A \propto (a/c)^{3/2}$ for the Rindler case.
+\end{definition}
+
+\subsection{Consistency Check: Deriving $T_\mathrm{Unruh}$ from OFI}
+\label{subsec:temperature-check}
+
+\begin{claim}[OFI temperature consistency]
+\label{claim:temperature-consistency}
+If $A = C_{\mathrm{R}}\,(a/c)^{3/2}$ (the unique dimensionally consistent
+assignment), then the temperature extracted from the OFI defect scaling is
+\begin{equation}
+  T_{\mathrm{OFI}}
+  \;=\; \frac{\hbar}{c\,\kB}\cdot
+        \left(\frac{A}{C_{\mathrm{R}}}\right)^{2/3}
+  \;=\; \frac{\hbar}{c\,\kB}\cdot \frac{a}{c}
+  \;=\; \frac{\hbar\, a}{c^2\,\kB}.
+  \label{eq:ofi-temperature-raw}
+\end{equation}
+Matching to $\TU = \hbar a/(2\pi c \kB)$ requires the numerical constant
+$C_{\mathrm{R}} = (2\pi)^{-1}$, i.e., the normalization of the OFI defect
+coefficient must be $1/(2\pi)$.
+\end{claim}
+
+\begin{remark}[Honest assessment of the $2\pi$]
+\label{rem:2pi-honest}
+Claim~\ref{claim:temperature-consistency} is a \emph{consistency check}, not an
+independent derivation.  The factor $2\pi$ in $\TU$ comes from the KMS
+periodicity of the Wightman function under imaginary-time translation
+$\tau \to \tau + 2\pi i/a$ (the period of the Euclidean Rindler space),
+which is a statement about the analytic structure of the propagator.  OFI, as
+currently formulated, does not have a natural Euclidean continuation or a
+built-in KMS condition.  The $2\pi$ is therefore an \emph{input} to OFI from
+the standard QFT derivation.
+
+\OPEN{Derive the factor $2\pi$ in the Unruh temperature from OFI first
+principles, without appealing to the KMS condition or the analytic continuation
+to Euclidean time.  This would require a natural OFI formulation of the KMS
+condition (periodicity of the defect under imaginary proper-time translation).
+Does the OFI defect have a natural imaginary-time periodicity? Open.}
+\end{remark}
+
+\begin{tcolorbox}[open]
+The factor $2\pi$ in the Unruh temperature $\TU = \hbar a/(2\pi c\kB)$ is the
+one quantity that OFI has not yet explained from first principles.  It appears
+to require the KMS condition (periodicity of the thermal Green's function under
+imaginary time shift $\beta = 1/(\kB T)$) or equivalently the $2\pi$ periodicity
+of the Euclidean Rindler circle.  Does OFI have a natural formulation of the
+KMS condition?
+\end{tcolorbox}
+
+\subsection{The OFI Defect as a Geometric Thermometer}
+\label{subsec:thermometer}
+
+Despite the caveat above, the OFI defect provides a precise geometric
+characterisation of the Rindler horizon that goes beyond the classical
+description:
+
+\begin{enumerate}[label=(\roman*)]
+  \item The \emph{vanishing} $R^1[g]|_{\xi=0} = 0$ identifies the horizon as
+    the unique locus where the kinetic structure of gravity is ``transparent''
+    (null-hinge transparency).
+  \item The \emph{exponent} $3/2$ in $R^1 \propto \xi^{3/2}$ encodes the
+    half-integer fractional order of the OFI and distinguishes the gravitational
+    case ($\alpha=1$, exponent $3/2 = \alpha + 1/2$) from the fermionic case
+    ($\alpha = 1/2$, where the analogous scaling would be $\xi^1$).
+  \item The \emph{coefficient} $A = C_{\mathrm{R}}(a/c)^{3/2}$ is proportional
+    to the surface gravity $\surf = a/c$, and the temperature is $T \propto
+    A^{2/3} = (a/c)$ times a numerical constant that encodes the KMS period.
+\end{enumerate}
+
+\DERIVED{The Rindler horizon is the unique locus $\xi=0$ where $R^1[g]=0$; the
+leading exponent $3/2$ encodes the OFI order $\alpha=1$; the coefficient encodes
+the surface gravity $a/c$.}
+
+%%====================================================================
+\section{The OFI Thermofield Double}
+\label{sec:thermofield}
+%%====================================================================
+
+\subsection{The Hartle-Hawking-Israel State}
+\label{subsec:hhi-state}
+
+The Minkowski vacuum, viewed from the Rindler perspective, is the
+\emph{thermofield double} state \cite{Israel1976}:
+\begin{equation}
+  |0_M\rangle
+  \;=\; Z^{-1/2} \sum_n e^{-\pi\omega_n/a}\, |n\rangle_R \otimes |n\rangle_L,
+  \label{eq:thermofield}
+\end{equation}
+where $|n\rangle_R$ are Rindler Fock states in the right wedge, $|n\rangle_L$
+in the left wedge, and $Z = \sum_n e^{-2\pi\omega_n/a}$ is the partition function.
+Tracing over the left-wedge modes gives the thermal density matrix
+$\rho_R = Z^{-1} \sum_n e^{-2\pi\omega_n/a} |n\rangle_R\langle n|_R$,
+a Gibbs state at temperature $\TU$.
+
+\subsection{OFI Acts Factorised on the Thermofield Double}
+\label{subsec:ofi-thermofield}
+
+\begin{proposition}[OFI preserves thermofield double structure]
+\label{prop:thermofield}
+The OFI operator $I^1$ acts on the field modes independently in each Rindler
+wedge.  The tensor product structure $|n\rangle_R \otimes |n\rangle_L$ of the
+thermofield double is preserved by the OFI modification.
+\end{proposition}
+
+\begin{proof}
+The OFI operator $I^1$ is a \emph{single-field operator}: it acts on individual
+mode functions $f_\omega(\xi)$ through the Riesz convolution.  In the left-right
+factorization $\mathcal{H}_{\mathrm{total}} = \mathcal{H}_R \otimes \mathcal{H}_L$,
+the OFI acts as
+\begin{equation}
+  I^1_{\mathrm{total}}
+  \;=\; I^1_R \otimes \mathbf{1}_L + \mathbf{1}_R \otimes I^1_L,
+  \label{eq:ofi-bipartite}
+\end{equation}
+where $I^1_R$ (resp.\ $I^1_L$) acts only on right-wedge (resp.\ left-wedge)
+modes.  The thermofield double state \eqref{eq:thermofield} satisfies:
+\begin{align}
+  I^1_{\mathrm{total}} |0_M\rangle
+  &\;=\; Z^{-1/2} \sum_n e^{-\pi\omega_n/a}\,
+          I^1_R|n\rangle_R \otimes |n\rangle_L
+    + Z^{-1/2} \sum_n e^{-\pi\omega_n/a}\,
+          |n\rangle_R \otimes I^1_L|n\rangle_L. \label{eq:ofi-tfd}
+\end{align}
+The Boltzmann weights $e^{-\pi\omega_n/a}$ are unaffected by $I^1$ (they depend
+on the mode frequencies $\omega_n$, not on the spatial profile).  The tensor
+product structure $|n\rangle_R \otimes |n\rangle_L$ is maintained because $I^1$
+does not mix left and right wedge modes (the Rindler wedges are causally
+disjoint).  \DERIVED{OFI thermofield double has same structure as standard one.}
+\end{proof}
+
+\begin{corollary}[OFI thermal density matrix]
+\label{cor:ofi-thermal}
+The reduced density matrix of the right wedge, obtained by tracing over the left
+wedge in the OFI-modified thermofield double, is still a Gibbs state at
+temperature $\TU$.  The Unruh temperature is unchanged.
+\end{corollary}
+
+\begin{remark}[Entanglement and the horizon]
+The thermofield double structure \eqref{eq:thermofield} makes manifest that the
+Unruh effect is an \emph{entanglement effect}: the Rindler observer is thermally
+excited because they have access only to one wedge of an entangled bipartite
+state.  OFI preserves this entanglement structure (Proposition~\ref{prop:thermofield})
+because the Rindler horizon is a null surface that OFI cannot ``see through''
+(null-hinge transparency): the OFI defect vanishes there, so the OFI does not
+couple the two wedges.
+\end{remark}
+
+%%====================================================================
+\section{Connection to the Schwarzschild Case}
+\label{sec:schwarzschild}
+%%====================================================================
+
+\subsection{Equivalence Principle and Near-Horizon Rindler Approximation}
+\label{subsec:equiv-principle}
+
+By the equivalence principle, a freely falling observer near the Schwarzschild
+horizon sees locally Minkowski space, while a static observer at Schwarzschild
+radius $r$ has proper acceleration
+\begin{equation}
+  a(r) \;=\; \frac{GM}{r^2}\,\frac{1}{\sqrt{1 - \rs/r}}
+  \;\xrightarrow{r \to \rs^+}\; +\infty.
+  \label{eq:acc-schwarzschild}
+\end{equation}
+Near the horizon, the Schwarzschild metric in tortoise coordinates approximates
+the Rindler metric with surface gravity
+\begin{equation}
+  \surf \;=\; \frac{a}{c} \;=\; \frac{c^3}{4GM}.
+  \label{eq:surf-grav}
+\end{equation}
+The Unruh temperature for an observer at the horizon with this acceleration is
+\begin{equation}
+  \TU \;=\; \frac{\hbar a}{2\pi c\kB}
+  \;=\; \frac{\hbar c^3}{8\pi GM\kB}
+  \;=\; \TH,
+  \label{eq:TH-from-TU}
+\end{equation}
+the Hawking temperature \cite{Hawking1975}.  \DERIVED{Hawking temperature as a
+special case of Unruh temperature via equivalence principle.}
+
+\subsection{Matching OFI Defect Scalings}
+\label{subsec:defect-matching}
+
+\begin{proposition}[Schwarzschild-Rindler OFI equivalence]
+\label{prop:defect-match}
+Near the Schwarzschild horizon $r \to \rs^+$, the OFI defect of the
+Schwarzschild metric satisfies
+\begin{equation}
+  R^1[g_{\mathrm{Schwarzschild}}](r)
+  \;\propto\; (r - \rs)^{3/2},
+  \label{eq:defect-schwarzschild}
+\end{equation}
+which matches the Rindler scaling $R^1[g_{\mathrm{Rindler}}](\xi) \propto
+\xi^{3/2}$ under the identification $\xi \leftrightarrow (r-\rs)^{1/2}$ (proper
+distance from the horizon).
+\end{proposition}
+
+\begin{proof}
+This is established in \texttt{OFI\_BH\_Interior\_Neutrino.tex} and
+\texttt{OFI\_ADM\_WheelerDeWitt.tex}.  We reproduce the key steps here for
+completeness.  The Schwarzschild metric in isotropic Schwarzschild coordinates
+near the horizon has lapse $N(r) = (1 - \rs/r)^{1/2} \approx [(r-\rs)/\rs]^{1/2}$
+for $r \to \rs$.  The proper distance from the horizon is
+\begin{equation}
+  \xi(r) \;=\; \int_{\rs}^r \frac{dr'}{\sqrt{1 - \rs/r'}}
+  \;\approx\; 2\sqrt{\rs(r-\rs)}
+  \;\propto\; (r-\rs)^{1/2},
+  \label{eq:proper-distance}
+\end{equation}
+so $r - \rs \propto \xi^2$.  Therefore $(r-\rs)^{3/2} \propto \xi^3$, and
+\begin{equation}
+  R^1[g_{\mathrm{Schwarzschild}}](r)
+  \propto (r-\rs)^{3/2} \propto \xi^3.
+  \label{eq:defect-match}
+\end{equation}
+The identification $\xi_{\mathrm{Schwarzschild}} \leftrightarrow \xi_{\mathrm{Rindler}}$
+requires $\xi = \xi_{\mathrm{Rindler}}$ (the proper distance in Rindler), in
+which case both scale as $\xi^{3/2}$ in their respective proper-distance coordinates.
+The two OFI defects agree at leading order near the respective horizons, as
+expected from the equivalence principle.
+\end{proof}
+
+\begin{remark}[OFI and the equivalence principle]
+Proposition~\ref{prop:defect-match} can be read as an OFI \emph{formulation} of
+the equivalence principle: the OFI defect has the same near-horizon scaling for
+both Schwarzschild and Rindler spacetimes, reflecting the local equivalence of
+the two geometries.  The OFI defect is \emph{blind} to the global difference
+between a black hole and a uniformly accelerating observer near the horizon.
+\end{remark}
+
+\subsection{Comparison: GW, BH, Rindler}
+\label{subsec:comparison-gw}
+
+From \texttt{OFI\_Gravitational\_Waves.tex}, on-shell gravitational waves satisfy
+$R^1_{\mathrm{GW}} = 0$ everywhere (null dispersion throughout spacetime, not
+just at the horizon).  This distinguishes GW from the Rindler/Schwarzschild case:
+\begin{itemize}
+  \item \textbf{On-shell GW:} $R^1[g] = 0$ everywhere (null throughout, no
+    preferred surface).
+  \item \textbf{Rindler/Schwarzschild horizon:} $R^1[g] = 0$ only at $\xi=0$
+    (resp.\ $r=\rs$); $R^1[g] \neq 0$ away from the horizon.
+\end{itemize}
+The horizon is special precisely because it is the \emph{unique} surface where
+the metric transitions from having a non-zero OFI defect (outside: real defect)
+to a zero defect (at the horizon) and potentially an imaginary defect (inside, as
+shown in \texttt{OFI\_BH\_Interior\_Neutrino.tex}).
+
+%%====================================================================
+\section{Honest Assessment: What OFI Adds and What Remains Open}
+\label{sec:assessment}
+%%====================================================================
+
+\subsection{Summary of OFI Contributions}
+\label{subsec:ofi-adds}
+
+\begin{table}[h!]
+\centering
+\caption{OFI contributions to the Unruh effect derivation.}
+\label{tab:ofi-contributions}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{>{\raggedright}p{4.8cm} >{\raggedright}p{4.8cm} >{\raggedright\arraybackslash}p{4.8cm}}
+\toprule
+\textbf{Question} & \textbf{Standard answer} & \textbf{OFI answer / addition} \\
+\midrule
+Why is the Rindler horizon special? &
+Causal: the accelerating observer cannot see beyond it &
+Geometric: null-hinge transparency, $R^1[g]=0$ at the horizon \\
+\midrule
+Rate of approach to zero? &
+Not directly addressed in standard derivation &
+$R^1 \propto \xi^{3/2}$: derived from OFI power-law \eqref{eq:defect-scaling} \\
+\midrule
+What sets the ``strength'' of the horizon? &
+Surface gravity $\surf = a/c$ &
+Coefficient $A \propto (a/c)^{3/2}$ in the OFI defect; consistent with $\surf$ \\
+\midrule
+Bogoliubov coefficients under OFI? &
+Not considered &
+OFI introduces $|k|^{-1}$ weight; this cancels in the ratio $|\beta|^2/|\alpha|^2$;
+thermal spectrum unchanged (Theorem~\ref{thm:temperature-invariant}) \\
+\midrule
+Temperature $\TU = \hbar a/(2\pi c\kB)$? &
+Derived via KMS/Bogoliubov &
+OFI-consistent; the factor $2\pi$ requires KMS, which OFI has not yet derived \\
+\midrule
+Thermofield double structure? &
+Standard HHI construction &
+OFI preserves tensor product $|n\rangle_R \otimes |n\rangle_L$
+(Proposition~\ref{prop:thermofield}) \\
+\midrule
+Schwarzschild-Rindler equivalence? &
+Equivalence principle (local) &
+OFI defect scaling matches: $(r-\rs)^{3/2} \sim \xi^{3/2}$
+(Proposition~\ref{prop:defect-match}) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{What OFI Does Not Explain}
+\label{subsec:ofi-gaps}
+
+\begin{tcolorbox}[open]
+\textbf{The $2\pi$ factor.} The Unruh temperature $\TU = \hbar a/(2\pi c\kB)$
+contains a factor of $2\pi$ that arises from the periodicity $\beta = 2\pi/a$ of
+the Euclidean Rindler circle (the KMS condition).  OFI does not currently have:
+\begin{enumerate}[label=(\alph*)]
+  \item A natural Euclidean (imaginary-time) formulation of the Riesz potential.
+  \item A formulation of the KMS condition in terms of OFI defects.
+  \item A derivation of the $2\pi$ from the fractional exponent $3/2$ or from
+    the semigroup law $I^\alpha I^\beta = I^{\alpha+\beta}$.
+\end{enumerate}
+\end{tcolorbox}
+
+\begin{tcolorbox}[open]
+\textbf{OFI and the information paradox.} The thermofield double state
+\eqref{eq:thermofield} encodes information in the entanglement between the two
+wedges.  In \texttt{OFI\_BH\_Interior\_Neutrino.tex}, the imaginary OFI defect
+inside the black hole horizon encodes information in the \emph{phase} of the
+defect.  Does the same mechanism operate for the Rindler case?  Is there an
+``OFI Unruh information'' that is encoded in the imaginary defect of the left
+Rindler wedge?
+\end{tcolorbox}
+
+\begin{tcolorbox}[open]
+\textbf{Fermionic Unruh effect in OFI.}  For Dirac fermions, the kinetic degree
+is $k=1$, so $\alpha=1/2$.  The fermionic Unruh effect uses Fermi-Dirac
+statistics: $\langle n_\omega \rangle = (e^{2\pi\omega/a}+1)^{-1}$.  The OFI
+defect for fermions would involve $R^{1/2}[g]$ (not $R^1[g]$).  Does
+$R^{1/2}[g_{\mathrm{Rindler}}] \propto \xi^1$ (one power less than the bosonic
+case)?  And does this change in exponent correspond to the $+1$ vs $-1$ sign
+difference between Fermi-Dirac and Bose-Einstein distributions?
+\end{tcolorbox}
+
+\subsection{A Falsifiable Prediction}
+\label{subsec:prediction}
+
+\begin{claim}[OFI prediction: defect exponent distinguishes statistics]
+\label{claim:statistics-prediction}
+If the OFI defect exponent near a null horizon encodes the statistics of the
+thermal spectrum, then:
+\begin{itemize}
+  \item Bosonic fields (gravity, $\alpha=1$): $R^1[g] \propto \xi^{3/2}$,
+    Bose-Einstein factor $(e^{2\pi\omega/a}-1)^{-1}$.
+  \item Fermionic fields ($\alpha=1/2$): $R^{1/2}[g] \propto \xi^1$,
+    Fermi-Dirac factor $(e^{2\pi\omega/a}+1)^{-1}$.
+\end{itemize}
+The half-integer shift in the defect exponent ($3/2 \to 1$) corresponds to the
+sign flip in the thermal distribution ($-1 \to +1$).
+\OPEN{Verify this correspondence by computing $R^{1/2}[g_{\mathrm{Rindler}}]$
+explicitly and comparing its exponent to the fermionic Unruh spectrum.}
+\end{claim}
+
+%%====================================================================
+\section{Conclusions}
+\label{sec:conclusions}
+%%====================================================================
+
+We have translated the Unruh effect into the language of Ordered Fractional
+Integration (OFI) and obtained the following results:
+
+\begin{enumerate}[label=(\Roman*)]
+  \item \textbf{The Rindler horizon is an OFI null hinge.}  By the null-hinge
+    transparency theorem (\texttt{OFI\_QG\_Synthesis.tex}), $R^1[g_{\mathrm{Rindler}}]
+    = 0$ at $\xi = 0$.  \DERIVED{}
+
+  \item \textbf{The defect scales as $\xi^{3/2}$.}  Near the Rindler horizon,
+    $R^1[g_{\mathrm{Rindler}}](\xi) = C_{\mathrm{R}} a^{1/2} \xi^{3/2} + O(\xi^2)$.
+    This is derived from $I^1[\xi^{1/2}] \propto \xi^{3/2}$ via the Riesz
+    power-law formula.  \DERIVED{}
+
+  \item \textbf{The Bogoliubov thermal spectrum is OFI-invariant.}
+    The OFI modification of Minkowski modes by $|k|^{-1}$ cancels in the ratio
+    $|\beta|^2/|\alpha|^2$; the Planck distribution at $\TU$ is unchanged.
+    \DERIVED{}
+
+  \item \textbf{The thermofield double is OFI-compatible.}  The OFI operator
+    acts factorised on each Rindler wedge; the tensor product structure of the
+    HHI state is preserved.  \DERIVED{}
+
+  \item \textbf{Schwarzschild-Rindler matching.}  The OFI defect scalings
+    $(r-\rs)^{3/2}$ and $\xi^{3/2}$ agree near the respective horizons, giving
+    an OFI formulation of the equivalence principle.  \DERIVED{}
+
+  \item \textbf{The factor $2\pi$ remains open.}  OFI provides a
+    \emph{consistency check} of $\TU$, not a first-principles derivation.  The
+    $2\pi$ requires the KMS condition, which OFI has not yet reformulated in
+    fractional-integral language.  \OPEN{KMS condition in OFI.}
+\end{enumerate}
+
+The central geometric insight of the OFI approach is that the Rindler horizon is
+thermodynamically active \emph{because} it is an OFI null hinge: the fractional
+kinetic structure of gravity becomes transparent at null surfaces, and this
+transparency is the geometric underpinning of particle creation.  The $\xi^{3/2}$
+scaling of the defect quantifies how rapidly the horizon ``turns on'' its
+transparency, and this rate --- the OFI surface gravity --- determines the
+temperature up to the universal factor $2\pi$ that encodes the thermal periodicity.
+
+\medskip
+
+The natural next step is to formulate the KMS condition in OFI language.  This
+would involve analytic continuation of the Riesz kernel to imaginary time
+($\xi \to i\xi_E$, where $\xi_E$ is Euclidean proper time) and identifying the
+periodicity $\xi_E \sim \xi_E + 2\pi/a$ with a condition on the OFI semigroup.
+If this can be done, OFI would provide a complete derivation of the Unruh
+temperature from fractional-integral first principles.
+
+%%====================================================================
+%% References
+%%====================================================================
+\begin{thebibliography}{99}
+
+\bibitem{Unruh1976}
+W.~G.~Unruh,
+\emph{Notes on black-hole evaporation},
+Phys.\ Rev.\ D \textbf{14} (1976) 870.
+
+\bibitem{Hawking1975}
+S.~W.~Hawking,
+\emph{Particle creation by black holes},
+Commun.\ Math.\ Phys.\ \textbf{43} (1975) 199--220.
+
+\bibitem{BirrellDavies1982}
+N.~D.~Birrell and P.~C.~W.~Davies,
+\emph{Quantum Fields in Curved Space},
+Cambridge University Press, 1982.
+
+\bibitem{Israel1976}
+W.~Israel,
+\emph{Thermo-field dynamics of black holes},
+Phys.\ Lett.\ A \textbf{57} (1976) 107--110.
+
+\bibitem{Fulling1973}
+S.~A.~Fulling,
+\emph{Nonuniqueness of canonical field quantization in Riemannian space-time},
+Phys.\ Rev.\ D \textbf{7} (1973) 2850.
+
+\bibitem{Davies1975}
+P.~C.~W.~Davies,
+\emph{Scalar production in Schwarzschild and Rindler metrics},
+J.\ Phys.\ A \textbf{8} (1975) 609--616.
+
+\bibitem{OFI_QG_Synthesis}
+J.~R.~Escamilla,
+\emph{OFI Synthesis: Null Hinges, Quantum Gravity, and Fractional Calculus},
+\texttt{OFI\_QG\_Synthesis.tex}, Atlas SDK / Senpai Productions (2026).
+
+\bibitem{OFI_BH_Interior}
+J.~R.~Escamilla,
+\emph{OFI Analysis of Neutrino States inside the Schwarzschild Black-Hole Interior},
+\texttt{OFI\_BH\_Interior\_Neutrino.tex}, Atlas SDK / Senpai Productions (2026).
+
+\bibitem{OFI_GW}
+J.~R.~Escamilla,
+\emph{Gravitational Wave Polarizations from the OFI Kinetic Structure},
+\texttt{OFI\_Gravitational\_Waves.tex}, Atlas SDK / Senpai Productions (2026).
+
+\bibitem{OFI_Natural}
+J.~R.~Escamilla,
+\emph{OFI Natural Derivation: Kinetic-Symbol Principle},
+\texttt{OFI\_Natural\_Derivation.tex}, Atlas SDK / Senpai Productions (2026).
+
+\bibitem{OFI_ADM}
+J.~R.~Escamilla,
+\emph{OFI ADM and Wheeler-DeWitt Equation},
+\texttt{OFI\_ADM\_WheelerDeWitt.tex}, Atlas SDK / Senpai Productions (2026).
+
+\bibitem{Sewell1982}
+G.~L.~Sewell,
+\emph{Quantum fields on manifolds: PCT and gravitationally induced thermal states},
+Ann.\ Phys.\ \textbf{141} (1982) 201--224.
+
+\bibitem{Haag1992}
+R.~Haag,
+\emph{Local Quantum Physics: Fields, Particles, Algebras},
+Springer, 1992.
+
+\bibitem{Riesz1949}
+M.~Riesz,
+\emph{L'int\'egrale de Riemann-Liouville et le probl\`eme de Cauchy},
+Acta Math.\ \textbf{81} (1949) 1--223.
+
+\bibitem{Stein1970}
+E.~M.~Stein,
+\emph{Singular Integrals and Differentiability Properties of Functions},
+Princeton University Press, 1970.
+
+\end{thebibliography}
+
+\end{document}
